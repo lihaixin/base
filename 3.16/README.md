@@ -1,0 +1,32 @@
+## 构建镜像
+
+```
+docker buildx build --platform linux/arm64,linux/amd64  -t lihaixin/base:3.16 . --push
+docker buildx build --platform linux/amd64 -t lihaixin/base:3.16 . 
+docker buildx build --platform linux/arm64 -t lihaixin/base:3.16 . 
+
+```
+
+## 运行
+
+```
+docker pull lihaixin/base:3.16
+docker stop base  && docker rm base 
+docker run -itd \
+--name base \
+--restart=always \
+--net=host \
+lihaixin/base:3.16
+
+
+docker pull lihaixin/base:3.16
+docker stop base  && docker rm base 
+docker run -itd \
+--privileged \
+--pid=host \
+--name base \
+--restart=always \
+--net=host \
+lihaixin/base:3.16
+
+```
