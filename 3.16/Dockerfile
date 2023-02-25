@@ -25,6 +25,7 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && shc -r -B -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
   && shc -r -B -o /asset/usr/bin/member -f /usr/bin/member.sh \
+  && chmod +x /asset/usr/bin/member /usr/bin/member.sh 
   
   
   
