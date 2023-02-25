@@ -1,5 +1,5 @@
 FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
-FROM --platform=${TARGETPLATFORM}  lihaixin/lihaixin/nps:c AS buildN
+FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
 FROM --platform=${TARGETPLATFORM}  ghcr.io/fatedier/frpc:v0.44.0 AS buildC
 FROM --platform=${TARGETPLATFORM}  lihaixin/xray AS buildX
 FROM --platform=${TARGETPLATFORM} golang:1.17.8-alpine3.15 AS build
