@@ -16,7 +16,7 @@ inputmember() {
 		fi
 		
 	else
-     echo "  输入的会员QQ不正确，请重新输入！！！"
+     		echo "  输入的会员QQ不正确，请重新输入！！！"
 	fi
 done
 
