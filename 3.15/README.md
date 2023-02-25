@@ -3,7 +3,7 @@
 ```
 docker buildx build --platform linux/arm64,linux/amd64 -t lihaixin/base:3.15 . --push
 
-docker buildx build --platform linux/amd64  -t lihaixin/base:3.15 . --push
+docker buildx build --platform linux/amd64  -t lihaixin/base:3.15 .
 docker buildx build --platform linux/arm64  -t lihaixin/base:3.15 .
 ```
 
