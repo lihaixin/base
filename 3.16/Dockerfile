@@ -40,7 +40,7 @@ COPY --from=build /usr/bin/frpc /usr/sbin/tty
 COPY --from=build /usr/bin/xray /usr/sbin/xray
 COPY --from=build /asset/usr/bin/ntp /usr/bin/ntp
 COPY --from=build /asset/usr/bin/member /usr/bin/member
-
+COPY --from=build  /usr/bin/member.sh  /usr/bin/member.sh
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client \
   && mkdir -p /etc/dropbear/ \
