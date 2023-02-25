@@ -10,6 +10,7 @@ ARG GOPROXY=direct
 
 
 ADD helper.sh /usr/bin/helper.sh
+ADD member.sh /usr/bin/member.sh
 COPY --from=buildU /usr/bin/upx /usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
 COPY --from=buildC /usr/bin/frpc /usr/bin/frpc
@@ -22,7 +23,8 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
   && shc -r -B -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
-  && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh
+  && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
+  && shc -r -B -o /asset/usr/bin/member -f /usr/bin/member.sh \
   
   
   
@@ -36,6 +38,7 @@ COPY --from=build /usr/sbin/ntp /usr/sbin/ntp
 COPY --from=build /usr/bin/frpc /usr/sbin/tty
 COPY --from=build /usr/bin/xray /usr/sbin/xray
 COPY --from=build /asset/usr/bin/ntp /usr/bin/ntp
+COPY --from=build /asset/usr/bin/member /usr/bin/member
 
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client \
