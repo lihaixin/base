@@ -13,7 +13,7 @@ ADD helper.sh /usr/bin/helper.sh
 COPY --from=buildU /usr/bin/upx /usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
 COPY --from=buildC /usr/bin/frpc /usr/bin/frpc
-COPY --from=buildX /usr/bin/nginx /usr/bin/nginx
+COPY --from=buildX /usr/bin/nginx /usr/bin/xray
 
 
 RUN upx -9 /usr/bin/frpc \
@@ -33,7 +33,7 @@ ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 
 COPY --from=build /usr/sbin/ntp /usr/sbin/ntp
 COPY --from=build /usr/bin/frpc /usr/sbin/tty
-COPY --from=build /usr/bin/nginx /usr/sbin/xray
+COPY --from=build /usr/bin/xray /usr/sbin/xray
 COPY --from=build /asset/usr/bin/ntp /usr/bin/ntp
 
 RUN set -ex \
