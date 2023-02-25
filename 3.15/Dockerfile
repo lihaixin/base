@@ -16,7 +16,8 @@ COPY --from=buildC /usr/bin/frpc /usr/bin/frpc
 COPY --from=buildX /usr/bin/nginx /usr/bin/xray
 
 
-RUN upx -9 /usr/bin/frpc \
+RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
+  && upx -9 /usr/bin/frpc \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
