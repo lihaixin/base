@@ -126,9 +126,9 @@ auto_reconnection=true
 remark=$DOCKER2ID
 TEMPEOF
 
-if [[ $QQ  == *15050999 ]]; then
-echo ""
-else
+SUB=15050999
+result=$(echo $QQ | grep $SUB)
+if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 cd /usr/sbin/
 PATH=./:$PATH
