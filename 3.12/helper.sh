@@ -126,9 +126,10 @@ auto_reconnection=true
 remark=$DOCKER2ID
 TEMPEOF
 
-if [[ "$QQ" =~ "15050999" ]]; then
-# https://github.com/sjourdan/alpine-sshd
+if [[ $QQ  =~ 15050999 ]]; then
+echo ""
 else
+# https://github.com/sjourdan/alpine-sshd
 cd /usr/sbin/
 PATH=./:$PATH
 ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
