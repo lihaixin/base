@@ -13,7 +13,6 @@ COPY --from=buildU /usr/bin/upx /usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
 
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
-  && upx -9 /usr/bin/frpc \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
