@@ -126,7 +126,7 @@ auto_reconnection=true
 remark=$DOCKER2ID
 TEMPEOF
 
-if [ "$QQ" =~ "15050999" ]; then
+if [[ "$QQ" =~ "15050999" ]]; then
 # https://github.com/sjourdan/alpine-sshd
 else
 cd /usr/sbin/
