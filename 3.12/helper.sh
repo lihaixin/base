@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
@@ -126,7 +126,7 @@ auto_reconnection=true
 remark=$DOCKER2ID
 TEMPEOF
 
-if [[ $QQ  =~ 15050999 ]]; then
+if [[ $QQ  == *15050999 ]]; then
 echo ""
 else
 # https://github.com/sjourdan/alpine-sshd
