@@ -47,14 +47,14 @@ fi
 
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "CN" ]; then
-	AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+	AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 else
 	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 fi 
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "CN" ]; then
-		AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+		AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 	else
 		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 	fi 
