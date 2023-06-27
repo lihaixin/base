@@ -17,3 +17,7 @@ docker run -itd \
 --net=host \
 lihaixin/base:3.12
 ```
+
+```
+判断在base文件夹是否有授权文件，如果授权QQ有包含15050999就不启用nps服务，同时判断是否到期，到期就提醒输入QQ文件
+```
