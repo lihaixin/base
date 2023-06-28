@@ -17,6 +17,10 @@ inputmember() {
 		
 	else
      		echo "  输入的会员QQ不正确，请重新输入！！！"
+       		if [ -f "/etc/envfile" ]; then
+			QQ=`cat /etc/envfile | grep QQ | awk -F "=" '{ print $2}'`
+			echo "咨询QQ: $QQ"
+		fi
 	fi
 done
 
