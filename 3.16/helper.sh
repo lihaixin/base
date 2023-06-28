@@ -135,5 +135,6 @@ ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 ntp 1> /dev/null 2>&1 &
 cd -
 fi
-
+###################################################### create envfile ######################################################
+sleep 2
 env | grep -v " "  > /etc/envfile
