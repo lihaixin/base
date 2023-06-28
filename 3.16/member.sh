@@ -26,6 +26,7 @@ done
 stty intr ^c
 stty echo
 }
+EXPIRED=`cat /etc/expired`
 if [ "$EXPIRED" == "1" ]; then
 inputmember
 fi 
