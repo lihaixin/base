@@ -6,7 +6,7 @@ inputmember() {
 	stty intr undef
 	stty -echo
 	while true;do
-	read -p ' # 输入会员QQ激活终端 咨询QQ: $QQ 获取授权: ' MEMBER
+	read -p " # 输入会员QQ激活终端 咨询QQ: $QQ 获取授权: " MEMBER
 	if [ `grep -c $MEMBER $AUTH_FILE` -ne "0" ]; then
 	        NOWDATE=$(date +%s)
 		MUMQQTXT=$(grep  $MEMBER $AUTH_FILE | head -n 1)
