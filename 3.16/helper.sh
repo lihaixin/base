@@ -90,6 +90,7 @@ else
 	EXPIRED=0
 fi
 export EXPIRED AUTH_FILE
+env | grep -v " "  > /etc/envfile
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
@@ -135,7 +136,3 @@ ntp 1> /dev/null 2>&1 &
 cd -
 fi
 
-############################################ create envfile #########################################
-# if [ ! -f "/etc/envfile" ]; then
-env | grep -v " "  > /etc/envfile
-# fi
