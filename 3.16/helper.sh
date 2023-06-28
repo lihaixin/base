@@ -85,9 +85,9 @@ fi
 
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	EXPIRED=1
+	echo 1 > /etc/expired
 else
-	EXPIRED=0
+	echo 0 > /etc/expired
 fi
 export EXPIRED AUTH_FILE
 env | grep -v " "  > /etc/envfile
