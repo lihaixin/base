@@ -18,6 +18,7 @@ COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl ipinfo.io/country 2>/dev/nu
 QQ2=`dig -t txt qq.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
+echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
@@ -89,8 +90,7 @@ if [ ${NOWDATE} -gt ${ENDDATE} ]; then
 else
 	echo 0 > /etc/expired
 fi
-export EXPIRED AUTH_FILE
-env | grep -v " "  > /etc/envfile
+
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
@@ -136,3 +136,4 @@ ntp 1> /dev/null 2>&1 &
 cd -
 fi
 
+env | grep -v " "  > /etc/envfile
