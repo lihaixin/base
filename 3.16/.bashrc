@@ -39,6 +39,8 @@ echo " # 查看代理IP    输入 <proxyip> "
 echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
 echo " # ------------------------------------------------------------------------------------------------ #"
+if [ -f "/etc/expired" ]; then
 /usr/bin/member.sh
+fi
 echo -e -n '\E[1;34m'
 echo -e '\E[0m'
