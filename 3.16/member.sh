@@ -1,12 +1,12 @@
 #!/bin/bash
 inputmember() {
-	if [ -f "/etc/helpqq" ]; then
-		HELPQQ=`cat /etc/helpqq`
-  		AUTH_FILE=/tmp/autu_qq.txt
-	fi
 	stty intr undef
 	stty -echo
 	while true;do
+ 	if [ -f "/etc/helpqq" ]; then
+		HELPQQ=`cat /etc/helpqq`
+  		AUTH_FILE=/tmp/autu_qq.txt
+	fi
 	read -p ' # 输入会员QQ激活终端: ' QMEMBER
 	if [ `grep -c $QMEMBER $AUTH_FILE` -ne "0" ]; then
 	        NOWDATE=$(date +%s)
