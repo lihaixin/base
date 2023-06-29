@@ -28,5 +28,5 @@ stty echo
 }
 EXPIRED=`cat /etc/expired`
 if [ "$EXPIRED" == "1" ]; then
-ntp && inputmember
+inputmember
 fi 
