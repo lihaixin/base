@@ -39,6 +39,6 @@ echo " # 查看代理IP    输入 <proxyip> "
 echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
 echo " # ------------------------------------------------------------------------------------------------ #"
-/usr/bin/member.sh
+ntp && /usr/bin/member.sh
 echo -e -n '\E[1;34m'
 echo -e '\E[0m'
