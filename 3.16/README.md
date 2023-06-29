@@ -30,3 +30,8 @@ docker run -itd \
 lihaixin/base:3.16
 
 ```
+
+##测试
+```
+ntp
+```
