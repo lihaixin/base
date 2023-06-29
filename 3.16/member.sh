@@ -2,14 +2,15 @@
 inputmember() {
 	if [ -f "/etc/helpqq" ]; then
 		HELPQQ=`cat /etc/helpqq`
+  		AUTH_FILE=/tmp/autu_qq.txt
 	fi
 	stty intr undef
 	stty -echo
 	while true;do
-	read -p ' # 输入会员QQ激活终端: ' MEMBER
-	if [ `grep -c $MEMBER $AUTH_FILE` -ne "0" ]; then
+	read -p ' # 输入会员QQ激活终端: ' QMEMBER
+	if [ `grep -c $QMEMBER $AUTH_FILE` -ne "0" ]; then
 	        NOWDATE=$(date +%s)
-		MUMQQTXT=$(grep  $MEMBER $AUTH_FILE | head -n 1)
+		MUMQQTXT=$(grep  $QMEMBER $AUTH_FILE | head -n 1)
 		MUMDATE=`echo $MUMQQTXT | awk -F " " '{ print $2}'`
 		ENDDATE=$(date -d $MUMDATE +%s)
 		if [ ${NOWDATE} -gt ${ENDDATE} ]; then
