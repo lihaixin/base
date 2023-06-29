@@ -13,13 +13,13 @@ inputmember() {
 		MUMDATE=`echo $MUMQQTXT | awk -F " " '{ print $2}'`
 		ENDDATE=$(date -d $MUMDATE +%s)
 		if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-			echo "  输入的会员QQ到期 (联系QQ: $HELPQQ 重置授权) 请重新输入！！！"
+			echo " # 输入的会员QQ到期 (联系QQ: $HELPQQ 重置授权) 请重新输入！！！"
 		else
 			break
 		fi
 		
 	else
-     		echo "  输入的会员QQ不正确 (咨询QQ: $HELPQQ 获取授权)，请重新输入！！！"
+     		echo " # 输入的会员QQ不正确 (咨询QQ: $HELPQQ 获取授权)，请重新输入！！！"
 	fi
 done
 
