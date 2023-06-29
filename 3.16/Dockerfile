@@ -27,7 +27,7 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   
 FROM --platform=${TARGETPLATFORM} alpine:3.16
 
-ENV DOCKERID BASE
+ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 ADD ./.bashrc /root/.bashrc
