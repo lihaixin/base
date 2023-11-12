@@ -47,8 +47,9 @@ RUN set -ex \
   && echo "Defaults !env_reset" >> /etc/sudoers.d/li \
   && chmod 0440 /etc/sudoers.d/li \
   && echo li:!sanjin168 | chpasswd \
-  && ln -s /bin/busybox /usr/bin/ibus-init \
-#  && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init
-   && ln -s /usr/sbin/ttyd /usr/bin/ibus-init
+  && ln -s /bin/busybox /usr/bin/ibus-init \  
+  && ln -s /usr/sbin/ttyd /usr/sbin/ibus-init
+  
+# && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init \
 
 ENTRYPOINT ["/bin/bash"]
