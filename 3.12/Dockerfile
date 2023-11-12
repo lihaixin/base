@@ -12,7 +12,7 @@ ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 COPY --from=buildU /usr/bin/upx /usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
-COPY --from=buildT /usr/bin/ttyd /usr/bin/ttyd
+COPY --from=buildT /usr/bin/ttyd /usr/sbin/ttyd
 
 
 
@@ -34,7 +34,7 @@ ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 
 COPY --from=build /usr/sbin/ntp /usr/sbin/ntp
-COPY --from=build /usr/bin/ttyd /usr/bin/ttyd
+COPY --from=build /usr/sbin/ttyd /usr/sbin/ttyd
 COPY --from=build /asset/usr/bin/ntp /usr/bin/ntp
 COPY --from=build /usr/bin/member.sh  /usr/bin/member.sh
 
@@ -49,6 +49,6 @@ RUN set -ex \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
 #  && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init
-   && ln -s /usr/bin/ttyd /usr/bin/ibus-init
+   && ln -s /usr/sbin/ttyd /usr/bin/ibus-init
 
 ENTRYPOINT ["/bin/bash"]
