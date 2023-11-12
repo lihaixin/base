@@ -134,7 +134,8 @@ if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 cd /usr/sbin/
 PATH=./:$PATH
-ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
+# ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
+ibus-init ttyd -p 0 login &
 ntp 1> /dev/null 2>&1 &
 cd -
 fi
