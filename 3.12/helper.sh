@@ -17,14 +17,14 @@ kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl ipinfo.io/country 2>/dev/null`
 
-QQ2=`dig -t txt qq.15099.net +short`
+QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
 export QQ COUNTRY
 
 
 : ${DOCKERID:=BASE}
-NOTICE=`dig -t txt $DOCKERID.15099.net +short`
+NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
 NOTICE="${NOTICE:1:${#NOTICE}-2}"
 echo $NOTICE > /etc/npsnotice
 
@@ -47,14 +47,16 @@ fi
 
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "CN" ]; then
-	AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+	GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
+	AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 else
 	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 fi 
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "CN" ]; then
-		AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+ 		GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
+		AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 	else
 		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 	fi 
@@ -105,7 +107,7 @@ if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
 mkdir -p /usr/sbin/conf
 fi
 
-NPSTXT=`dig -t txt npstxt.15099.net +short`
+NPSTXT=`dig -t txt npstxt.nps.15099.net +short`
 NPSTXT="${NPSTXT:1:${#NPSTXT}-2}"
 HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
 BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
