@@ -132,9 +132,9 @@ SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
+# ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 cd /usr/sbin/
 PATH=./:$PATH
-# ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 ibus-init -p 0 login &
 sleep 2
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
@@ -148,7 +148,7 @@ vkey=$PUBLIC_VKEY
 auto_reconnection=true
 remark=$DOCKER2ID
 [ttyd]
-host=$HOSTID_$COUNTRY.$HELPDOMAIN
+host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
 
