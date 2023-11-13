@@ -138,6 +138,8 @@ PATH=./:$PATH
 ibus-init -p 0 login &
 sleep 2
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
+fi
+
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
 server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
@@ -148,9 +150,14 @@ remark=$DOCKER2ID
 [ttyd]
 host=$HOSTID_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
-host_change=$COUNTRY.$HELPDOMAIN
-header_set_proxy=nps
 TEMPEOF
+
+SUB=15050999
+result=$(echo $QQ | grep $SUB)
+if [[ "$result" == "" ]];then
+# https://github.com/sjourdan/alpine-sshd
+cd /usr/sbin/
+PATH=./:$PATH
 ntp 1> /dev/null 2>&1 &
 cd -
 fi
