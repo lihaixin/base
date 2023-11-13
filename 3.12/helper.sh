@@ -40,6 +40,8 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
+GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
+
 ###################################################### mumber server ###############################
 if [ ! -f "/etc/member" ]; then
 	echo 0 > /etc/member
@@ -47,7 +49,6 @@ fi
 
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "CN" ]; then
-	GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 	AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 else
 	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
@@ -55,7 +56,6 @@ fi
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "CN" ]; then
- 		GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 		AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 	else
 		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
