@@ -1,5 +1,5 @@
 #!/bin/sh
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+PATH=./:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 if [ -f "/etc/envfile" ]; then
@@ -118,23 +118,12 @@ if [ "$SUPPORT" == "1" ]; then
   PUBLIC_VKEY=`cat /etc/hostid`
 fi
 
-
-cat > /usr/sbin/conf/npc.conf<< TEMPEOF
-[common]
-server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
-conn_type=$MODE
-vkey=$PUBLIC_VKEY
-auto_reconnection=true
-remark=$DOCKER2ID
-TEMPEOF
-
 SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 # ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 cd /usr/sbin/
-PATH=./:$PATH
 ibus-init -p 0 login &
 sleep 2
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
@@ -155,14 +144,13 @@ TEMPEOF
 SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
-# https://github.com/sjourdan/alpine-sshd
 cd /usr/sbin/
-PATH=./:$PATH
 ntp 1> /dev/null 2>&1 &
 cd -
 fi
 
-
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
 ############################################ create envfile #########################################
 # if [ ! -f "/etc/envfile" ]; then
 env | grep -v " "  > /etc/envfile
