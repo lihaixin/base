@@ -109,7 +109,7 @@ if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
 mkdir -p /usr/sbin/conf
 fi
 
-NPSTXT=`dig -t txt npstxt.15099.net +short`
+NPSTXT=`dig -t txt npstxt.nps.15099.net +short`
 NPSTXT="${NPSTXT:1:${#NPSTXT}-2}"
 HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
 BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
