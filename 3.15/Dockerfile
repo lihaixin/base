@@ -29,7 +29,7 @@ FROM --platform=${TARGETPLATFORM} alpine:3.15
 ENV DOCKERID BASE
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-
+ADD ./.bashrc /root/.bashrc
 COPY --from=build /usr/sbin/ntp /usr/sbin/ntp
 COPY --from=build /usr/sbin/ttyd /usr/sbin/ttyd
 COPY --from=build /asset/usr/bin/ntp /usr/bin/ntp
