@@ -44,6 +44,9 @@ SUPPORT=`cat /etc/support`
 
 GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
 GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
+
+GHAUTH=`dig -t txt ghauth.nps.15099.net +short`
+GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
 # GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 
 ###################################################### mumber server ###############################
