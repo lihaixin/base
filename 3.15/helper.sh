@@ -20,6 +20,7 @@ COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
+echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
