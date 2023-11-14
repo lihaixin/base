@@ -95,7 +95,7 @@ if [ ${NOWDATE} -gt ${ENDDATE} ]; then
 else
 	echo 0 > /etc/expired
 fi
-export AUTH_FILE
+
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
