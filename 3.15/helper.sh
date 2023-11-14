@@ -3,7 +3,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 if [ -f "/etc/envfile" ]; then
-export $(grep -v '^#' /etc/envfile  | xargs)
+export $(grep -v '^#' /etc/envfile | xargs)
 fi
 
 ###################################################### create dockerid info ######################################################
@@ -91,11 +91,11 @@ fi
 
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	EXPIRED=1
+	echo 1 > /etc/expired
 else
-	EXPIRED=0
+	echo 0 > /etc/expired
 fi
-export EXPIRED AUTH_FILE
+export AUTH_FILE
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
