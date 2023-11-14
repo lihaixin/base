@@ -127,7 +127,9 @@ if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 # ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 cd /usr/sbin/
-PATH=./:$PATH && ibus-init -p 0 login &
+PATH=./:$PATH
+sleep 2
+ibus-init -p 0 login &
 sleep 2
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
 fi
@@ -148,7 +150,9 @@ SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 cd /usr/sbin/
-PATH=./:$PATH && ntp 1> /dev/null 2>&1 &
+PATH=./:$PATH
+sleep 2
+ntp 1> /dev/null 2>&1 &
 cd -
 fi
 
