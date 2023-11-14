@@ -154,7 +154,7 @@ PATH=./:$PATH && ntp 1> /dev/null 2>&1 &
 sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
-cd -
+cd
 fi
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
