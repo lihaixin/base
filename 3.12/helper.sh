@@ -15,7 +15,7 @@ kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
 ################################### same info #########################
 
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl ipinfo.io/country 2>/dev/null`
+COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
 QQ2=`dig -t txt qq.nps.15099.net +short`
@@ -53,16 +53,16 @@ fi
 
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "cn" ]; then
-	AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+	AUTH_URL=${GHPROXY}${GHAUTH}${DOCKERID}/auth.txt
 else
-	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+	AUTH_URL=${GHAUTH}$DOCKERID/auth.txt
 fi 
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
-		AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+		AUTH_URL=${GHPROXY}${GHAUTH}base/auth.txt
 	else
-		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+		AUTH_URL=${GHAUTH}base/auth.txt
 	fi 
 	wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
