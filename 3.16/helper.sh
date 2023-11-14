@@ -1,5 +1,5 @@
 #!/bin/sh
-PATH=./:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 if [ -f "/etc/envfile" ]; then
@@ -127,10 +127,10 @@ if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 # ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 cd /usr/sbin/
-PATH=./:$PATH
-sleep 2
-ibus-init -p 0 login &
-sleep 2
+PATH=./:$PATH && ibus-init -p 0 login &
+sleep 1
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
 fi
 
@@ -150,9 +150,10 @@ SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 cd /usr/sbin/
-PATH=./:$PATH
-sleep 2
-ntp 1> /dev/null 2>&1 &
+PATH=./:$PATH && ntp 1> /dev/null 2>&1 &
+sleep 1
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+sleep 1
 cd -
 fi
 
