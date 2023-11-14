@@ -41,7 +41,9 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
-GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
+GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
+GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
+# GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 
 ###################################################### mumber server ###############################
 if [ ! -f "/etc/member" ]; then
