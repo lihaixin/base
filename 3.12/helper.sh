@@ -21,6 +21,7 @@ COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
+echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
@@ -92,11 +93,11 @@ fi
 
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	EXPIRED=1
+	echo 1 > /etc/expired
 else
-	EXPIRED=0
+	echo 0 > /etc/expired
 fi
-export EXPIRED AUTH_FILE
+
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
