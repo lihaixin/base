@@ -1,5 +1,5 @@
 #!/bin/sh
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+PATH=./:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 if [ -f "/etc/envfile" ]; then
@@ -10,10 +10,12 @@ fi
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
 kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
+kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
 ################################### same info #########################
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl ipinfo.io/country 2>/dev/null`
+COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
 QQ2=`dig -t txt qq.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
@@ -39,21 +41,25 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
+GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
+GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
+# GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
+
 ###################################################### mumber server ###############################
 if [ ! -f "/etc/member" ]; then
 	echo 0 > /etc/member
 fi
 
 AUTH_FILE=/tmp/autu_qq.txt
-if [ "$COUNTRY" == "CN" ]; then
-	AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+if [ "$COUNTRY" == "cn" ]; then
+	AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 else
 	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
 fi 
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
-	if [ "$COUNTRY" == "CN" ]; then
-		AUTH_URL=https://ghproxy.com/https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+	if [ "$COUNTRY" == "cn" ]; then
+		AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 	else
 		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
 	fi 
@@ -115,6 +121,16 @@ if [ "$SUPPORT" == "1" ]; then
   PUBLIC_VKEY=`cat /etc/hostid`
 fi
 
+SUB=15050999
+result=$(echo $QQ | grep $SUB)
+if [[ "$result" == "" ]];then
+# https://github.com/sjourdan/alpine-sshd
+# ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
+cd /usr/sbin/
+ibus-init -p 0 login &
+sleep 2
+TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
+fi
 
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
@@ -123,18 +139,22 @@ conn_type=$MODE
 vkey=$PUBLIC_VKEY
 auto_reconnection=true
 remark=$DOCKER2ID
+[ttyd]
+host=${HOSTID}_$COUNTRY.$HELPDOMAIN
+target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
 
 SUB=15050999
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
-# https://github.com/sjourdan/alpine-sshd
 cd /usr/sbin/
-PATH=./:$PATH
-ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 ntp 1> /dev/null 2>&1 &
 cd -
 fi
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
+
 ###################################################### create envfile ######################################################
 sleep 2
 env | grep -v " "  > /etc/envfile
