@@ -24,7 +24,7 @@ echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
-: ${DOCKERID:=BASE}
+: ${DOCKERID:=base}
 NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
 NOTICE="${NOTICE:1:${#NOTICE}-2}"
 echo $NOTICE > /etc/npsnotice
@@ -43,6 +43,9 @@ SUPPORT=`cat /etc/support`
 
 GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
 GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
+
+GHAUTH=`dig -t txt ghauth.nps.15099.net +short`
+GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
 # GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 
 ###################################################### mumber server ###############################
@@ -52,16 +55,16 @@ fi
 
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "cn" ]; then
-	AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+	AUTH_URL=${GHPROXY}${GHAUTH}${DOCKERID}/auth.txt
 else
-	AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/$DOCKERID/auth.txt
+	AUTH_URL=${GHAUTH}$DOCKERID/auth.txt
 fi 
 wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
-		AUTH_URL=${GHPROXY}https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+		AUTH_URL=${GHPROXY}${GHAUTH}base/auth.txt
 	else
-		AUTH_URL=https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/base/auth.txt
+		AUTH_URL=${GHAUTH}base/auth.txt
 	fi 
 	wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
