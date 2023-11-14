@@ -10,21 +10,21 @@ fi
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
 kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
-
+kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
 ################################### same info #########################
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl ipinfo.io/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
-QQ2=`dig -t txt qq.15099.net +short`
+QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
 export QQ COUNTRY
 
 
 : ${DOCKERID:=BASE}
-NOTICE=`dig -t txt $DOCKERID.15099.net +short`
+NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
 NOTICE="${NOTICE:1:${#NOTICE}-2}"
 echo $NOTICE > /etc/npsnotice
 
