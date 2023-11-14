@@ -1,5 +1,6 @@
 FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
 FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
+FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
 FROM --platform=${TARGETPLATFORM} golang:1.19.1-alpine3.16 AS build
 MAINTAINER LEE <info@15099.net>
 
@@ -11,7 +12,7 @@ ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 COPY --from=buildU /usr/bin/upx /usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
-
+COPY --from=buildT /usr/bin/ttyd /usr/sbin/ttyd
 
 
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
@@ -44,6 +45,8 @@ RUN set -ex \
   && chmod 0440 /etc/sudoers.d/li \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
-  && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init
+  && ln -s /usr/sbin/ttyd /usr/sbin/ibus-init
+  
+#  && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init
 
 ENTRYPOINT ["/bin/bash"]
