@@ -13,10 +13,9 @@ SVNURL="${SVNURL:1:${#SVNURL}-2}"
 
 : ${MODULEDIR:=/root}
 
-if [ "$COUNTRY" == "cn" ]; then
+if [ ! -f "/etc/proxychains/proxychains.conf" ]; then
 HHPROXY=`dig -t txt hhproxy.nps.15099.net +short`
 HHPROXY="${HHPROXY:1:${#HHPROXY}-2}"
-if [ ! -f "/etc/proxychains/proxychains.conf" ]; then
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns 
@@ -26,7 +25,6 @@ tcp_connect_time_out 8000
 [ProxyList]
 $HHPROXY
 TEMPEOF
-fi
 fi
 
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
