@@ -33,7 +33,7 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 svn co $SVNURL/$DOCKERID/module/$QQ $MODULEDIR 1> /dev/null 2>&1
   else
-    svn co $SVNURL/$DOCKERID/module/$QQ /lighttpd/module 1> /dev/null 2>&1
+    svn co $SVNURL/$DOCKERID/module/$QQ $MODULEDIR 1> /dev/null 2>&1
   echo " # 成功更新类型，使用<proxytype> 查看新支持类型"
 else 
   echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
