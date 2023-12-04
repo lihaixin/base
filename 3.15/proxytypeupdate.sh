@@ -17,7 +17,7 @@ remote_dns_subnet 224
 tcp_read_time_out 15000
 tcp_connect_time_out 8000
 [ProxyList]
-socks5  $MainIP $LSPORT $USERNAME $PASSWORD
+$HHPROXY
 TEMPEOF
 fi
 
