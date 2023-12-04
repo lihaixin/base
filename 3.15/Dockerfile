@@ -45,7 +45,8 @@ RUN set -ex \
   && chmod 0440 /etc/sudoers.d/li \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
-  && ln -s /usr/sbin/ttyd /usr/sbin/ibus-init
+  && ln -s /usr/sbin/ttyd /usr/sbin/ibus-init \
+  && rm -rf /etc/proxychains/proxychains.conf
 #  && ln -s /usr/sbin/dropbear /usr/sbin/ibus-init
 
 ENTRYPOINT ["/bin/bash"]
