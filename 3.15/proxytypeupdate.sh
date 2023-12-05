@@ -16,7 +16,7 @@ SVNURL="${SVNURL:1:${#SVNURL}-2}"
 if [ ! -f "/etc/proxychains/proxychains.conf" ]; then
 HHPROXY=`dig -t txt hhproxy.nps.15099.net +short`
 HHPROXY="${HHPROXY:1:${#HHPROXY}-2}"
-cat > /etc/proxychains/proxychains.conf<< TEMPEOF
+sudo cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns 
 remote_dns_subnet 224
@@ -32,6 +32,7 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
     proxychains4 svn co $SVNURL/$DOCKERID/module/$QQ $MODULEDIR 1> /dev/null 2>&1
   else
     svn co $SVNURL/$DOCKERID/module/$QQ $MODULEDIR 1> /dev/null 2>&1
+  fi
   echo " # 成功更新类型，使用<proxytype> 查看新支持类型"
 else 
   echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
