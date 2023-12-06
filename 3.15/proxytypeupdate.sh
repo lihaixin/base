@@ -64,5 +64,5 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
    echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
 fi 
 
-mv -f MODULEGITDIR/* ./
+mv -f $MODULEGITDIR/* $MODULELDIR
 cd -
