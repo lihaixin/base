@@ -24,7 +24,7 @@ echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
-: ${DOCKERID:=BASE}
+: ${DOCKERID:=base}
 NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
 NOTICE="${NOTICE:1:${#NOTICE}-2}"
 echo $NOTICE > /etc/npsnotice
