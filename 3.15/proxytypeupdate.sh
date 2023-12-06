@@ -4,6 +4,7 @@ export PATH
 
 AUTH_FILE=/tmp/autu_qq.txt
 HELPQQ=`cat /etc/helpqq`
+QQ=`cat /etc/qq`
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
