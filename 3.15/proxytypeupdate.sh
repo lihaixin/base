@@ -32,8 +32,8 @@ fi
 ############## 初始化git ###############
 if [ ! -d "$MODULELDIR/.git" ]; then
 cd $MODULELDIR
-git init
-git remote add -f origin $GITURL
+git init 1> /dev/null 2>&1
+git remote add -f origin $GITURL 1> /dev/null 2>&1
 git config core.sparseCheckout true
 fi
 
@@ -41,7 +41,7 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
-  cat .git/info/sparse-checkout
+  # cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
@@ -55,7 +55,7 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
-  cat .git/info/sparse-checkout
+  # cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
