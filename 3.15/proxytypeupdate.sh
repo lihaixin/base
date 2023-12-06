@@ -9,9 +9,6 @@ QQ=`cat /etc/qq`
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
-SVNURL=`dig -t txt svnurl.nps.15099.net +short`
-SVNURL="${SVNURL:1:${#SVNURL}-2}"
-
 GITURL=`dig -t txt giturl.nps.15099.net +short`
 GITURL="${GITURL:1:${#GITURL}-2}"
 : ${MODULEGITURL:=$GITURL}
@@ -33,18 +30,18 @@ TEMPEOF
 fi
 
 ############## 初始化git ###############
-if [ ! -d "$MODULEDI/.git" ]; then
-cd $MODULEDI
+if [ ! -d "$MODULELDIR/.git" ]; then
+cd $MODULELDIR
 git init
 git remote add -f origin $GITURL
 git config core.sparseCheckout true
-cat .git/info/sparse-checkout
 fi
 
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
+  cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
@@ -58,6 +55,7 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
+  cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
@@ -66,3 +64,5 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
    echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
 fi 
 
+mv -f MODULEGITDIR/* ./
+cd -
