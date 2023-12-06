@@ -38,13 +38,13 @@ cd $MODULEDI
 git init
 git remote add -f origin $GITURL
 git config core.sparseCheckout true
-git sparse-checkout set "$MODULEGITDIR/*"
 cat .git/info/sparse-checkout
 fi
 
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
+  git sparse-checkout set "$MODULEGITDIR/*"
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
@@ -57,6 +57,7 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
   QQ=$HELPQQ
   MODULERDIR=stacks/$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
+  git sparse-checkout set "$MODULEGITDIR/*"
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
