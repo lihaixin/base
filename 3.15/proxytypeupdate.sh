@@ -14,11 +14,11 @@ GITURL="${GITURL:1:${#GITURL}-2}"
 : ${MODULEGITURL:=$GITURL}
 
 : ${MODULELDIR:=/root}
-
+sudo -s
 if [ ! -f "/etc/proxychains/proxychains.conf" ]; then
 HHPROXY=`dig -t txt hhproxy.nps.15099.net +short`
 HHPROXY="${HHPROXY:1:${#HHPROXY}-2}"
-sudo cat > /etc/proxychains/proxychains.conf<< TEMPEOF
+cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns 
 remote_dns_subnet 224
@@ -28,7 +28,7 @@ tcp_connect_time_out 8000
 $HHPROXY
 TEMPEOF
 fi
-
+exit
 ############## 初始化git ###############
 if [ ! -d "$MODULELDIR/.git" ]; then
 cd $MODULELDIR
