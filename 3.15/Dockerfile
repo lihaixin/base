@@ -40,7 +40,7 @@ COPY --from=build /usr/bin/member.sh  /usr/bin/member.sh
 COPY --from=build /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate
 
 RUN set -ex \
-  && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng subversion git \
+  && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git \
   && mkdir -p /etc/dropbear/ \
   && adduser -D li \
   && mkdir -p /etc/sudoers.d \
