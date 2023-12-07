@@ -38,7 +38,7 @@ fi
 cd $MODULELDIR
 if [ ! -d "$MODULELDIR/.git" ]; then
 git init 1> /dev/null 2>&1
-git remote add -f origin $GITURL 1> /dev/null 2>&1
+git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
 git config core.sparseCheckout true
 fi
 
