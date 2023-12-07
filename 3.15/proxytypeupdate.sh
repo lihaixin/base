@@ -31,8 +31,9 @@ tcp_connect_time_out 8000
 [ProxyList]
 $HHPROXY
 TEMPEOF'
-fi
 sudo bash -c 'cat /tmp/hhproxy >> /etc/proxychains/proxychains.conf'
+fi
+
 ############## 初始化git ###############
 cd $MODULELDIR
 if [ ! -d "$MODULELDIR/.git" ]; then
