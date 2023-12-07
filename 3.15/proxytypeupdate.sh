@@ -34,8 +34,8 @@ TEMPEOF'
 fi
 sudo bash -c 'cat /tmp/hhproxy >> /etc/proxychains/proxychains.conf'
 ############## 初始化git ###############
-if [ ! -d "$MODULELDIR/.git" ]; then
 cd $MODULELDIR
+if [ ! -d "$MODULELDIR/.git" ]; then
 git init 1> /dev/null 2>&1
 git remote add -f origin $GITURL 1> /dev/null 2>&1
 git config core.sparseCheckout true
