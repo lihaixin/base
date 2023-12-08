@@ -38,7 +38,6 @@ fi
 cd $MODULELDIR
 if [ ! -d "$MODULELDIR/.git" ]; then
 git init 1> /dev/null 2>&1
-git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
 git config core.sparseCheckout true
 fi
 
@@ -48,8 +47,10 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   git sparse-checkout set "$MODULEGITDIR/*"
   # cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
+    proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
+    git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     git pull origin master 1> /dev/null 2>&1
   fi
   echo " # 成功更新类型，使用<proxytype> 查看新支持类型"
@@ -62,13 +63,15 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
   git sparse-checkout set "$MODULEGITDIR/*"
   # cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
+    proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     proxychains4 git pull origin master 1> /dev/null 2>&1
   else
+    git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     git pull origin master 1> /dev/null 2>&1
   fi
    echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
 fi 
 
-mv -f $MODULEGITDIR/* $MODULELDIR
+mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 rm -rf $MODULELDIR/stacks
 cd - 
