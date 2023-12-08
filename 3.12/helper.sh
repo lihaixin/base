@@ -21,11 +21,12 @@ COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
+echo $QQ > /etc/qq
 echo $QQ2 > /etc/helpqq
 export QQ COUNTRY
 
 
-: ${DOCKERID:=BASE}
+: ${DOCKERID:=base}
 NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
 NOTICE="${NOTICE:1:${#NOTICE}-2}"
 echo $NOTICE > /etc/npsnotice
