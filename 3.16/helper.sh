@@ -161,6 +161,13 @@ sleep 1
 cd
 fi
 
+: ${TTYD:=0}
+: ${TTYDPORT:=80}
+: ${TTYDCMD:=bash}
+if [[ "$TTYD" == "1" ]];then
+cd /usr/sbin/
+PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD &
+fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
