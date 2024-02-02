@@ -175,6 +175,11 @@ export PATH
 
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
+
+### add vipqq ####
+VIPQQ=`dig -t txt vipqq.nps.15099.net +short`
+VIPQQ="${VIPQQ:1:${#VIPQQ}-2}"
+echo $VIPQQ >> /tmp/autu_qq.txt
 ###################################################### create envfile ######################################################
 sleep 2
 env | grep -v " "  > /etc/envfile
