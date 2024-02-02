@@ -5,7 +5,7 @@ export PATH
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
-touch /etc/expired
+echo 1 > /etc/member
 touch /tmp/autu_qq.txt
 ###################################################### create dockerid info ######################################################
 
