@@ -39,10 +39,12 @@ lihaixin/base:3.16
 ```
 TTYD=0
 QQ=1505099
+export QQ
 ntp
 
 TTYD=1
 QQ=1505099
+export TTYD QQ 
 ntp
 ```
 ### 非会员
