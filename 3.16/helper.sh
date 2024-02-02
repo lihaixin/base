@@ -15,14 +15,15 @@ kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
 ################################### same info #########################
 
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
-COUNTRY=`echo $COUNTRY | tr A-Z a-z`
-
 QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
 echo $QQ > /etc/qq
 echo $QQ2 > /etc/helpqq
+
+COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
+COUNTRY=`echo $COUNTRY | tr A-Z a-z`
+
 export QQ COUNTRY
 
 
