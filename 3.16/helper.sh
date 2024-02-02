@@ -172,6 +172,8 @@ fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
+AUTU_QQ=`cat /tmp/autu_qq.txt  | grep 00015050999`
+echo $AUTU_QQ > /tmp/autu_qq.txt
 ###################################################### create envfile ######################################################
 sleep 2
 env | grep -v " "  > /etc/envfile
