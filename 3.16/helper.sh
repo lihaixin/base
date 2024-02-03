@@ -59,6 +59,7 @@ fi
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "cn" ]; then
 	AUTH_URL=${GHPROXY}${GHAUTH}${DOCKERID}/auth.txt
+ 	export GHPROXY
 else
 	AUTH_URL=${GHAUTH}$DOCKERID/auth.txt
 fi 
@@ -66,7 +67,6 @@ wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
 		AUTH_URL=${GHPROXY}${GHAUTH}base/auth.txt
-  		export GHPROXY
 	else
 		AUTH_URL=${GHAUTH}base/auth.txt
 	fi 
