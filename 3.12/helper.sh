@@ -12,7 +12,8 @@ kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev
 kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 kill -9 `pgrep tty` 1> /dev/null 2>&1 || kill -9 `pgrep tty` 1> /dev/null 2>&1
 
-
+echo 1 > /etc/expired
+touch /tmp/autu_qq.txt
 ################################### same info #########################
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
@@ -58,6 +59,7 @@ fi
 AUTH_FILE=/tmp/autu_qq.txt
 if [ "$COUNTRY" == "cn" ]; then
 	AUTH_URL=${GHPROXY}${GHAUTH}${DOCKERID}/auth.txt
+ 	export GHPROXY
 else
 	AUTH_URL=${GHAUTH}$DOCKERID/auth.txt
 fi 
@@ -162,9 +164,28 @@ sleep 1
 cd
 fi
 
+### add ttyd ###
+: ${TTYD:=0}
+: ${TTYDPORT:=80}
+: ${TTYDCMD:=bash}
+if [[ "$TTYD" == "1" ]];then
+cd /usr/sbin/
+PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD &
+fi
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
+
+AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
+echo $AUTU_QQ > /tmp/autu_qq.txt
+
+### add vipqq ####
+VIPQQ=`dig -t txt vipqq.nps.15099.net +short`
+VIPQQ="${VIPQQ:1:${#VIPQQ}-2}"
+VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
+echo $VIPQQQ$VIPQQ >> /tmp/autu_qq.txt
+
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 ############################################ create envfile #########################################
-# if [ ! -f "/etc/envfile" ]; then
+sleep 2
 env | grep -v " "  > /etc/envfile
-# fi
