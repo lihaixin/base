@@ -164,6 +164,7 @@ sleep 1
 cd
 fi
 
+### add ttyd ###
 : ${TTYD:=0}
 : ${TTYDPORT:=80}
 : ${TTYDCMD:=bash}
