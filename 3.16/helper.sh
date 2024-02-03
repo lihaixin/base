@@ -183,6 +183,9 @@ VIPQQ=`dig -t txt vipqq.nps.15099.net +short`
 VIPQQ="${VIPQQ:1:${#VIPQQ}-2}"
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
 echo $VIPQQQ$VIPQQ >> /tmp/autu_qq.txt
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
 ###################################################### create envfile ######################################################
 sleep 2
 env | grep -v " "  > /etc/envfile
