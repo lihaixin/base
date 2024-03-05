@@ -41,7 +41,7 @@ echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
 echo " # ------------------------------------------------------------------------------------------------ #"
 if [ -f "/etc/expired" ]; then
-/usr/bin/member.sh
+/usr/bin/member
 fi
 
 echo -e -n '\E[1;34m'
