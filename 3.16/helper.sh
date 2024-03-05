@@ -2,10 +2,10 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
-rm -rf /bin/sh /bin/ash
-echo '#!/bin/bash' > /bin/ash
-echo 'login li && bash --login' >> /bin/ash
-chmod +x /bin/ash
+# rm -rf /bin/sh /bin/ash
+# echo '#!/bin/bash' > /bin/ash
+# echo 'login li && bash --login' >> /bin/ash
+# chmod +x /bin/ash
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
