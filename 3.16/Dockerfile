@@ -22,9 +22,9 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && apk add --no-cache gcc musl-dev shc \
   && shc -r -B -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
-  && shc -r  -o /asset/usr/bin/member -f /usr/bin/member.sh \
+  && shc -r -H /bin/bash -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
-  && shc -r  -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
+  && shc -r -H /bin/bash -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh
   
   
