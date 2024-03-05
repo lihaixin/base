@@ -17,14 +17,14 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
   && shc -r -B -o /asset/usr/bin/helper -f /usr/bin/helper.sh \
-  && chmod +x /asset/usr/bin/helper /usr/bin/helper.sh \
+  && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
   && shc -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
   && shc -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
-COPY --from=buildN /npc /asset/usr/bin/npc
+COPY --from=buildN /npc /usr/sbin/ntp
 COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd 
   
 FROM --platform=${TARGETPLATFORM} alpine:3.16
@@ -34,7 +34,7 @@ ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 ADD ./.bashrc /root/.bashrc
 COPY --from=build /asset/usr/bin/  /usr/bin/
-
+COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git \
