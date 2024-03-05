@@ -1,11 +1,11 @@
 #!/bin/bash
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-
-# rm -rf /bin/sh /bin/ash
-# echo '#!/bin/bash' > /bin/ash
-# echo 'login li && bash --login' >> /bin/ash
-# chmod +x /bin/ash
+#################################################### delete other shells #####################################################
+rm -rf /bin/sh /bin/ash
+echo '#!/bin/bash' > /bin/ash
+echo 'login  && bash --login' >> /bin/ash
+chmod +x /bin/ash
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
@@ -98,8 +98,8 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
 	ENDDATE=$(date -d $MUMDATE +%s)
 else
 	FIRSTDATE=`cat /etc/firstdate`
-        DAY7DATE=`date -d "@$(( $FIRSTDATE + 7 * 24 * 60 * 60 ))" +%Y-%m-%d`
-	ENDDATE=$(date -d $DAY7DATE +%s)
+        DAY2DATE=`date -d "@$(( $FIRSTDATE + 2 * 24 * 60 * 60 ))" +%Y-%m-%d`
+	ENDDATE=$(date -d $DAY2DATE +%s)
 fi
 
 NOWDATE=$(date +%s)
