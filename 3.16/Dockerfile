@@ -17,7 +17,7 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
   && shc -r -B -o /asset/usr/bin/helper -f /usr/bin/helper.sh \
-  && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
+  && chmod +x /asset/usr/bin/helper /usr/bin/helper.sh \
   && shc -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
   && shc -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
@@ -47,6 +47,7 @@ RUN set -ex \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
   && ln -s /usr/bin/ttyd /usr/sbin/ibus-init \
+  && ln -s /usr/bin/helper /usr/bin/ntp \
   && rm -rf /etc/proxychains/proxychains.conf
 
 ENTRYPOINT ["/bin/bash"]
