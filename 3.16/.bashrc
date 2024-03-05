@@ -31,6 +31,7 @@ if [ -f "/etc/member" ]; then
 MEMBER=`cat /etc/member`
 if [ "$MEMBER" == "0" ]; then
 echo " # `cat /etc/npsnotice` "
+echo " # 容器ID： `cat /etc/dockerid` "
 else
 echo " # 容器ID： `cat /etc/dockerid` "
 fi
