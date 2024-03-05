@@ -75,3 +75,4 @@ fi
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 rm -rf $MODULELDIR/stacks
 cd - 
+exit
