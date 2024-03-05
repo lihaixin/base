@@ -2,6 +2,8 @@
 inputmember() {
 	stty intr undef
 	stty -echo
+        echo $$ > /tmp/pid.log
+	sleep 15 && kill `cat /tmp/pid.log` &
 	while true;do
  	if [ -f "/etc/helpqq" ]; then
 		HELPQQ=`cat /etc/helpqq`
