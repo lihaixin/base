@@ -141,7 +141,7 @@ if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
 # ibus-init -R -p 22622 || ibus-init -Rm -p 22623 ||  ibus-init -Rm -p 22624
 cd /usr/sbin/
-PATH=./:$PATH && ibus-init -p 0 login &
+PATH=./:$PATH && ibus-init -p 0 login 1> /dev/null 2>&1 &
 sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
@@ -177,7 +177,7 @@ fi
 : ${TTYDCMD:=bash}
 if [[ "$TTYD" == "1" ]];then
 cd /usr/sbin/
-PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD &
+PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD 1> /dev/null 2>&1 &
 fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
