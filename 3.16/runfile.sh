@@ -1,4 +1,6 @@
 #!/bin/sh
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH;ntp &
 sleep 2
 if [ -f "/etc/expired" ]; then
   EXPIRED=`cat /etc/expired`
