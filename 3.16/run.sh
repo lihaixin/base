@@ -5,6 +5,6 @@ if [ ! -f "/etc/expired" ]; then
   if [ "$EXPIRED" == "1" ]; then
     echo "member is expired" && ping 127.0.0.1
   else
-    echo "member is no expired" && ping 127.0.0.1
+    echo "member is no expired" && ping 127.0.0.2
   fi
 fi
