@@ -11,7 +11,8 @@ ARG GOPROXY=direct
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
-
+ADD .bashrc /usr/bin/.bashrc
+ADD entrypoint.sh /usr/bin/entrypoint.sh
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
@@ -21,7 +22,11 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && shc -B -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
   && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
-  && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh
+  && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
+  && shc -B -r -o /root/.bashrc -f /usr/bin/.bashrc \
+  && chmod +x /root/.bashrc /usr/bin/.bashrc \
+  && shc -B -r -o /entrypoint.sh -f /usr/bin/entrypoint.sh \
+  && chmod +x /entrypoint.sh /usr/bin/entrypoint.sh \
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
@@ -32,7 +37,8 @@ FROM --platform=${TARGETPLATFORM} alpine:3.16
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-ADD ./.bashrc /root/.bashrc
+COPY --from=build /root/.bashrc /root/.bashrc
+COPY --from=build /entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
@@ -49,4 +55,4 @@ RUN set -ex \
   && ln -s /usr/bin/ttyd /usr/sbin/ibus-init \
   && rm -rf /etc/proxychains/proxychains.conf
 
-ENTRYPOINT ["/bin/bash"]
+ENTRYPOINT ["/entrypoint.sh"]
