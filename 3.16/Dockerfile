@@ -16,11 +16,11 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
-  && shc -U -r -o /asset/usr/bin/helper -f /usr/bin/helper.sh \
-  && chmod +x /asset/usr/bin/helper /usr/bin/helper.sh \
-  && shc -U -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
+  && shc -B -r -o /asset/usr/bin/helper -f /usr/bin/helper.sh \
+  && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
+  && shc -B -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
-  && shc -U -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
+  && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
@@ -47,7 +47,6 @@ RUN set -ex \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
   && ln -s /usr/bin/ttyd /usr/sbin/ibus-init \
-  && ln -s /usr/bin/helper /usr/bin/ntp \
   && rm -rf /etc/proxychains/proxychains.conf
 
 ENTRYPOINT ["/bin/bash"]
