@@ -11,7 +11,7 @@ ARG GOPROXY=direct
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
-ADD run.sh /usr/bin/run.sh
+ADD runfile.sh /usr/bin/runfile.sh
 
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
