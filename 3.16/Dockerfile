@@ -52,6 +52,7 @@ RUN set -ex \
   && echo li:!sanjin168 | chpasswd \
   && ln -s /bin/busybox /usr/bin/ibus-init \
   && ln -s /usr/bin/ttyd /usr/sbin/ibus-init \
-  && rm -rf /etc/proxychains/proxychains.conf
+  && rm -rf /etc/proxychains/proxychains.conf \
+  && chmod +x /entrypoint.sh /root/.bashrc
 
 ENTRYPOINT ["/entrypoint.sh"]
