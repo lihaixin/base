@@ -17,13 +17,13 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
   && apk add --no-cache gcc musl-dev shc \
-  && shc  -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
+  && shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
-  && shc  -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
+  && shc -B -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
-  && shc  -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
+  && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
-  && shc  -r -o /asset/usr/bin/run -f /usr/bin/run.sh \
+  && shc -B -r -o /asset/usr/bin/run -f /usr/bin/run.sh \
   && chmod +x /asset/usr/bin/run /usr/bin/run.sh
 
   
