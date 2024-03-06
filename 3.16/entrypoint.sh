@@ -4,7 +4,7 @@ export PATH;ntp &
 sleep 2
 EXPIRED=`cat /etc/expired`
 if [ "$EXPIRED" == "1" ]; then
-echo "member is expired" && bash
+echo "member is expired" && ping 127.0.0.1
 else
-bash
+ping 127.0.0.1
 fi 
