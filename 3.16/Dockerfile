@@ -11,8 +11,7 @@ ARG GOPROXY=direct
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
-ADD .bashrc /usr/bin/.bashrc
-ADD entrypoint.sh /usr/bin/entrypoint.sh
+
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
   && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
@@ -36,8 +35,8 @@ FROM --platform=${TARGETPLATFORM} alpine:3.16
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-COPY --from=build /root/.bashrc /root/.bashrc
-COPY --from=build /entrypoint.sh /entrypoint.sh
+ADD .bashrc /root/.bashrc
+ADD entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 COPY --from=build /usr/bin/member.sh  /usr/bin/member
