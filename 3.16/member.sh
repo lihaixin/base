@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 inputmember() {
 	stty intr undef
 	stty -echo
