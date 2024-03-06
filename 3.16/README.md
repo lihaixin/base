@@ -16,7 +16,6 @@ docker stop base  && docker rm base
 docker run -itd \
 --name base \
 --restart=always \
---net=host \
 lihaixin/base:3.16
 
 
