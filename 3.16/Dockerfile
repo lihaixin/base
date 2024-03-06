@@ -26,7 +26,7 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && shc -B -r -o /root/.bashrc -f /usr/bin/.bashrc \
   && chmod +x /root/.bashrc /usr/bin/.bashrc \
   && shc -B -r -o /entrypoint.sh -f /usr/bin/entrypoint.sh \
-  && chmod +x /entrypoint.sh /usr/bin/entrypoint.sh \
+  && chmod +x /entrypoint.sh /usr/bin/entrypoint.sh
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
