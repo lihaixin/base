@@ -23,8 +23,8 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
   && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
-  && shc -B -r -o /asset/usr/bin/run -f /usr/bin/run.sh \
-  && chmod +x /asset/usr/bin/run /usr/bin/run.sh
+  && shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
+  && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
 
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
