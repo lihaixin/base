@@ -33,7 +33,6 @@ COPY --from=buildN /npc /usr/sbin/ntp
 COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd 
   
 FROM --platform=${TARGETPLATFORM} alpine:3.16
-
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
@@ -41,6 +40,7 @@ COPY --from=build /root/.bashrc /root/.bashrc
 COPY --from=build /entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
+COPY --from=build /usr/bin/member.sh  /usr/bin/member
 
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git \
