@@ -1,11 +1,13 @@
-#!/bin/bash
+#!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 #################################################### delete other shells #####################################################
-rm -rf /bin/sh /bin/ash
-echo '#!/bin/bash' > /bin/ash
-echo 'login  && bash --login' >> /bin/ash
-chmod +x /bin/ash
+# 在portainer上查看进程后涉密源代码，所以关闭
+# rm -rf /bin/sh /bin/ash
+# echo '#!/bin/bash' > /bin/ash
+# echo 'login  && bash --login' >> /bin/ash
+# chmod +x /bin/ash
+#################################################### delete other shells #####################################################
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
