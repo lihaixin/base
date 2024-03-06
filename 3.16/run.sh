@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 sleep 2
 if [ -f "/etc/expired" ]; then
   EXPIRED=`cat /etc/expired`
