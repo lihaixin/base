@@ -11,6 +11,7 @@ ARG GOPROXY=direct
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
+ADD run.sh /usr/bin/run.sh
 
 RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && mkdir -p /asset/usr/bin/ \
@@ -22,10 +23,9 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
   && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
-  && shc -B -r -o /root/.bashrc -f /usr/bin/.bashrc \
-  && chmod +x /root/.bashrc /usr/bin/.bashrc \
-  && shc -B -r -o /entrypoint.sh -f /usr/bin/entrypoint.sh \
-  && chmod +x /entrypoint.sh /usr/bin/entrypoint.sh
+  && shc -B -r -o /asset/usr/bin/run -f /usr/bin/run.sh \
+  && chmod +x /asset/usr/bin/run /usr/bin/run.sh
+
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
@@ -39,7 +39,7 @@ ADD .bashrc /root/.bashrc
 ADD entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
-COPY --from=build /usr/bin/member.sh  /usr/bin/member
+
 
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git \
