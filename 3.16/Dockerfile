@@ -1,7 +1,7 @@
 FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
 FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
 FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
-FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS buildS
+FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
 ARG TARGETARCH
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
