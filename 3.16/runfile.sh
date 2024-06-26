@@ -3,7 +3,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH;ntp
 while [ ! -f "/etc/expiredfile" ]
 do
- sleep 2
+ sleep 1
 done
 rm -rf /etc/expiredfile
 EXPIRED=`cat /etc/expired`
