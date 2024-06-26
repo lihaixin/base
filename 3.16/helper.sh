@@ -30,6 +30,7 @@ fi
 
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 1 > /tmp/expiredfile
+    echo 0 > /tmp/expired
     exit 0
 fi
 
