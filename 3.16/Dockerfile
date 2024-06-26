@@ -2,9 +2,7 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
 FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
 FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS buildS
-
 ARG TARGETARCH
-
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
@@ -22,10 +20,10 @@ RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
-COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd 
-COPY --from=buildS /bin/shc /bin/shc
+COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd
 
 FROM --platform=${TARGETPLATFORM} alpine:3.16
+ARG TARGETARCH
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
