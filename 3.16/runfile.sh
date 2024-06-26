@@ -1,12 +1,12 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH;ntp &
-while [ ! -f "/etc/expiredfile" ]
+while [ ! -f "/tmp/expiredfile" ]
 do
  sleep 1
 done
 rm -rf /etc/expiredfile
-EXPIRED=`cat /etc/expired`
+EXPIRED=`cat /tmp/expired`
 if [ "$EXPIRED" == "1" ]; then
   HELPQQ=`cat /etc/helpqq`
   echo "输入的会员QQ到期 (联系QQ: $HELPQQ 重置授权)"
