@@ -3,23 +3,14 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
 FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS buildS
 
-FROM --platform=${TARGETPLATFORM} golang:1.19.1-alpine3.16 AS build
-MAINTAINER LEE <info@15099.net>
-
 ARG TARGETARCH
-ARG GOPROXY=direct
-
 
 ADD helper.sh /usr/bin/helper.sh
 ADD member.sh /usr/bin/member.sh
 ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
 ADD runfile.sh /usr/bin/runfile.sh
 
-RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
-  && mkdir -p /asset/usr/bin/ \
-  && echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories \
-  && apk add --no-cache gcc musl-dev shc \
-  && shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
+RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
   && shc -B -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
   && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
