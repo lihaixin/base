@@ -17,13 +17,13 @@ if [ -z "$DOCKERID_ENV" ]; then
     DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /etc/npsnotice
+    echo $NOTICE > /tmp/npsnotice
     HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
 else
     DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /etc/npsnotice
+    echo $NOTICE > /tmp/npsnotice
     HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     # 可能需要的其他处理逻辑
 fi
@@ -37,7 +37,7 @@ fi
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
-echo 1 > /etc/expired
+echo 1 > /tmp/expired
 touch /tmp/autu_qq.txt
 ###################################################### create dockerid info ######################################################
 
@@ -46,7 +46,7 @@ kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 
 
 ################################### same info #########################
-
+if [ ! -f "/etc/qq" ]; then
 QQ2=`dig -t txt qq.nps.15099.net +short`
 QQ2="${QQ2:1:${#QQ2}-2}"
 : ${QQ:=$QQ2}
@@ -57,7 +57,7 @@ COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
 export QQ COUNTRY
-
+fi
 
 
 if [ ! -f "/etc/hostid" ]; then
@@ -80,8 +80,8 @@ GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
 # GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 
 ###################################################### mumber server ###############################
-if [ ! -f "/etc/member" ]; then
-	echo 0 > /etc/member
+if [ ! -f "/tmp/member" ]; then
+	echo 0 > /tmp/member
 fi
 
 AUTH_FILE=/tmp/autu_qq.txt
@@ -101,12 +101,10 @@ if [[ $? -ne 0 ]];then
 	wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
-	echo 1 > /etc/member
-else
-	echo 0 > /etc/member
+	echo 1 > /tmp/member
 fi
 
-MEMBER=`cat /etc/member`
+MEMBER=`cat /tmp/member`
 
 if [ ! -f "/etc/firstdate" ]; then
         FIRSTDATE=`date +%s`
@@ -127,11 +125,11 @@ fi
 
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	echo 1 > /etc/expired
+	echo 1 > /tmp/expired
 else
-	echo 0 > /etc/expired
+	echo 0 > /tmp/expired
 fi
-echo 1 > /etc/expiredfile
+echo 1 > /tmp/expiredfile
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
