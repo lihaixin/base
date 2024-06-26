@@ -7,6 +7,31 @@ export PATH
 # echo '#!/bin/bash' > /bin/ash
 # echo 'login  && bash --login' >> /bin/ash
 # chmod +x /bin/ash
+
+: ${DOCKERID:=base}
+# 获取环境变量值
+DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
+
+# 检查变量是否为空
+if [ -z "$DOCKERID_ENV" ]; then
+    DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /etc/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+else
+    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /etc/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    # 可能需要的其他处理逻辑
+fi
+
+if [ "$HELP_Y_N" -eq 0 ]; then
+    exit 0
+fi
+
 #################################################### delete other shells #####################################################
 
 if [ -f "/etc/envfile" ]; then
@@ -34,10 +59,6 @@ COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 export QQ COUNTRY
 
 
-: ${DOCKERID:=base}
-NOTICE=`dig -t txt $DOCKERID.nps.15099.net +short`
-NOTICE="${NOTICE:1:${#NOTICE}-2}"
-echo $NOTICE > /etc/npsnotice
 
 if [ ! -f "/etc/hostid" ]; then
 HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
