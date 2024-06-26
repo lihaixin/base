@@ -1,6 +1,8 @@
 FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
 FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
 FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
+FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS buildS
+
 FROM --platform=${TARGETPLATFORM} golang:1.19.1-alpine3.16 AS build
 MAINTAINER LEE <info@15099.net>
 
@@ -30,7 +32,8 @@ RUN apk add build-base bash make curl  perl ucl-dev zlib-dev \
 COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
 COPY --from=buildN /npc /usr/sbin/ntp
 COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd 
-  
+COPY --from=buildS /bin/shc /bin/shc
+
 FROM --platform=${TARGETPLATFORM} alpine:3.16
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
