@@ -206,8 +206,7 @@ AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
 
 ### add vipqq ####
-VIPQQ=`dig -t txt vipqq.nps.15099.net +short`
-VIPQQ="${VIPQQ:1:${#VIPQQ}-2}"
+VIPQQ=`echo $QQ | cut -c1-5`
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
 echo $VIPQQQ$VIPQQ >> /tmp/autu_qq.txt
 
