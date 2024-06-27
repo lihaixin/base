@@ -19,12 +19,22 @@ if [ -z "$DOCKERID_ENV" ]; then
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
     HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
 else
     DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
     HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     # 可能需要的其他处理逻辑
 fi
 
@@ -48,11 +58,9 @@ kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 
 ################################### same info #########################
 if [ ! -f "/etc/qq" ]; then
-QQ2=`dig -t txt qq.nps.15099.net +short`
-QQ2="${QQ2:1:${#QQ2}-2}"
-: ${QQ:=$QQ2}
+: ${QQ:=$HELPQQ}
 echo $QQ > /etc/qq
-echo $QQ2 > /etc/helpqq
+echo $HELPQQ > /etc/helpqq
 
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
@@ -79,7 +87,7 @@ GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
 GHAUTH=`dig -t txt ghauth.nps.15099.net +short`
 GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
 # GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
-
+# https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/
 ###################################################### mumber server ###############################
 if [ ! -f "/tmp/member" ]; then
 	echo 0 > /tmp/member
@@ -208,7 +216,7 @@ echo $AUTU_QQ > /tmp/autu_qq.txt
 ### add vipqq ####
 VIPQQ=`echo $QQ | cut -c1-5`
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
-echo $VIPQQQ$VIPQQ >> /tmp/autu_qq.txt
+echo $VIPQQQ$VIPQQ 2100-12-30 >> /tmp/autu_qq.txt
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
