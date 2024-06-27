@@ -2,6 +2,38 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
+: ${DOCKERID:=base}
+# 获取环境变量值
+DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
+
+# 检查变量是否为空
+if [ -z "$DOCKERID_ENV" ]; then
+    DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /tmp/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
+else
+    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /tmp/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
+    # 可能需要的其他处理逻辑
+fi
+
 AUTH_FILE=/tmp/autu_qq.txt
 HELPQQ=`cat /etc/helpqq`
 QQ=`cat /etc/qq`
@@ -9,8 +41,8 @@ QQ=`cat /etc/qq`
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
-GITURL=`dig -t txt giturl.nps.15099.net +short`
-GITURL="${GITURL:1:${#GITURL}-2}"
+GITURL="https://github.com/$GHUSER/$GHREPO.git"
+
 : ${MODULEGITURL:=$GITURL}
 
 : ${MODULELDIR:=/root}
@@ -42,7 +74,7 @@ git config core.sparseCheckout true
 fi
 
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
-  MODULERDIR=stacks/$DOCKERID/module/$QQ
+  MODULERDIR=$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
   # cat .git/info/sparse-checkout
