@@ -8,8 +8,8 @@ inputmember() {
   		AUTH_FILE=/tmp/autu_qq.txt
 	fi
 	read -p ' # 输入会员QQ激活终端: ' QMEMBER
- 	if [ ${#QMEMBER} -lt 6 ]; then
-		echo " # 输入的会员QQ：$QMEMBER 少于6位数 (联系QQ: $HELPQQ 拍照发给客服获取临时授权)，请重新输入！！！"
+ 	if [ ${#QMEMBER} -lt 5 ]; then
+		echo " # 输入的会员QQ：$QMEMBER 少于5位数 (联系QQ: $HELPQQ 拍照发给客服获取临时授权)，请重新输入！！！"
   	else
 		if [ `grep -c $QMEMBER $AUTH_FILE` -ne "0" ]; then
 	       		NOWDATE=$(date +%s)
