@@ -27,6 +27,7 @@ ARG TARGETARCH
 ENV DOCKERID base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+
 ADD .bashrc /root/.bashrc
 ADD entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
