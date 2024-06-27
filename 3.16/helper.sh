@@ -83,11 +83,11 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
-GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
-GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
+# GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
+# GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
 
-GHAUTH=`dig -t txt ghauth.nps.15099.net +short`
-GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
+# GHAUTH=`dig -t txt ghauth.nps.15099.net +short`
+# GHAUTH="${GHAUTH:1:${#GHAUTH}-2}"
 # GHPROXY=`curl -sSL https://15099.net/cn/linux/env.sh | grep GHPROXY |  awk ' {print $2}'`
 # https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/
 ###################################################### mumber server ###############################
@@ -102,7 +102,7 @@ if [ "$COUNTRY" == "cn" ]; then
 else
 	AUTH_URL=${GHAUTH}$DOCKERID/auth.txt
 fi 
-wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
+wget --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
 		AUTH_URL=${GHPROXY}${GHAUTH}base/auth.txt
