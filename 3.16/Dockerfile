@@ -3,10 +3,10 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildn
 FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildt
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
 ARG TARGETARCH
-ADD helper.sh /usr/bin/helper.sh
-ADD member.sh /usr/bin/member.sh
-ADD proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
-ADD runfile.sh /usr/bin/runfile.sh
+ADD 3.16/helper.sh /usr/bin/helper.sh
+ADD 3.16/member.sh /usr/bin/member.sh
+ADD 3.16/proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
+ADD 3.16/runfile.sh /usr/bin/runfile.sh
 
 RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
@@ -28,8 +28,8 @@ ENV DOCKERID=base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 
-ADD .bashrc /root/.bashrc
-ADD entrypoint.sh /entrypoint.sh
+ADD 3.16/.bashrc /root/.bashrc
+ADD 3.16/entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
