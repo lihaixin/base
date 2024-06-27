@@ -1,6 +1,6 @@
-FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildU
-FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildN
-FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildT
+FROM --platform=${TARGETPLATFORM}  lihaixin/upx AS buildu
+FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildn
+FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildt
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
 ARG TARGETARCH
 ADD helper.sh /usr/bin/helper.sh
@@ -18,13 +18,13 @@ RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
 
   
-COPY --from=buildU /usr/bin/upx /asset/usr/bin/upx
-COPY --from=buildN /npc /usr/sbin/ntp
-COPY --from=buildT /usr/bin/ttyd /asset/usr/bin/ttyd
+COPY --from=buildu /usr/bin/upx /asset/usr/bin/upx
+COPY --from=buildn /npc /usr/sbin/ntp
+COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
 
 FROM --platform=${TARGETPLATFORM} alpine:3.16
 ARG TARGETARCH
-ENV DOCKERID base
+ENV DOCKERID=base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 
