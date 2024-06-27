@@ -24,6 +24,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
 else
     DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
@@ -35,6 +36,7 @@ else
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     # 可能需要的其他处理逻辑
 fi
 
@@ -42,7 +44,7 @@ if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
-
+GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
 #################################################### delete other shells #####################################################
 
 if [ -f "/etc/envfile" ]; then
@@ -107,7 +109,7 @@ if [[ $? -ne 0 ]];then
 	else
 		AUTH_URL=${GHAUTH}base/auth.txt
 	fi 
-	wget -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
+	wget --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
 	echo 1 > /tmp/member
