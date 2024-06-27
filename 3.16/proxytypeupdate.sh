@@ -41,7 +41,7 @@ QQ=`cat /etc/qq`
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
-GITURL="https://github.com/$GHUSER/$GHREPO.git"
+GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
 
 : ${MODULEGITURL:=$GITURL}
 
@@ -90,7 +90,7 @@ fi
 
 if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
   QQ=$HELPQQ
-  MODULERDIR=stacks/$DOCKERID/module/$QQ
+  MODULERDIR=$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
   git sparse-checkout set "$MODULEGITDIR/*"
   # cat .git/info/sparse-checkout
@@ -105,6 +105,5 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
 fi 
 
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
-rm -rf $MODULELDIR/stacks
 cd - 
 exit
