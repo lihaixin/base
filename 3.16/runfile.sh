@@ -1,11 +1,10 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH;ntp &
-while [ ! -f "/tmp/expiredfile" ]
+while [ ! -f "/tmp/expired" ]
 do
  sleep 1
 done
-rm -rf /etc/expiredfile
 EXPIRED=`cat /tmp/expired`
 if [ "$EXPIRED" == "1" ]; then
   HELPQQ=`cat /etc/helpqq`
