@@ -44,17 +44,19 @@ if [ ! -f "/etc/qq" ]; then
 : ${QQ:=$HELPQQ}
 echo $QQ > /etc/qq
 echo $HELPQQ > /etc/helpqq
-
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
-COUNTRY=`echo $COUNTRY | tr A-Z a-z`
-
-export QQ COUNTRY
 fi
+
+touch /tmp/autu_qq.txt
 
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
+
+COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
+COUNTRY=`echo $COUNTRY | tr A-Z a-z`
+
+export QQ COUNTRY
 GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
 #################################################### delete other shells #####################################################
 
@@ -62,7 +64,7 @@ if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
 echo 1 > /tmp/expired
-touch /tmp/autu_qq.txt
+
 ###################################################### create dockerid info ######################################################
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
