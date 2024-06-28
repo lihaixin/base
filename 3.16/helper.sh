@@ -49,7 +49,7 @@ fi
 touch /tmp/autu_qq.txt
 
 if [ "$HELP_Y_N" -eq 0 ]; then
-    echo 0 > /tmp/expired
+    # echo 0 > /tmp/expired
     exit 0
 fi
 
