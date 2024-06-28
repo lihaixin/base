@@ -40,6 +40,17 @@ else
     # 可能需要的其他处理逻辑
 fi
 
+if [ ! -f "/etc/qq" ]; then
+: ${QQ:=$HELPQQ}
+echo $QQ > /etc/qq
+echo $HELPQQ > /etc/helpqq
+
+COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
+COUNTRY=`echo $COUNTRY | tr A-Z a-z`
+
+export QQ COUNTRY
+fi
+
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
@@ -59,16 +70,7 @@ kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 
 
 ################################### same info #########################
-if [ ! -f "/etc/qq" ]; then
-: ${QQ:=$HELPQQ}
-echo $QQ > /etc/qq
-echo $HELPQQ > /etc/helpqq
 
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
-COUNTRY=`echo $COUNTRY | tr A-Z a-z`
-
-export QQ COUNTRY
-fi
 
 
 if [ ! -f "/etc/hostid" ]; then
