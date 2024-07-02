@@ -9,23 +9,11 @@ export PATH
 # chmod +x /bin/ash
 
 : ${DOCKERID:=base}
-# 获取环境变量值
+echo "准备获取容器环境变量"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
 
 # 检查变量是否为空
 if [ -z "$DOCKERID_ENV" ]; then
-    DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-else
     DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
@@ -37,7 +25,21 @@ else
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
+    echo "成功获取base容器ENV环境变量"
     # 可能需要的其他处理逻辑
+else
+    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /tmp/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
+    echo "成功获取$DOCKERID容器ENV环境变量"
 fi
 
 if [ ! -f "/etc/qq" ]; then
@@ -47,24 +49,26 @@ echo $HELPQQ > /etc/helpqq
 fi
 
 touch /tmp/autu_qq.txt
+echo "成功获取$DOCKERID容器HELP环境变量"
 
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
-
+echo "准备获取容器国家位置变量"
 COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
 COUNTRY=`echo $COUNTRY | tr A-Z a-z`
 
 export QQ COUNTRY
 GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
+echo "成功获取容器国家位置变量"
 #################################################### delete other shells #####################################################
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
 echo 1 > /tmp/expired
-
+echo "成功导入容器本地环境变量"
 ###################################################### create dockerid info ######################################################
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
@@ -81,11 +85,12 @@ echo $HOSTID > /etc/hostid
 echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
 fi
 
-
 if [ ! -f "/etc/support" ]; then
 echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
+
+echo "成功生成容器ID变量"
 
 # GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
 # GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
@@ -144,7 +149,7 @@ if [ ${NOWDATE} -gt ${ENDDATE} ]; then
 else
 	echo 0 > /tmp/expired
 fi
-
+echo "成功获取容器EXPIRED变量"
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
