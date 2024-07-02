@@ -8,18 +8,6 @@ DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
 
 # 检查变量是否为空
 if [ -z "$DOCKERID_ENV" ]; then
-    DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-else
     DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
@@ -32,6 +20,18 @@ else
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     # 可能需要的其他处理逻辑
+else
+    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
+    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
+    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
+    echo $NOTICE > /tmp/npsnotice
+    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
+    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
+    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
+    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
+    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
 fi
 
 AUTH_FILE=/tmp/autu_qq.txt
