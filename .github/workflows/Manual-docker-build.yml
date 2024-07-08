@@ -39,5 +39,5 @@ jobs:
         push: true
         tags: |
           ${{ secrets.DOCKER_USERNAME }}/base:${{ github.event.inputs.tag }}
-        #${{ secrets.DOCKER_USERNAME }}/toolbox:help
+          ${{ secrets.DOCKER_USERNAME }}/toolbox:help
         #${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
