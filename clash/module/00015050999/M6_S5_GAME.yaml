@@ -158,6 +158,17 @@ proxy-providers:
       interval: 300
       
 proxy-groups:
+  - name: GLOBAL
+    type: select
+    # disable-udp: true
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - 链式落地
+      - 直连落地
+      - DIRECT
+      - PROXY
+      - REJECT
   - name: PROXY
     type: select
     # disable-udp: true
