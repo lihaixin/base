@@ -355,8 +355,8 @@ rules:
   - RULE-SET,applications,DIRECT
   - DOMAIN,clash.razord.top,DIRECT
   - DOMAIN,yacd.haishan.me,DIRECT
+  - DOMAIN-SUFFIX,15099.net,DIRECT
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
-  - DOMAIN-SUFFIX,15099.net,PROXY
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN,cdn.jsdelivr.net,DIRECT
   - DOMAIN-SUFFIX,todesk.com,DIRECT
