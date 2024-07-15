@@ -299,7 +299,7 @@ rules:
   - DOMAIN,clash.razord.top,DIRECT
   - DOMAIN,yacd.haishan.me,DIRECT
   - DOMAIN,cdn.jsdelivr.net,DIRECT
-  - DOMAIN-SUFFIX,15099.net,DIRECT
+  - DOMAIN,hk7cdn.15099.net,DIRECT
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
