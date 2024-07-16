@@ -144,13 +144,13 @@ dns:
       - 197.4.4.12/32
       - 220.250.64.24/32
       
-# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
+# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中 $CLASH_SUBURL
 proxy-providers:
   # 从链接导入的配置文件
   $CLASH_SUBNAME:
     type: $CLASH_SUBTYPE
     path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
-    url: $CLASH_SUBURL
+    url: https://hk10.15099.net/sub/9001592fb618ea.meta
     interval: 3600 
     health-check:
       enable: true
