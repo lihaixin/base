@@ -167,9 +167,10 @@ proxy-groups:
     type: select
     # disable-udp: true
     proxies:
+      - 算法随机
       - 手动选择
       - 延迟最低
-      - 算法随机
+
   - name: 延迟最低
     type: url-test
     interval: 3600 
