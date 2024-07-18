@@ -155,7 +155,7 @@ proxy-providers:
   $CLASH_SUBNAME:
     type: $CLASH_SUBTYPE
     path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
-    url: https://hk10.15099.net/sub/9001592fb618ea.meta
+    url: $CLASH_SUBURL
     interval: 3600 
     health-check:
       enable: true
