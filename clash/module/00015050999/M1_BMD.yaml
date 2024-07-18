@@ -156,6 +156,7 @@ proxy-providers:
     type: $CLASH_SUBTYPE
     path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
     url: $CLASH_SUBURL
+    filter: "(?i)^(?!.*(?:vless.kcp|vless.h2|vmess.tcp)).*"
     interval: 3600 
     health-check:
       enable: true
