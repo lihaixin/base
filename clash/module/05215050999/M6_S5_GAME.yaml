@@ -3,7 +3,8 @@
 # 正常上网用 添加链式代理
 # 意为「没有命中规则的网络流量，统统使用代理」
 # 适用于服务器线路网络质量稳定、快速，不缺服务器流量的用户
-# 爱快052中继代理亚马逊专用版
+# 爱快中继代理S5亚马逊专用版，配置中转
+# 适合国内环境代理国外S5
 # https://github.com/Loyalsoldier/clash-rules
 ###############################################################
 
@@ -15,7 +16,7 @@ tproxy-port: 7892
 #---------------------------------------------------#
 ## 配置文件需要放置在 /etc/clash/*.yaml
 allow-lan: true
-mode: rule                             # rule / global / direct / (default is rule)
+mode: $CLASH_MODE                             # rule / global / direct / (default is rule)
 log-level: info                        # info / warning / error / debug / silent
 external-controller: 0.0.0.0:9090
 external-ui: /etc/clash/ui
@@ -143,22 +144,94 @@ dns:
       - 197.4.4.12/32
       - 220.250.64.24/32
       
-# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
-
-proxy-groups: 
+# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中 $CLASH_SUBURL
+proxy-providers:
+  # 从链接导入的配置文件
+  $CLASH_SUBNAME:
+    type: $CLASH_SUBTYPE
+    path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
+    url:  https://ui.15099.net/9001592fb618ea.yaml
+    interval: 3600 
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+      
+proxy-groups:
   - name: PROXY
     type: select
     # disable-udp: true
-    # url: https://www.gstatic.com/generate_204
-    # interval: 300
+    url: https://www.gstatic.com/generate_204
+    interval: 300
     proxies:
-      - SOCKS5
+      - 链式落地
+      - 直连落地
       - DIRECT
+
+  - name: 中转落地
+    type: select
+    # disable-udp: true
+    proxies:
+      - 香港
+      - 日本
+      - 韩国
+      - 美国
+  # 分隔,下面是地区分组
+  - name: 香港
+    type: select
+    interval: 3600 
+    url: http://www.gstatic.com/generate_204
+    strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
+    filter: "(?i)港|hk|hongkong|hong kong"
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/HK.png"
+    use:
+      - $CLASH_SUBNAME
+  - name: 日本
+    type: load-balance
+    interval: 3600 
+    url: http://www.gstatic.com/generate_204
+    strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
+    filter: "(?i)日|jp|japan"
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/JP.png"
+    use:
+      - $CLASH_SUBNAME
+  - name: 韩国
+    type: load-balance
+    interval: 3600 
+    url: http://www.gstatic.com/generate_204
+    strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
+    filter: "(?i)韩|kr|korea"
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/KR.png"
+    use:
+      - $CLASH_SUBNAME
+  - name: 美国
+    type: load-balance
+    interval: 3600 
+    url: http://www.gstatic.com/generate_204
+    strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
+    filter: "(?i)美|us|unitedstates|united states"
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/US.png"
+    use:
+      - $CLASH_SUBNAME
 proxies:
-  - name: SOCKS5
+  - name: 链式落地
     type: $RTYPE
     server: $RSERVER
     port: $RPORT
+    benchmark-url: http://www.apple.com
+    benchmark-timeout: 5
+    username: $RUSER
+    password: $RPASS
+    udp: true
+    tls: false # https
+    skip-cert-verify: true
+    dialer-proxy: 中转落地
+  - name: 直连落地
+    type: $RTYPE
+    server: $RSERVER
+    port: $RPORT
+    benchmark-url: http://www.apple.com
+    benchmark-timeout: 5
     username: $RUSER
     password: $RPASS
     udp: true
@@ -271,8 +344,12 @@ rules:
   - RULE-SET,applications,DIRECT
   - DOMAIN,clash.razord.top,DIRECT
   - DOMAIN,yacd.haishan.me,DIRECT
-  - DOMAIN,cdn.jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,15099.net,DIRECT
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
+  - DOMAIN-SUFFIX,ipdata.co,PROXY
+  - DOMAIN,cdn.jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,todesk.com,DIRECT
+  - DOMAIN-SUFFIX,oray.com,DIRECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,icloud,DIRECT
