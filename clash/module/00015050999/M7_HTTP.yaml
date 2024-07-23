@@ -226,14 +226,13 @@ proxies:
     skip-cert-verify: true
     dialer-proxy: 中转落地
   - name: 直连落地
-    type: $RTYPE
+    type: http
     server: $RSERVER
     port: $RPORT
     benchmark-url: http://www.apple.com
     benchmark-timeout: 5
     username: $RUSER
     password: $RPASS
-    udp: true
     tls: false # https
     skip-cert-verify: true
     
