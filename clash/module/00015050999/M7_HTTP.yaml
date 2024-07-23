@@ -166,6 +166,7 @@ proxy-groups:
     proxies:
       - 链式落地
       - 直连落地
+      - 中转落地
       - DIRECT
   - name: GLOBAL
     type: select
@@ -175,6 +176,7 @@ proxy-groups:
     proxies:
       - 链式落地
       - 直连落地
+      - 中转落地
       - DIRECT
       - PROXY
       - REJECT
