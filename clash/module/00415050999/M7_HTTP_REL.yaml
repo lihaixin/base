@@ -184,9 +184,6 @@ proxy-groups:
     # disable-udp: true
     proxies:
       - 香港
-      - 日本
-      - 韩国
-      - 美国
   # 分隔,下面是地区分组
   - name: 香港
     type: load-balance                    # load-balance 和 select
