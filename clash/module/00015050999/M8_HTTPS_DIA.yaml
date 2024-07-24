@@ -245,8 +245,8 @@ proxies:
     benchmark-timeout: 5
     username: $RUSER
     password: $RPASS
-    tls: false # https
-    skip-cert-verify: true
+    tls: true # https
+    # skip-cert-verify: true
     
 # clash-rules项目提供的规则集
 # 规则文件统一存放在 /etc/clash/rules/ 目录中
