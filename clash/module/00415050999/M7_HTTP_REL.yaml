@@ -178,6 +178,7 @@ proxy-groups:
       - 直连落地
       - DIRECT
       - REJECT
+      - PROXY
 
   - name: 中转落地
     type: select
