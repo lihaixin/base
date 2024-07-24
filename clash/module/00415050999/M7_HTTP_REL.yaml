@@ -186,7 +186,7 @@ proxy-groups:
       - 香港
   # 分隔,下面是地区分组
   - name: 香港
-    type: load-balance                    # load-balance 和 select
+    type: url-test                    # load-balance 和 select  url-test
     interval: 3600 
     url: http://www.gstatic.com/generate_204
     strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
