@@ -167,6 +167,7 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - DIRECT
+      - REJECT
   - name: GLOBAL
     type: select
     # disable-udp: true
@@ -176,7 +177,6 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - DIRECT
-      - PROXY
       - REJECT
 
   - name: 中转落地
