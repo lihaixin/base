@@ -150,7 +150,7 @@ proxy-providers:
   $CLASH_SUBNAME:
     type: $CLASH_SUBTYPE
     path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
-    url: https://ui-2.15099.net/900221121001f9.yaml
+    url: $CLASH_SUBURL
     interval: 3600 
     health-check:
       enable: true
