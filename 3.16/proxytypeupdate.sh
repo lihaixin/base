@@ -38,8 +38,11 @@ AUTH_FILE=/tmp/autu_qq.txt
 HELPQQ=`cat /etc/helpqq`
 QQ=`cat /etc/qq`
 
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
-COUNTRY=`echo $COUNTRY | tr A-Z a-z`
+if [ "$COUNTRY" == "" ]; then
+COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
+COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
+: ${COUNTRY:=$COUNTRYONLINE}
+fi
 
 GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
 
