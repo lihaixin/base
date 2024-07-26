@@ -56,8 +56,12 @@ if [ "$HELP_Y_N" -eq 0 ]; then
     exit 0
 fi
 echo "准备获取容器国家位置变量"
-COUNTRY=`curl ipinfo.io/country  2>/dev/null || curl https://ipapi.co/country 2>/dev/null`
-COUNTRY=`echo $COUNTRY | tr A-Z a-z`
+if [ "$COUNTRY" == "" ]; then
+COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
+COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
+: ${COUNTRY:=$COUNTRYONLINE}
+fi
+
 
 export QQ COUNTRY
 GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
