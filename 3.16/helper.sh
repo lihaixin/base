@@ -8,6 +8,12 @@ export PATH
 # echo 'login  && bash --login' >> /bin/ash
 # chmod +x /bin/ash
 
+PREFIX="["
+SUFFIX="]"
+export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
+source /usr/bin/debug_utils.sh
+: ${DEBUG:=1}
+
 : ${DOCKERID:=base}
 printecho 1 " 1/8 Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
