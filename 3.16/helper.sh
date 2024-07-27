@@ -9,7 +9,7 @@ export PATH
 # chmod +x /bin/ash
 
 : ${DOCKERID:=base}
-echo "准备获取容器环境变量"
+printecho 1 "Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
 
 # 检查变量是否为空
@@ -25,7 +25,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    echo "成功获取base容器ENV环境变量"
+    printecho 1 "Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
     # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
@@ -39,7 +39,7 @@ else
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    echo "成功获取$DOCKERID容器ENV环境变量"
+    printecho 1 "Success get the $DOCKERID container's ENV variables"
 fi
 
 if [ ! -f "/etc/qq" ]; then
@@ -49,13 +49,13 @@ echo $HELPQQ > /etc/helpqq
 fi
 
 touch /tmp/autu_qq.txt
-echo "成功获取$DOCKERID容器HELP环境变量"
+echo "Success get $DOCKERID ontainer's HELP variables"
 
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
-echo "准备获取容器国家位置变量"
+printecho 1 "Preparing to get the container's geographic location variables."
 if [ "$COUNTRY" == "" ]; then
 COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
 COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
@@ -65,14 +65,14 @@ fi
 
 export QQ COUNTRY
 GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
-echo "成功获取容器国家位置变量"
+printecho 1 "Success get the container's geographic location variables."
 #################################################### delete other shells #####################################################
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
 echo 1 > /tmp/expired
-echo "成功导入容器本地环境变量"
+printecho 1 "Success importing the local environment variables of the container."
 ###################################################### create dockerid info ######################################################
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
@@ -94,7 +94,7 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
-echo "成功生成容器ID变量"
+printecho 1  "Success generating the container ID variable."
 
 # GHPROXY=`dig -t txt ghproxy.nps.15099.net +short`
 # GHPROXY="${GHPROXY:1:${#GHPROXY}-2}"
@@ -153,7 +153,7 @@ if [ ${NOWDATE} -gt ${ENDDATE} ]; then
 else
 	echo 0 > /tmp/expired
 fi
-echo "成功获取容器EXPIRED变量"
+printecho 1 "Success get the container's EXPIRED variable."
 ################################### create dockerid #########################
 HOSTID=`cat /etc/hostid`
 HOSTNAME2=`hostname`
@@ -203,7 +203,7 @@ host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
 
-SUB=15050999
+SUB=15050
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 cd /usr/sbin/
