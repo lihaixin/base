@@ -2,7 +2,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 source /usr/bin/debug_utils.sh
-: ${DEBUG:=1}
+: ${DEBUG:=4}
 
 : ${DOCKERID:=base}
 # 获取环境变量值
