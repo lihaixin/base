@@ -7,7 +7,7 @@ ADD 3.16/helper.sh /usr/bin/helper.sh
 ADD 3.16/member.sh /usr/bin/member.sh
 ADD 3.16/proxytypeupdate.sh /usr/bin/proxytypeupdate.sh
 ADD 3.16/runfile.sh /usr/bin/runfile.sh
-
+ADD 3.16/debug_utils.sh /asset/usr/bin/debug_utils.sh
 RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && chmod +x /asset/usr/bin/ntp /usr/bin/helper.sh \
   && shc -B -r -o /asset/usr/bin/member -f /usr/bin/member.sh \
@@ -15,7 +15,7 @@ RUN shc -B -r -o /asset/usr/bin/ntp -f /usr/bin/helper.sh \
   && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
   && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
   && shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
-  && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
+  && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh  /asset/usr/bin/debug_utils.sh
 
   
 COPY --from=buildu /usr/bin/upx /asset/usr/bin/upx
