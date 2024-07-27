@@ -16,7 +16,7 @@ docker stop base  && docker rm base
 docker run -itd \
 --name base \
 --restart=always \
-lihaixin/base:3.16
+lihaixin/base:3.16.03
 
 
 docker pull lihaixin/base:3.16
