@@ -9,7 +9,7 @@ export PATH
 # chmod +x /bin/ash
 export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
-: ${DEBUG:=1}
+: ${DEBUG:=4}
 
 : ${DOCKERID:=base}
 printecho 1 "1/8 Preparing to get container environment variables"
