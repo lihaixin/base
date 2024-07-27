@@ -7,7 +7,7 @@ export PATH
 # echo '#!/bin/bash' > /bin/ash
 # echo 'login  && bash --login' >> /bin/ash
 # chmod +x /bin/ash
-
+export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
 
