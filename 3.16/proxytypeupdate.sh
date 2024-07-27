@@ -1,6 +1,8 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
+source /usr/bin/debug_utils.sh
+: ${DEBUG:=1}
 
 : ${DOCKERID:=base}
 # 获取环境变量值
@@ -88,7 +90,7 @@ if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
     git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     git pull origin master 1> /dev/null 2>&1
   fi
-  echo " # 成功更新类型，使用<proxytype> 查看新支持类型"
+  printecho 1 "1/2 Success in updating types, use <proxytype> to view the newly supported types."
 fi
 
 if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
@@ -104,7 +106,7 @@ if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
     git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
     git pull origin master 1> /dev/null 2>&1
   fi
-   echo " # 未授权的QQ，请联系：$HELPQQ 添加更多类型"
+   printecho 3  "1/2 Unauthorized QQ, please contact: $HELPQQ to add more types."
 fi 
 
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
