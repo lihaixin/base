@@ -5,7 +5,7 @@ PREFIX="["
 SUFFIX="]"
 export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
 source /usr/bin/debug_utils.sh
-DEBUG=1
+: ${DEBUG:=1}
 ntp
 
 EXPIRED=`cat /tmp/expired`
