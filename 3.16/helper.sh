@@ -28,7 +28,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    printecho 1 " 2/8 Success get the base container's ENV variables"
+    printecho 1 "2/8 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
     # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
