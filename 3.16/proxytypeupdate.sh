@@ -81,7 +81,7 @@ fi
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
   MODULERDIR=$DOCKERID/module/$QQ
   : ${MODULEGITDIR:=$MODULERDIR}
-  git sparse-checkout set "$MODULEGITDIR/*"
+  git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
   # cat .git/info/sparse-checkout
   if [ "$COUNTRY" == "cn" ]; then
     proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
