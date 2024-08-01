@@ -168,7 +168,6 @@ proxy-groups:
       - 直连落地
       - DIRECT
       - 中转落地
-      - 香港
   - name: GLOBAL
     type: select
     # disable-udp: true
@@ -179,7 +178,6 @@ proxy-groups:
       - 直连落地
       - DIRECT
       - 中转落地
-      - 香港
       - PROXY
       - REJECT
       
