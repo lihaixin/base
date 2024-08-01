@@ -167,7 +167,6 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - DIRECT
-      - 中转落地
   - name: GLOBAL
     type: select
     # disable-udp: true
@@ -177,18 +176,18 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - DIRECT
-      - 中转落地
       - PROXY
       - REJECT
       
   - name: 中转落地
-    type: select
+    # type: select
     # disable-udp: true
-    proxies:
-      - 香港
-      - 日本
-      - 韩国
-      - 美国
+    type: load-balance                    # load-balance 和 select
+    interval: 3600 
+    url: http://www.gstatic.com/generate_204
+    strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
+    use:
+      - $CLASH_SUBNAME
   # 分隔,下面是地区分组
   - name: 香港
     type: load-balance                    # load-balance 和 select
