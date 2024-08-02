@@ -16,6 +16,9 @@ tproxy-port: 7892
 authentication:
   - "000S5:000S5"
   - "005S5:005S5"
+skip-auth-prefixes: # 设置跳过验证的 IP 段
+  - 127.0.0.1/8
+  - ::1/128
 #---------------------------------------------------#
 ## 配置文件需要放置在 /etc/clash/*.yaml
 allow-lan: true
