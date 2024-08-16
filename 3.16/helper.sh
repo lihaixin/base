@@ -118,14 +118,14 @@ if [ "$COUNTRY" == "cn" ]; then
 else
 	AUTH_URL=${GHAUTH}${DOCKERID}/auth.txt
 fi 
-wget --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
+wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
 		AUTH_URL=${GHPROXY}${GHAUTH}base/auth.txt
 	else
 		AUTH_URL=${GHAUTH}base/auth.txt
 	fi 
-	wget --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
+	wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
 	echo 1 > /tmp/member
