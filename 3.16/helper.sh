@@ -92,6 +92,10 @@ if [ ! -f "/etc/hostid" ]; then
 HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
 echo $HOSTID > /etc/hostid
 echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
+HOSTNAME2=`hostname`
+: ${HOSTNAME:=$HOSTNAME2}
+DOCKER2ID=$DOCKERID-$COUNTRY-$QQ-$HOSTID-$HOSTNAME
+echo $DOCKER2ID > /etc/dockerid
 fi
 
 if [ ! -f "/etc/support" ]; then
@@ -103,7 +107,7 @@ printecho 1  "7/8 Success generating the container ID variable."
 }
 
 ######## mumber server ########
-
+member_server() {
 if [ ! -f "/tmp/member" ]; then
 	echo 0 > /tmp/member
 fi
@@ -158,15 +162,11 @@ else
 	echo 0 > /tmp/expired
 fi
 printecho 1 "8/8 Success get the container's EXPIRED variable."
-################################### create dockerid #########################
-HOSTID=`cat /etc/hostid`
-HOSTNAME2=`hostname`
-: ${HOSTNAME:=$HOSTNAME2}
-DOCKER2ID=$DOCKERID-$COUNTRY-$QQ-$HOSTID-$HOSTNAME
-echo $DOCKER2ID > /etc/dockerid
+}
 
-###################################################### create nps server ######################################################
 
+######## create nps server #########
+create_nps() {
 if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
 mkdir -p /usr/sbin/conf
 fi
@@ -182,7 +182,7 @@ if [ "$SUPPORT" == "1" ]; then
   PUBLIC_VKEY=`cat /etc/hostid`
 fi
 
-SUB=15050999
+SUB=15050
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
@@ -217,8 +217,10 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
 fi
+}
 
-### add ttyd ###
+###### add ttyd ######
+create_ttyd() {
 : ${TTYD:=0}
 : ${TTYDPORT:=80}
 : ${TTYDCMD:=bash}
@@ -231,15 +233,19 @@ export PATH
 
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
+}
 
-### add vipqq ####
+######  add vipqq ###### 
+add_vipqq() {
 VIPQQ=`echo $QQ | cut -c1-5`
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
 echo $VIPQQQ$VIPQQ 2100-12-30 >> /tmp/autu_qq.txt
-
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-###################################################### create envfile ######################################################
 sleep 2
 env | grep -v " "  > /etc/envfile
 exit
+}
+
+
+############# create envfile ###############
