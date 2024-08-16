@@ -58,7 +58,7 @@ if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
-printecho 1 "2/9 Success get $DOCKERID ontainer's HELP variables"
+printecho 1 "2-1/9 Success get $DOCKERID ontainer's HELP variables"
 }
 
 ###### get country env ######
@@ -80,7 +80,7 @@ if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
 echo 1 > /tmp/expired
-printecho 1 "4/9 Success importing the local environment variables of the container."
+printecho 1 "4-1/9 Success importing the local environment variables of the container."
 }
 ###### create dockerid info ######
 
@@ -100,7 +100,7 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
-printecho 1  "5/9 Success generating the container ID variable."
+printecho 1  "5-1/9 Success generating the container ID variable."
 }
 
 ###### mumber server ######
@@ -116,6 +116,7 @@ if [ "$COUNTRY" == "cn" ]; then
 else
 	AUTH_URL=${GHAUTH}${DOCKERID}/auth.txt
 fi
+printecho 4  "6-1/9 $AUTH_URL."
 printecho 1  "6-1/9 Now get Authorization file 1."
 wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
@@ -124,6 +125,7 @@ if [[ $? -ne 0 ]];then
 	else
 		AUTH_URL=${GHAUTH}base/auth.txt
 	fi
+ 	printecho 4  "6-2/9 $AUTH_URL."
  	printecho 1  "6-2/9 Now get Authorization file 2."
 	wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
@@ -178,7 +180,7 @@ PUBLIC_VKEY=`echo $NPSTXT | awk -F " " '{ print $4}'`
 if [ "$SUPPORT" == "1" ]; then
   PUBLIC_VKEY=`cat /etc/hostid`
 fi
-
+printecho 1 "7-1/9 Success get the container's nps variable."
 SUB=15050
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
@@ -191,7 +193,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
 fi
-
+printecho 4 "7-2/9 Success get the container's ttyd variable."
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
 server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
@@ -203,7 +205,7 @@ remark=$DOCKER2ID
 host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
-
+printecho 4 "7-3/9 Success create the container's nps configure file."
 SUB=15050
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
@@ -214,7 +216,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
 fi
-printecho 1 "7/9 Success get the container's nps variable."
+printecho 4 "7-4/9 Success boot the container's nps server."
 }
 
 ###### add ttyd ######
@@ -225,14 +227,14 @@ create_ttyd() {
 if [[ "$TTYD" == "1" ]];then
 cd /usr/sbin/
 PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD 1> /dev/null 2>&1 &
-printecho 1 "8/9 Success get the container's ttyd variable."
+printecho 1 "8-1/9 Success get the container's ttyd variable."
 fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
-printecho 1 "9/9 Success save AUTU_QQ variable."
+printecho 2 "8-2/9 Success save AUTU_QQ variable."
 }
 
 ######  add vipqq ###### 
@@ -240,11 +242,12 @@ add_vipqq() {
 VIPQQ=`echo $QQ | cut -c1-5`
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
 echo $VIPQQQ$VIPQQ 2100-12-30 >> /tmp/autu_qq.txt
+printecho 1 "9-1/9 Success get the container's vipqq variable."
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 sleep 2
 env | grep -v " "  > /etc/envfile
-printecho 1 "9/9 Success get the container's vipqq variable."
+printecho 2 "9-2/9 Success save envfile variable."
 exit
 }
 
