@@ -5,7 +5,7 @@ kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev
 kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
-: ${DEBUG:=4}
+: ${DEBUG:=3}
 
 ###### get environment variables ######
 get_dig_env() {
@@ -193,7 +193,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
 fi
-printecho 4 "7-2/9 Success get the container's ttyd variable."
+printecho 1 "7-2/9 Success get the container's ttyd variable."
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
 server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
@@ -205,7 +205,7 @@ remark=$DOCKER2ID
 host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
-printecho 4 "7-3/9 Success create the container's nps configure file."
+printecho 1 "7-3/9 Success create the container's nps configure file."
 SUB=15050
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
@@ -216,7 +216,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
 fi
-printecho 4 "7-4/9 Success boot the container's nps server."
+printecho 1 "7-4/9 Success boot the container's nps server."
 }
 
 ###### add ttyd ######
@@ -234,7 +234,7 @@ export PATH
 
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
-printecho 2 "8-2/9 Success save AUTU_QQ variable."
+printecho 1 "8-1/9 Success save AUTU_QQ variable."
 }
 
 ######  add vipqq ###### 
