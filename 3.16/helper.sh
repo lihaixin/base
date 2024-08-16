@@ -10,7 +10,7 @@ source /usr/bin/debug_utils.sh
 ###### get environment variables ######
 get_dig_env() {
 : ${DOCKERID:=base}
-printecho 1 "1/8 Preparing to get container environment variables"
+printecho 1 "1-1/9 Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
 
 # 检查变量是否为空
@@ -27,7 +27,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
-    printecho 1 "2/8 Success get the base container's ENV variables"
+    printecho 1 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
     # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
@@ -42,7 +42,7 @@ else
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
-    printecho 1 "2/8 Success get the $DOCKERID container's ENV variables"
+    printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 }
 
@@ -53,20 +53,18 @@ if [ ! -f "/etc/qq" ]; then
 echo $QQ > /etc/qq
 echo $HELPQQ > /etc/helpqq
 fi
-
 touch /tmp/autu_qq.txt
-printecho 1 "3/8 Success get $DOCKERID ontainer's HELP variables"
 sleep 2
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
 fi
-
+printecho 1 "2/9 Success get $DOCKERID ontainer's HELP variables"
 }
 
 ###### get country env ######
 get_country() {
-printecho 1 "4/8 Preparing to get the container's geographic location variables."
+printecho 1 "3-1/9 Preparing to get the container's geographic location variables."
 if [ "$COUNTRY" == "" ]; then
 COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
 COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
@@ -74,7 +72,7 @@ COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
 fi
 
 export QQ COUNTRY
-printecho 1 "5/8 Success get the container's geographic location variables."
+printecho 1 "3-2/9 Success get the container's geographic location variables."
 }
 ###### get local env #######
 
@@ -83,7 +81,7 @@ if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
 echo 1 > /tmp/expired
-printecho 1 "6/8 Success importing the local environment variables of the container."
+printecho 1 "4/9 Success importing the local environment variables of the container."
 }
 ###### create dockerid info ######
 
@@ -103,7 +101,7 @@ echo 0 > /etc/support
 fi
 SUPPORT=`cat /etc/support`
 
-printecho 1  "7/8 Success generating the container ID variable."
+printecho 1  "5/9 Success generating the container ID variable."
 }
 
 ###### mumber server ######
@@ -119,7 +117,7 @@ if [ "$COUNTRY" == "cn" ]; then
 else
 	AUTH_URL=${GHAUTH}${DOCKERID}/auth.txt
 fi
-printecho 1  "1-7/8 Now get Authorization file 1."
+printecho 1  "6-1/9 Now get Authorization file 1."
 wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 if [[ $? -ne 0 ]];then
 	if [ "$COUNTRY" == "cn" ]; then
@@ -127,16 +125,16 @@ if [[ $? -ne 0 ]];then
 	else
 		AUTH_URL=${GHAUTH}base/auth.txt
 	fi
- 	printecho 1  "2-7/8 Now get Authorization file 2."
+ 	printecho 1  "6-2/9 Now get Authorization file 2."
 	wget --timeout=5 --header="Authorization: token $GHPASSWORD" -O $AUTH_FILE $AUTH_URL 1> /dev/null 2>&1
 fi
 
-printecho 1  "3-7/8 Check QQ in Authorization file."
+printecho 1  "6-3/9 Check QQ in Authorization file."
 if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
 	echo 1 > /tmp/member
 fi
 
-printecho 1  "4-7/8 Checking QQ in Authorization file Has it expired?"
+printecho 1  "6-4/9 Checking QQ in Authorization file Has it expired?"
 MEMBER=`cat /tmp/member`
 if [ ! -f "/etc/firstdate" ]; then
         FIRSTDATE=`date +%s`
@@ -161,7 +159,7 @@ if [ ${NOWDATE} -gt ${ENDDATE} ]; then
 else
 	echo 0 > /tmp/expired
 fi
-printecho 1 "8/8 Success get the container's EXPIRED variable."
+printecho 1 "6-5/9 Success get the container's EXPIRED variable."
 }
 
 
@@ -217,6 +215,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
 fi
+printecho 1 "7/9 Success get the container's nps variable."
 }
 
 ###### add ttyd ######
@@ -227,12 +226,14 @@ create_ttyd() {
 if [[ "$TTYD" == "1" ]];then
 cd /usr/sbin/
 PATH=./:$PATH && ibus-init -p $TTYDPORT $TTYDCMD 1> /dev/null 2>&1 &
+printecho 1 "8/9 Success get the container's ttyd variable."
 fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
+printecho 1 "9/9 Success save AUTU_QQ variable."
 }
 
 ######  add vipqq ###### 
@@ -244,6 +245,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 sleep 2
 env | grep -v " "  > /etc/envfile
+printecho 1 "9/9 Success get the container's vipqq variable."
 exit
 }
 
