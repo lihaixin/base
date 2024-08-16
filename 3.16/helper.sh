@@ -54,7 +54,6 @@ echo $QQ > /etc/qq
 echo $HELPQQ > /etc/helpqq
 fi
 touch /tmp/autu_qq.txt
-sleep 2
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
