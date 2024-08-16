@@ -29,6 +29,24 @@ docker run -itd \
 --net=host \
 lihaixin/base:3.16
 
+docker pull ikuaiapp/base:3.16.03
+docker stop base  && docker rm base 
+docker run -itd \
+--name base \
+--restart=always \
+ikuaiapp/base:3.16.03
+
+
+docker pull ikuaiapp/base:3.16.03
+docker stop base  && docker rm base 
+docker run -itd \
+--privileged \
+--pid=host \
+--name base \
+--restart=always \
+--net=host \
+ikuaiapp/base:3.16.03
+
 ```
 
 ## 测试
