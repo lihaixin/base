@@ -247,7 +247,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 sleep 2
 env | grep -v " "  > /etc/envfile
-printecho 2 "9-2/9 Success save envfile variable."
+printecho 1 "9-1/9 Success save envfile variable."
 exit
 }
 
