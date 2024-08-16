@@ -53,7 +53,7 @@ fi
 
 touch /tmp/autu_qq.txt
 printecho 1 "3/8 Success get $DOCKERID ontainer's HELP variables"
-
+sleep 2
 if [ "$HELP_Y_N" -eq 0 ]; then
     echo 0 > /tmp/expired
     exit 0
