@@ -7,7 +7,7 @@ export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=4}
 
-####### get environment variables ########
+###### get environment variables ######
 get_dig_env() {
 : ${DOCKERID:=base}
 printecho 1 "1/8 Preparing to get container environment variables"
@@ -46,7 +46,7 @@ else
 fi
 }
 
-######## get help env #############
+###### get help env ######
 get_help() {
 if [ ! -f "/etc/qq" ]; then
 : ${QQ:=$HELPQQ}
@@ -64,7 +64,7 @@ fi
 
 }
 
-######## get help env #############
+###### get help env ######
 get_country() {
 printecho 1 "4/8 Preparing to get the container's geographic location variables."
 if [ "$COUNTRY" == "" ]; then
@@ -76,7 +76,7 @@ fi
 export QQ COUNTRY
 printecho 1 "5/8 Success get the container's geographic location variables."
 }
-######### get local env #######
+###### get local env #######
 
 get_local_env() {
 if [ -f "/etc/envfile" ]; then
@@ -85,7 +85,7 @@ fi
 echo 1 > /tmp/expired
 printecho 1 "6/8 Success importing the local environment variables of the container."
 }
-####### create dockerid info #######
+###### create dockerid info ######
 
 create_dockerid() {
 if [ ! -f "/etc/hostid" ]; then
@@ -106,7 +106,7 @@ SUPPORT=`cat /etc/support`
 printecho 1  "7/8 Success generating the container ID variable."
 }
 
-######## mumber server ########
+###### mumber server ######
 member_server() {
 if [ ! -f "/tmp/member" ]; then
 	echo 0 > /tmp/member
@@ -165,7 +165,7 @@ printecho 1 "8/8 Success get the container's EXPIRED variable."
 }
 
 
-######## create nps server #########
+###### create nps server ######
 create_nps() {
 if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
 mkdir -p /usr/sbin/conf
@@ -249,3 +249,11 @@ exit
 
 
 ############# create envfile ###############
+get_dig_env
+get_help
+get_local_env
+create_dockerid
+member_server
+create_nps
+create_ttyd
+add_vipqq
