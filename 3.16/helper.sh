@@ -64,7 +64,7 @@ fi
 
 }
 
-###### get help env ######
+###### get country env ######
 get_country() {
 printecho 1 "4/8 Preparing to get the container's geographic location variables."
 if [ "$COUNTRY" == "" ]; then
@@ -251,6 +251,7 @@ exit
 ############# create envfile ###############
 get_dig_env
 get_help
+get_country
 get_local_env
 create_dockerid
 member_server
