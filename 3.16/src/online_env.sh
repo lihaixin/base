@@ -39,8 +39,8 @@ fi
 
 printecho 1 "3-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/qq" ]; then
-: ${QQ:=$HELPQQ}
-echo $QQ > /etc/qq
+: ${NO:=000000012813}
+echo $NO > /etc/qq
 echo $HELPQQ > /etc/helpqq
 fi
 touch /tmp/autu_qq.txt
