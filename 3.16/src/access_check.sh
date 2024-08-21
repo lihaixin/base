@@ -4,7 +4,7 @@ RED='\033[0;31m'
 NONE='\033[0m'
 
 # 设定设备授权码变量
-AUTHORIZATION_CODE=80
+DEVICE_AUTH_ID=80
 
 get_ip() {
     WANIP=""
@@ -20,9 +20,9 @@ get_ip() {
 get_ip
 LAST_DIGIT_EXTERNAL_IP=${ip##*.}
 
-if [ "$LAST_DIGIT_EXTERNAL_IP" != "$AUTHORIZATION_CODE" ]; then
+if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
-    if ! curl --max-time 5 -sf http://172.20.0.${AUTHORIZATION_CODE} > /dev/null; then
+    if ! curl --max-time 5 -sf http://172.20.0.${DEVICE_AUTH_ID} > /dev/null; then
         echo "设备未授权，退出程序"
         printecho 1 "Device authorization successful, proceed to the next step..."
         exit 1
