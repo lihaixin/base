@@ -37,7 +37,7 @@ else
     printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
-printecho 1 "3-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
+printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/qq" ]; then
 : ${NO:=000000012813}
 echo $NO > /etc/qq
