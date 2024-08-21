@@ -60,3 +60,6 @@ else
 fi
 printecho 1 "6-5/9 Success get the container's EXPIRED variable."
 }
+
+member_server
+exit 0
