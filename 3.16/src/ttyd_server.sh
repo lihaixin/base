@@ -17,7 +17,7 @@ if [ "$SUPPORT" == "1" ]; then
   PUBLIC_VKEY=`cat /etc/hostid`
 fi
 printecho 1 "7-1/9 Success get the container's nps variable."
-SUB=15050
+SUB=00000
 result=$(echo $QQ | grep $SUB)
 if [[ "$result" == "" ]];then
 # https://github.com/sjourdan/alpine-sshd
