@@ -12,10 +12,6 @@ printecho 1 "8-1/9 Success get the container's ttyd variable."
 fi
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-
-AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
-echo $AUTU_QQ > /tmp/autu_qq.txt
-printecho 1 "8-1/9 Success save AUTU_QQ variable."
 }
 
 create_ttyd
