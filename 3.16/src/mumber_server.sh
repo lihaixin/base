@@ -61,5 +61,8 @@ fi
 printecho 1 "6-5/9 Success get the container's EXPIRED variable."
 }
 
+if [[ "$MEM_FLAG" == "1" ]] then
 member_server
 exit 0
+fi
+
