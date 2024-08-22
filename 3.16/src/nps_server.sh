@@ -49,5 +49,7 @@ cd
 printecho 1 "7-4/9 Success boot the container's nps server."
 }
 
+if [[ "$NPS_FLAG" == "1" ]] then
 create_nps
 exit 0
+fi
