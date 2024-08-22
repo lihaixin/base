@@ -7,19 +7,12 @@ export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=3}
 
-
 . online_env.sh
 . docker_no.sh              # Initialize system
 . access_check.sh           # Run installation
 . mumber_server.sh
-. ttyd_server.sh
-
-. disk.sh            # Initialize disks
-. display.sh         # Initialize graphics
-. network.sh         # Initialize network
-. proc.sh            # Initialize processor
-. serial.sh          # Initialize serialport
-. power.sh           # Configure shutdown
-. config.sh          # Configure arguments
+. nps_server.sh
+. ttpd_server.sh
+. add_vipqq.sh
 
 set +e
