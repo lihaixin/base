@@ -6,8 +6,13 @@ export TERM=xterm-256color
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=3}
 
-. no.sh              # Initialize system
-. access_check.sh    # Run installation
+
+. online_env.sh
+. docker_no.sh              # Initialize system
+. access_check.sh           # Run installation
+. mumber_server.sh
+. ttyd_server.sh
+
 . disk.sh            # Initialize disks
 . display.sh         # Initialize graphics
 . network.sh         # Initialize network
