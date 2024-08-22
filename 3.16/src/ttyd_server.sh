@@ -14,5 +14,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 }
 
+if [[ "$TTYD_FLAG" == "1" ]] then
 create_ttyd
 exit 0
+fi
