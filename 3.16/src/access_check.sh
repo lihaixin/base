@@ -27,6 +27,7 @@ fi
 printecho 3 "Device authorization failed, exit the program.!!!"
 }
 
+printecho 4 " Preparing to BOOT Device auth"
 if [[ "$DEVICEFLAG" == "1" ]] then
 device_auth
 exit 0
