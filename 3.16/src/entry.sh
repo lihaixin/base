@@ -16,3 +16,5 @@ source /usr/bin/debug_utils.sh
 . add_vipqq.sh
 
 set +e
+
+ping 127.0.0.2 1> /dev/null 2>&1 &
