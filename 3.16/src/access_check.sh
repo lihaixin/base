@@ -12,7 +12,7 @@ get_ip() {
     [[ -z $WANIP ]] &&printecho 3 "这垃圾网络小鸡扔了吧!" &&exit
 }
 
-device_auth(){
+device_auth() {
 get_ip
 LAST_DIGIT_EXTERNAL_IP=${ip##*.}
 
