@@ -1,4 +1,6 @@
 #!/bin/sh
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+export PATH
 # NOTICE                     SN          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHBRANCH
 # Telegram:@sanjin 0000210012301280103 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
