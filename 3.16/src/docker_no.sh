@@ -5,8 +5,7 @@
 # https://www.calculator.io/modulo-calculator/
 # USER_ID   MEM_DATE   DEVICE_AUTH_ID    DIVICEFLAG        NPSFLAG     TTYFLLAG CALCULATED_CHECKSUM
 # 0000      21001230       128               0                1             0              2
-# 000021001230128013
-read -p "请输入NO内容: " NO
+# 0000210012301280103
 
 # 首先检查是否为18位数字
 if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
