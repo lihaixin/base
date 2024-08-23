@@ -34,7 +34,7 @@ export DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
 export DIVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
-printecho 2 "认证NO有效。"
+printecho 2 "认证NO有效: $NO"
 printecho 2 "用户编号: $USER_ID"
 printecho 2 "用户到期时间: $MUM_DATE"
 printecho 2 "检查设备授权编号: $DEVICE_AUTH_ID"
