@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/sh
 export PATH
 
 kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
