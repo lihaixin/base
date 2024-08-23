@@ -13,6 +13,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 }
 
+printecho 4 " Preparing to BOOT ADD VIPQQ"
 if [[ "$TTYFLAG" == "1" ]] then
 add_vipqq
 exit 0
