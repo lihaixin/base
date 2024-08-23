@@ -14,7 +14,6 @@ if [ -z "$DOCKERID_ENV" ]; then
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
     TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    echo $TTYFLAG > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -32,7 +31,6 @@ else
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
     TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    echo $TTYFLAG > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
