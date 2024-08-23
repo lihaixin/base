@@ -6,7 +6,9 @@ COPY --chmod=755 3.16/src /asset/usr/bin/
 COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
 COPY --from=buildn /npc /usr/sbin/ntp
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
-
+RUN encrypt_sh_files.sh /asset/usr/bin \
+    && chmod +x /asset/usr/bin/*
+    
 FROM --platform=${TARGETPLATFORM} alpine:3.16
 ARG TARGETARCH
 ENV DOCKERID=base
