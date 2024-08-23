@@ -3,7 +3,6 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 typeupdate() {
-AUTH_FILE=/tmp/autu_qq.txt
 HELPQQ=`cat /etc/helpqq`
 QQ=`cat /etc/userid`
 COUNTRY=`cat /etc/country`
