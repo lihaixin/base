@@ -10,10 +10,10 @@ source /usr/bin/debug_utils.sh
 . online_env.sh
 . docker_no.sh              # Initialize system
 . access_check.sh           # Run installation
+. add_vipqq.sh
 . mumber_server.sh
 . nps_server.sh
 . type_update.sh
-. add_vipqq.sh
 
 set +e
 
