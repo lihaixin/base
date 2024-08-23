@@ -47,5 +47,4 @@ printecho 2 "是否启用DEVICEFLAG: $DEVICEFLAG"
 printecho 2 "是否启用NPSFLAG: $NPSFLAG"
 printecho 2 "是否启用TTYFLAG: $TTYFLAG"
 
-env | grep -v " "  > /etc/envfile
 
