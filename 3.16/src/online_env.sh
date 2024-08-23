@@ -1,5 +1,5 @@
 #!/bin/sh
-# NOTICE       HELP_Y_N  HELPQQ          GHPROXY             GHUSER           GHPASSWORD                   GHREPO   GHAUTH   NPSFLAG DEVICEFLAG
+# NOTICE       TTY  HELPQQ          GHPROXY             GHUSER           GHPASSWORD                   GHREPO   GHAUTH   NPSFLAG DEVICEFLAG
 # Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master 0 0
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
@@ -13,7 +13,8 @@ if [ -z "$DOCKERID_ENV" ]; then
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    TTY=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    echo $TTY > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -30,7 +31,8 @@ else
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    TTY=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    echo $TTY > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
