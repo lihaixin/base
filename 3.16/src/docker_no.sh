@@ -5,8 +5,9 @@
 # https://www.calculator.io/modulo-calculator/
 # USER_ID   MEM_DATE   DEVICE_AUTH_ID    DIVICEFLAG        NPSFLAG     TTYFLLAG CALCULATED_CHECKSUM
 # 0000      21001230       128               0                1             0              2
-# 0000210012301281003
-
+# 0000210012301280002
+# 0000210012301280114
+# 0000210012301281115
 # 首先检查是否为18位数字
 if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
     printecho 1 "错误：NO必须是19位数字。"
