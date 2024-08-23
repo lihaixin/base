@@ -35,36 +35,20 @@ git init 1> /dev/null 2>&1
 git config core.sparseCheckout true
 fi
 
-if [ `grep -c $QQ $AUTH_FILE` -ne "0" ]; then
-  MODULERDIR=$DOCKERID/module/$QQ
-  : ${MODULEGITDIR:=$MODULERDIR}
-  git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
-  # cat .git/info/sparse-checkout
-  if [ "$COUNTRY" == "cn" ]; then
-    proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-    proxychains4 git pull origin master 1> /dev/null 2>&1
-  else
-    git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-    git pull origin master 1> /dev/null 2>&1
-  fi
-  printecho 1 "1/2 Success in updating types, use <proxytype> to view the newly supported types."
+MODULERDIR=$DOCKERID/module/$QQ
+: ${MODULEGITDIR:=$MODULERDIR}
+git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
+# cat .git/info/sparse-checkout
+
+if [ "$COUNTRY" == "cn" ]; then
+  proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
+  proxychains4 git pull origin master 1> /dev/null 2>&1
+else
+  git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
+  git pull origin master 1> /dev/null 2>&1
 fi
 
-if [ `grep -c $QQ $AUTH_FILE` -eq "0" ]; then
-  QQ=$HELPQQ
-  MODULERDIR=$DOCKERID/module/$QQ
-  : ${MODULEGITDIR:=$MODULERDIR}
-  git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
-  # cat .git/info/sparse-checkout
-  if [ "$COUNTRY" == "cn" ]; then
-    proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-    proxychains4 git pull origin master 1> /dev/null 2>&1
-  else
-    git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-    git pull origin master 1> /dev/null 2>&1
-  fi
-   printecho 3  "1/2 Unauthorized QQ, please contact: $HELPQQ to add more types."
-fi 
+printecho 1 "Success in updating types, use <proxytype> to view the newly supported types."
 
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 cd - 
