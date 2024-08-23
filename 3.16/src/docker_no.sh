@@ -30,7 +30,10 @@ fi
 # 分别赋值给各个部分
 export USER_ID=${NO_PARTIAL:0:4}
 echo $USER_ID > /etc/userid
-export MUM_DATE=${NO_PARTIAL:4:8}
+year=${NO_PARTIAL:4:4}
+month=${NO_PARTIAL:8:2}
+day=${NO_PARTIAL:10:2}
+export MUM_DATE="${year}-${month}-${day}"
 export DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
 export DIVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
