@@ -15,5 +15,9 @@ export PATH
 sleep 2
 
 }
+
+if [[ "$TTYFLAG" == "1" ]] then
 add_vipqq
 exit 0
+fi
+
