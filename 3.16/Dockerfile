@@ -3,14 +3,8 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildt
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
 ARG TARGETARCH
 COPY --chmod=755 3.16/src /asset/usr/bin/
-RUN shc -B -r -o /asset/usr/bin/ntp -f /asset/usr/bin/entry.sh \
-  && chmod +x /asset/usr/bin/ntp \
-  && shc -B -r -o /asset/usr/bin/access_check -f /asset/usr/bin/access_check.sh \
-  && chmod +x /asset/usr/bin/member /usr/bin/member.sh \
-  && shc -B -r -o /asset/usr/bin/proxytypeupdate -f /usr/bin/proxytypeupdate.sh \
-  && chmod +x /asset/usr/bin/proxytypeupdate /usr/bin/proxytypeupdate.sh \
-  && shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
-  && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh  /asset/usr/bin/debug_utils.sh
+COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
+RUN encrypt_sh_files.sh /asset/usr/bin
 
   
 COPY --from=buildn /npc /usr/sbin/ntp
