@@ -36,7 +36,7 @@ export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
 printecho 2 "认证NO有效。"
 printecho 2 "用户编号: $USER_ID"
-printecho 2 "NUM到期时间: $MUM_DATE"
+printecho 2 "用户到期时间: $MUM_DATE"
 printecho 2 "检查设备授权编号: $DEVICE_AUTH_ID"
 printecho 2 "是否启用DIVICEFLAG: $DIVICEFLAG"
 printecho 2 "是否启用NPSFLAG: $NPSFLAG"
