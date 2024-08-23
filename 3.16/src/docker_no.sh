@@ -29,7 +29,7 @@ fi
 
 # 分别赋值给各个部分
 export USER_ID=${NO_PARTIAL:0:4}
-echo $USER_ID > /etc/qq.txt
+echo $USER_ID > /etc/userid
 export MUM_DATE=${NO_PARTIAL:4:8}
 export DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
 export DIVICEFLAG=${NO_PARTIAL:15:1}
