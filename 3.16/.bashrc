@@ -26,15 +26,8 @@ alias reboot='pkill -s 1;sleep 1;pkill -s 1'
 echo -e -n '\E[1;34m'
 figlet -k -f big -c -m-1 -w 120 "Welcome `hostname`"
 echo " # ------------------------------------------------------------------------------------------------ #"
-if [ -f "/tmp/member" ]; then
-MEMBER=`cat /tmp/member`
-if [ "$MEMBER" == "0" ]; then
-echo " # `cat /tmp/npsnotice` "
+echo " # 特别说明： `cat /tmp/npsnotice` "
 echo " # 容器ID： `cat /etc/dockerid` "
-else
-echo " # 容器ID： `cat /etc/dockerid` "
-fi
-fi
 echo " # 查看代理IP    输入 <proxyip> "
 echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
