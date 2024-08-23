@@ -41,7 +41,7 @@ fi
 
 printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/no" ]; then
-: ${NO:=000021001230128002}
+: ${NO:=0000210012301280103}
 echo $NO > /etc/no
 export N0 GHPROXY GITURL
 echo $HELPQQ > /etc/helpqq
