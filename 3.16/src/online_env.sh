@@ -1,6 +1,6 @@
 #!/bin/sh
-# NOTICE       TTYFLAG HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHAUTH   NPSFLAG DEVICEFLAG
-# Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master       0       0
+# NOTICE                     NO          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHAUTH
+# Telegram:@sanjin 0000210012301280103 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 : ${DOCKERID:=base}
@@ -13,7 +13,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    NO=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -21,8 +21,6 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
-    NPSFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $9}'`
-    DEVICEFLAG==`echo $DOCKERID_ENV | awk -F " " '{ print $10}'`
     printecho 1 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
@@ -30,7 +28,7 @@ else
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    NO=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -38,8 +36,6 @@ else
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
-    NPSFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $9}'`
-    DEVICEFLAG==`echo $DOCKERID_ENV | awk -F " " '{ print $10}'`
     printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
