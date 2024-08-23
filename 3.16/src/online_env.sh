@@ -15,6 +15,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     echo $NOTICE > /tmp/npsnotice
     SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    echo $HELPQQ > /etc/helpqq
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
@@ -30,6 +31,7 @@ else
     echo $NOTICE > /tmp/npsnotice
     SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
+    echo $HELPQQ > /etc/helpqq
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
@@ -39,14 +41,10 @@ else
     printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
-printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
-if [ ! -f "/etc/no" ]; then
+printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's GIT variables"
 : ${NO:=$SN}
-echo $NO > /etc/no
 export N0 GHPROXY GITURL
-echo $HELPQQ > /etc/helpqq
-fi
-printecho 1 "2-2/9 Success get $DOCKERID ontainer's HELP variables"
+printecho 1 "2-2/9 Success get $DOCKERID ontainer's GIT variables"
 
 printecho 1 "3-1/9 Preparing to get the container's geographic location variables."
 if [ ! -f "/etc/country" ]; then
