@@ -39,8 +39,8 @@ echo " # 查看代理IP    输入 <proxyip> "
 echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
 echo " # ------------------------------------------------------------------------------------------------ #"
-if [ -f "/tmp/expired" ]; then
-/usr/bin/member
+if [ -f "/etc/tty" ]; then
+/usr/bin/tty_server
 fi
 
 echo -e -n '\E[1;34m'
