@@ -44,23 +44,23 @@ else
 fi
 
 printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
-if [ ! -f "/etc/qq" ]; then
+if [ ! -f "/etc/no" ]; then
 : ${NO:=000021001230128002}
 echo $NO > /etc/no
+export N0
 echo $HELPQQ > /etc/helpqq
-fi
-touch /tmp/autu_qq.txt
-if [ "$HELP_Y_N" -eq 0 ]; then
-    echo 0 > /tmp/expired
-    exit 0
 fi
 printecho 1 "2-2/9 Success get $DOCKERID ontainer's HELP variables"
 
 printecho 1 "3-1/9 Preparing to get the container's geographic location variables."
-if [ "$COUNTRY" == "" ]; then
-COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
-COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
-: ${COUNTRY:=$COUNTRYONLINE}
+if [ ! -f "/etc/country" ]; then
+    if [ "$COUNTRY" == "" ]; then
+    COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
+    COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
+    : ${COUNTRY:=$COUNTRYONLINE}
+    export COUNTRY
+    echo $COUNTRY > /etc/country
+    fi
 fi
 printecho 1 "3-2/9 Success get the container's geographic location variables."
 
@@ -68,7 +68,6 @@ printecho 1 "4-1/9 Preparing to importing the local environment variables of the
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
-echo 1 > /tmp/expired
 printecho 1 "4-2/9 Success importing the local environment variables of the container."
 
 printecho 1  "5-1/9 Preparing to generating the container ID variable."
@@ -81,9 +80,4 @@ HOSTNAME2=`hostname`
 DOCKER2ID=$DOCKERID-$COUNTRY-$QQ-$HOSTID-$HOSTNAME
 echo $DOCKER2ID > /etc/dockerid
 fi
-
-if [ ! -f "/etc/support" ]; then
-echo 0 > /etc/support
-fi
-SUPPORT=`cat /etc/support`
 printecho 1  "5-2/9 Success generating the container ID variable."
