@@ -2,57 +2,13 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-source /usr/bin/debug_utils.sh
-: ${DEBUG:=4}
-
-: ${DOCKERID:=base}
-# 获取环境变量值
-DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
-
-# 检查变量是否为空
-if [ -z "$DOCKERID_ENV" ]; then
-    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    # 可能需要的其他处理逻辑
-else
-    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    HELP_Y_N=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-fi
-
+typeupdate() {
 AUTH_FILE=/tmp/autu_qq.txt
 HELPQQ=`cat /etc/helpqq`
-QQ=`cat /etc/qq`
-
-if [ "$COUNTRY" == "" ]; then
-COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
-COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
-: ${COUNTRY:=$COUNTRYONLINE}
-fi
-
-GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
-
+QQ=`cat /etc/userid`
+COUNTRY=`cat /etc/country`
 : ${MODULEGITURL:=$GITURL}
-
 : ${MODULELDIR:=/root}
-
 
 #############生成代理文件################
 HHPROXY=`dig -t txt hhproxy.nps.15099.net +short`
@@ -112,4 +68,9 @@ fi
 
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 cd - 
-exit
+}
+
+if [[ "$UPDATE" == "1" ]] then
+typeupdate
+exit 0
+fi
