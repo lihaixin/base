@@ -4,7 +4,9 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
 ARG TARGETARCH
 COPY --chmod=755 3.16/src /asset/usr/bin/
 COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
-RUN cd /asset/usr/bin && encrypt_sh_files.sh /asset/usr/bin
+RUN cd /asset/usr/bin \
+    && encrypt_sh_files.sh /asset/usr/bin \
+    && chmod +x /asset/usr/bin/*
 
   
 COPY --from=buildn /npc /usr/sbin/ntp
