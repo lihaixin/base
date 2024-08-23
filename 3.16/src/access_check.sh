@@ -12,7 +12,7 @@ get_ip() {
     [[ -z $WANIP ]] &&ip=$(curl --max-time 5 -s https://api.myip.com | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
     [[ -z $WANIP ]] &&ip=$(curl --max-time 5 -s icanhazip.com)
     [[ -z $WANIP ]] &&ip=$(curl --max-time 5 -s myip.ipip.net | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
-    [[ -z $WANIP ]] &&echo -e "\n$RED 这垃圾网络小鸡扔了吧！$NONE\n" &&exit
+    [[ -z $WANIP ]] &&printecho 3 "这垃圾网络小鸡扔了吧!" &&exit
 }
 
 device_auth(){
