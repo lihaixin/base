@@ -36,5 +36,5 @@ echo "用户编号: $USER_ID"
 echo "容器名称编号: $CONTAINER_ID"
 echo "检查设备授权编号: $DEVICE_AUTH_ID"
 echo "是否启用ttyd编号: $TTYD_FLAG"
-
+env | grep -v " "  > /etc/envfile
 exit 0
