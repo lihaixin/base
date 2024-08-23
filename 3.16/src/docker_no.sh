@@ -14,7 +14,6 @@ if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
 fi
 
 # 删除可能的前导零并取前11位数字
-NO=000021001230128013
 CHECKSUM=${NO:18:1}
 NO_PARTIAL=${NO:0:18}
 NO_NO_LEADING_ZEROS=$(echo "$NO_PARTIAL" | sed 's/^0*//')
@@ -35,7 +34,6 @@ export DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
 export DIVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
-echo $TTYFLAG > /etc/tty
 printecho 2 "认证NO有效。"
 printecho 2 "用户编号: $USER_ID"
 printecho 2 "NUM到期时间: $MUM_DATE"
