@@ -1,7 +1,7 @@
-FROM --platform=${TARGETPLATFORM}  lihaixin/nps:c AS buildn
-FROM --platform=${TARGETPLATFORM}  lihaixin/ttyd AS buildt
-FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS build
-ARG TARGETARCH
+FROM  lihaixin/nps:c AS buildn
+FROM  lihaixin/ttyd AS buildt
+FROM  lihaixin/shc AS build
+
 COPY --chmod=755 3.16/src /asset/usr/bin/
 COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
 COPY --from=buildn /npc /usr/sbin/ntp
@@ -16,8 +16,7 @@ RUN shc -B -r -o /asset/usr/bin/add_vipqq -f /asset/usr/bin/add_vipqq.sh
 RUN shc -B -r -o /asset/usr/bin/tty_server -f /asset/usr/bin/tty_server.sh
 RUN shc -B -r -o /asset/usr/bin/type_update -f /asset/usr/bin/type_update.sh
     
-FROM --platform=${TARGETPLATFORM} alpine:3.16
-ARG TARGETARCH
+FROM  alpine:3.16
 ENV DOCKERID=base
 ENV TZ=Asia/Shanghai
 ENV PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
