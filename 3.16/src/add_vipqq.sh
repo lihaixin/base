@@ -3,17 +3,13 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
 add_vipqq() {
-AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
-echo $AUTU_QQ > /tmp/autu_qq.txt
-printecho 1 "8-1/9 Success save AUTU_QQ variable."
-VIPQQ=`cat /etc/qq | cut -c1-5`
-VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
-echo $VIPQQQ$VIPQQ 2100-12-30 > /tmp/autu_qq.txt
+USERID=`cat /etc/userid | cut -c1-5`
+VIPHOSTID=`cat /etc/hostid | sed 's/[^0-9]//g'`
+VIPQQ=`echo $VIPHOSTID$USERID | cut -c1-6`
+echo $VIPQQ 2100-12-30 > /tmp/autu_qq.txt
 printecho 1 "9-1/9 Success get the container's vipqq variable."
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-sleep 2
-
 }
 
 if [[ "$TTYFLAG" == "1" ]] then
