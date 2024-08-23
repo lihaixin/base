@@ -16,7 +16,7 @@ get_ip() {
 device_auth() {
 get_ip
 LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
-set +e
+
 if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
     if ! curl --max-time 5 -sf http://172.20.0.${DEVICE_AUTH_ID} > /dev/null; then
@@ -24,7 +24,7 @@ if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
         exit 1
     fi
 fi
-set -e
+
 }
 
 printecho 4 " Preparing to BOOT Device auth"
