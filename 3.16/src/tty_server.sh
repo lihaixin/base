@@ -20,7 +20,7 @@ done
 stty intr ^c
 stty echo
 }
-
+printecho 4 " Preparing to BOOT TTY SERVER"
 if [ "$TTYFLAG" == "1" ]; then
 inputmember
 fi 
