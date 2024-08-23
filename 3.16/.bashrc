@@ -2,6 +2,7 @@
 if [ -t 1 ]; then
 	export PS1="\e[1;34m[\e[1;33m\u@\e[1;32mD-\h\e[1;37m:\w\[\e[1;34m]\e[1;36m\\$ \e[0m"
 fi
+source /usr/bin/debug_utils.sh
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
