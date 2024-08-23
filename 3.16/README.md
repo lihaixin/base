@@ -7,7 +7,9 @@ docker buildx build --platform linux/arm64 -t lihaixin/base:3.16 .
 docker buildx build --platform linux/arm -t lihaixin/base:3.16 .
 docker buildx build --platform linux/386 -t lihaixin/base:3.16 . 
 ```
+## 版本
 
+3.16.04 大更新
 ## 运行
 
 ```
