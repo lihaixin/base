@@ -39,7 +39,7 @@ docker run -itd \
 ikuaiapp/base:3.16.03
 
 
-docker pull ikuaiapp/base:3.16.03
+docker pull ikuaiapp/base:3.16.04
 docker stop base  && docker rm base 
 docker run -itd \
 --privileged \
@@ -47,7 +47,7 @@ docker run -itd \
 --name base \
 --restart=always \
 --net=host \
-ikuaiapp/base:3.16.03
+ikuaiapp/base:3.16.04
 
 ```
 
