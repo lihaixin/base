@@ -19,12 +19,11 @@ LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
 if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
     if ! curl --max-time 5 -sf http://172.20.0.${DEVICE_AUTH_ID} > /dev/null; then
-        echo "设备未授权，退出程序"
-        printecho 1 "Device authorization successful, proceed to the next step..."
+        printecho 1 "Device authorization failed, exit the program.!!!"
         exit 1
     fi
 fi
-printecho 3 "Device authorization failed, exit the program.!!!"
+
 }
 
 printecho 4 " Preparing to BOOT Device auth"
