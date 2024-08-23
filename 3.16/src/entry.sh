@@ -8,8 +8,8 @@ source /usr/bin/debug_utils.sh
 : ${DEBUG:=3}
 
 . online_env.sh
-. docker_no.sh              # Initialize system
-. access_check.sh           # Run installation
+. docker_no.sh
+. access_check.sh
 . add_vipqq.sh
 . mumber_server.sh
 . nps_server.sh
