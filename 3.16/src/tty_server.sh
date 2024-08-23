@@ -20,7 +20,7 @@ done
 stty intr ^c
 stty echo
 }
-TTY=`cat /etc/tty`
-if [ "$TTY" == "1" ]; then
+TTYFLAG=`cat /etc/tty`
+if [ "$TTYFLAG" == "1" ]; then
 inputmember
 fi 
