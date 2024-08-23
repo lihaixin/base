@@ -13,8 +13,8 @@ if [ -z "$DOCKERID_ENV" ]; then
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    TTY=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    echo $TTY > /etc/tty
+    TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    echo $TTYFLAG > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -31,8 +31,8 @@ else
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    TTY=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    echo $TTY > /etc/tty
+    TTYFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    echo $TTYFLAG > /etc/tty
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
