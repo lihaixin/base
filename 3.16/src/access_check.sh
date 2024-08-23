@@ -3,8 +3,6 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 RED='\033[0;31m'
 NONE='\033[0m'
 
-# 设定设备授权码变量
-DEVICE_AUTH_ID=80
 
 get_ip() {
     WANIP=""
@@ -17,6 +15,7 @@ get_ip() {
     [[ -z $WANIP ]] &&echo -e "\n$RED 这垃圾网络小鸡扔了吧！$NONE\n" &&exit
 }
 
+device_auth(){
 get_ip
 LAST_DIGIT_EXTERNAL_IP=${ip##*.}
 
@@ -28,6 +27,10 @@ if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
         exit 1
     fi
 fi
-
 printecho 3 "Device authorization failed, exit the program.!!!"
+}
 
+if [[ "$DEVICEFLAG" == "1" ]] then
+device_auth
+exit 0
+fi
