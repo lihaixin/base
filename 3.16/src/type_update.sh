@@ -74,3 +74,4 @@ if [[ "$UPDATE" == "1" ]]; then
 typeupdate
 fi
 unset GITURL
+env | grep -v " "  > /etc/envfile
