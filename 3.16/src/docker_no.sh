@@ -10,7 +10,7 @@
 # 0000210012300461114
 # 首先检查是否为18位数字
 if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
-    printecho 1 "错误：NO必须是19位数字。"
+    printecho 1 "The content of the NO variable must be a 19-digit number."
     exit 1
 fi
 
@@ -23,7 +23,7 @@ CALCULATED_CHECKSUM=$((NO_NO_LEADING_ZEROS % 9))
 
 # 检查计算的校验位是否与用户输入的最后一位相同
 if [ "$CALCULATED_CHECKSUM" -ne "$CHECKSUM" ]; then
-    printecho 1 "错误：NO的内容不正确，校验位不符。"
+    printecho 1 "The content of the NO variable is incorrect."
     exit 1
 fi
 
