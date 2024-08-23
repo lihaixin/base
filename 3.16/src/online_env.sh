@@ -1,6 +1,6 @@
 #!/bin/sh
-# NOTICE       HELP_Y_N  HELPQQ          GHPROXY             GHUSER           GHPASSWORD                   GHREPO   GHAUTH   
-# Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
+# NOTICE       HELP_Y_N  HELPQQ          GHPROXY             GHUSER           GHPASSWORD                   GHREPO   GHAUTH   NPSFLAG DEVICEFLAG
+# Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master 0 0
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 : ${DOCKERID:=base}
@@ -21,6 +21,8 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
+    NPSFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $9}'`
+    DEVICEFLAG==`echo $DOCKERID_ENV | awk -F " " '{ print $10}'`
     printecho 1 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
@@ -36,13 +38,15 @@ else
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
+    NPSFLAG=`echo $DOCKERID_ENV | awk -F " " '{ print $9}'`
+    DEVICEFLAG==`echo $DOCKERID_ENV | awk -F " " '{ print $10}'`
     printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
 printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/qq" ]; then
-: ${NO:=000000012813}
-echo $NO > /etc/qq
+: ${NO:=000021001230128002}
+echo $NO > /etc/no
 echo $HELPQQ > /etc/helpqq
 fi
 touch /tmp/autu_qq.txt
