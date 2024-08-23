@@ -16,4 +16,6 @@ export PATH
 printecho 4 " Preparing to BOOT ADD VIPQQ"
 if [[ "$TTYFLAG" == "1" ]]; then
 add_vipqq
+else
+rm -rf /etc/tty
 fi
