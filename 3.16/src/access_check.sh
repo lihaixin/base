@@ -1,8 +1,5 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-RED='\033[0;31m'
-NONE='\033[0m'
-
 
 get_ip() {
     WANIP=""
