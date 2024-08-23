@@ -5,6 +5,7 @@
 # https://www.calculator.io/modulo-calculator/
 # USER_ID   MEM_DATE   DEVICE_AUTH_ID    DIVICEFLAG        NPSFLASG     CALCULATED_CHECKSUM
 # 0000      21001230       128               0                1                2
+# 000021001230128013
 read -p "请输入NO内容: " NO
 
 # 首先检查是否为18位数字
@@ -14,9 +15,10 @@ if ! [[ $NO =~ ^[0-9]{18}$ ]]; then
 fi
 
 # 删除可能的前导零并取前11位数字
+NO=000021001230128013
 CHECKSUM=${NO:17:1}
 NO_PARTIAL=${NO:0:17}
-NO_NO_LEADING_ZEROS=${NO_PARTIAL#0}
+NO_NO_LEADING_ZEROS=$(echo "$NO_PARTIAL" | sed 's/^0*//')
 # 计算校验位，即前11位数字除以9的余数
 CALCULATED_CHECKSUM=$((NO_NO_LEADING_ZEROS % 9))
 
@@ -28,7 +30,7 @@ fi
 
 # 分别赋值给各个部分
 USER_ID=${NO_PARTIAL:0:4}
-MUM_DATE=${NO_PARTIAL:4:12}
+MUM_DATE=${NO_PARTIAL:4:8}
 DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
 DIVICEFLAG=${NO_PARTIAL:15:1}
 NPSFLAG=${NO_PARTIAL:16:1}
