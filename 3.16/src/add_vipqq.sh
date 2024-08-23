@@ -14,6 +14,6 @@ export PATH
 }
 
 printecho 4 " Preparing to BOOT ADD VIPQQ"
-if [[ "$TTYFLAG" == "1" ]] then
+if [[ "$TTYFLAG" == "1" ]]; then
 add_vipqq
 fi
