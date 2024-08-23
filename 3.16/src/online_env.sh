@@ -1,6 +1,6 @@
 #!/bin/sh
-# NOTICE       TTY  HELPQQ          GHPROXY             GHUSER           GHPASSWORD                   GHREPO   GHAUTH   NPSFLAG DEVICEFLAG
-# Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master 0 0
+# NOTICE       TTYFLAG HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHAUTH   NPSFLAG DEVICEFLAG
+# Telegram:@sanjin 1 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master       0       0
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 : ${DOCKERID:=base}
