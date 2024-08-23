@@ -1,5 +1,5 @@
 #!/bin/sh
-# NOTICE                     NO          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHBRANCH
+# NOTICE                     SN          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHBRANCH
 # Telegram:@sanjin 0000210012301280103 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
@@ -13,7 +13,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    NO=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -28,7 +28,7 @@ else
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
-    NO=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
+    SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
     HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
     GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
     GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
@@ -41,7 +41,7 @@ fi
 
 printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/no" ]; then
-: ${NO:=0000210012301280103}
+: ${NO:=$SN}
 echo $NO > /etc/no
 export N0 GHPROXY GITURL
 echo $HELPQQ > /etc/helpqq
