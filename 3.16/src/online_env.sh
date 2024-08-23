@@ -1,5 +1,5 @@
 #!/bin/sh
-# NOTICE                     NO          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHAUTH
+# NOTICE                     NO          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHBRANCH
 # Telegram:@sanjin 0000210012301280103 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
@@ -20,7 +20,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
+    GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
     printecho 1 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
@@ -35,7 +35,7 @@ else
     GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    GHAUTH="https://raw.githubusercontent.com/$GHUSER/$GHREPO/$GHBRANCH/"
+    GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
     printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
@@ -43,7 +43,7 @@ printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's HELP variables"
 if [ ! -f "/etc/no" ]; then
 : ${NO:=000021001230128002}
 echo $NO > /etc/no
-export N0
+export N0 GHPROXY GITURL
 echo $HELPQQ > /etc/helpqq
 fi
 printecho 1 "2-2/9 Success get $DOCKERID ontainer's HELP variables"
