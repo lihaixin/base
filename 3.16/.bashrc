@@ -33,7 +33,7 @@ echo " # 测试代理速度   输入 <proxyspeed> "
 echo " # 重启代理程序   输入 <proxyreboot> "
 echo " # ------------------------------------------------------------------------------------------------ #"
 if [ -f "/etc/tty" ]; then
-/usr/bin/tty_server
+/usr/bin/tty_server.sh
 fi
 
 echo -e -n '\E[1;34m'
