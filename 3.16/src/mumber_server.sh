@@ -5,11 +5,11 @@ member_server() {
 ENDDATE=$(date -d $MUM_DATE +%s)
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	printecho 2 "the container's NO had EXPIRED ."
+	printecho 1 "the container's NO had EXPIRED ."
 	exit 1
 fi
 }
-
+printecho 4 " Preparing to BOOT member SERVER"
 member_server
 
 
