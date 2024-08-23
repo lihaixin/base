@@ -14,5 +14,5 @@ set -e
 . mumber_server.sh
 . nps_server.sh
 . type_update.sh
-
+set +e
 ping 127.0.0.2 1> /dev/null 2>&1 &
