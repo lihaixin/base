@@ -12,7 +12,7 @@ source /usr/bin/debug_utils.sh
 . access_check.sh           # Run installation
 . mumber_server.sh
 . nps_server.sh
-. ttpd_server.sh
+. typeupdate.sh
 . add_vipqq.sh
 
 set +e
