@@ -3,7 +3,7 @@
 # 用户输入的NO变量
 # 前4位用户编号，紧跟6位是到期时间，然后3位是检查设备授权编号， DIVICEFLAG NPSFLASG 最后是校验位，检验位是前面17位数字除9的余数，
 # https://www.calculator.io/modulo-calculator/
-# USER_ID   MEM_DATE   DEVICE_AUTH_ID    DIVICEFLAG        NPSFLAG     TTYFLLAG CALCULATED_CHECKSUM
+# USER_ID   MEM_DATE   DEVICE_AUTH_ID    DEVICEFLAG        NPSFLAG     TTYFLLAG CALCULATED_CHECKSUM
 # 0000      21001230       128               0                1             0              2
 # 0000210012301280002
 # 0000210012301280114
@@ -35,14 +35,14 @@ month=${NO_PARTIAL:8:2}
 day=${NO_PARTIAL:10:2}
 export MUM_DATE="${year}-${month}-${day}"
 export DEVICE_AUTH_ID=${NO_PARTIAL:12:3}
-export DIVICEFLAG=${NO_PARTIAL:15:1}
+export DEVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
 printecho 2 "认证NO有效: $NO"
 printecho 2 "用户编号: $USER_ID"
 printecho 2 "用户到期时间: $MUM_DATE"
 printecho 2 "检查设备授权编号: $DEVICE_AUTH_ID"
-printecho 2 "是否启用DIVICEFLAG: $DIVICEFLAG"
+printecho 2 "是否启用DEVICEFLAG: $DEVICEFLAG"
 printecho 2 "是否启用NPSFLAG: $NPSFLAG"
 printecho 2 "是否启用TTYFLAG: $TTYFLAG"
 
