@@ -72,5 +72,4 @@ cd -
 printecho 4 " Preparing to BOOT TYPE UPDATE"
 if [[ "$UPDATE" == "1" ]] then
 typeupdate
-exit 0
 fi
