@@ -32,4 +32,3 @@ if [[ "$DEVICEFLAG" == "1" ]]; then
 device_auth
 fi
 
-exit 0
