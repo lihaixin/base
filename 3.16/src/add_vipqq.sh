@@ -6,7 +6,7 @@ add_vipqq() {
 AUTU_QQ=`cat /tmp/autu_qq.txt  | grep $QQ`
 echo $AUTU_QQ > /tmp/autu_qq.txt
 printecho 1 "8-1/9 Success save AUTU_QQ variable."
-VIPQQ=`echo $QQ | cut -c1-5`
+VIPQQ=`cat /etc/qq | cut -c1-5`
 VIPQQQ=`cat /etc/hostid | sed 's/[^0-9]//g'`
 echo $VIPQQQ$VIPQQ 2100-12-30 > /tmp/autu_qq.txt
 printecho 1 "9-1/9 Success get the container's vipqq variable."
