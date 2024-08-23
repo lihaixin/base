@@ -69,7 +69,7 @@ fi
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 cd - 
 }
-
+printecho 4 " Preparing to BOOT TYPE UPDATE"
 if [[ "$UPDATE" == "1" ]] then
 typeupdate
 exit 0
