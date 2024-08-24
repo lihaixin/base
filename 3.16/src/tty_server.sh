@@ -29,7 +29,11 @@ done
 stty intr ^c
 stty echo
 }
-TTYFLAG=`cat /etc/tty`
-if [ "$TTYFLAG" == "1" ]; then
-inputmember
-fi 
+
+if [ -f /tmp/autu_qq.txt ]; then
+    # 检查TTYFLAG变量的值
+    TTYFLAG=`cat /etc/tty`
+    if [ "$TTYFLAG" == "1" ]; then
+        inputmember
+    fi
+fi
