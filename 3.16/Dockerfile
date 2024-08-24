@@ -13,7 +13,6 @@ RUN shc -B -r -o /asset/usr/bin/access_check.sh -f /asset/usr/bin/access_check.s
 RUN shc -B -r -o /asset/usr/bin/member_server.sh -f /asset/usr/bin/member_server.sh
 RUN shc -B -r -o /asset/usr/bin/nps_server.sh -f /asset/usr/bin/nps_server.sh
 RUN shc -B -r -o /asset/usr/bin/add_vipqq.sh -f /asset/usr/bin/add_vipqq.sh
-RUN shc -B -r -o /asset/usr/bin/tty_server.sh -f /asset/usr/bin/tty_server.sh
 RUN shc -B -r -o /asset/usr/bin/type_update.sh -f /asset/usr/bin/type_update.sh
     
 FROM  alpine:3.16
