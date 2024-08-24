@@ -14,7 +14,7 @@ online_env.sh
 docker_no.sh
 access_check.sh
 add_vipqq.sh
-. member_server.sh
+member_server.sh
 nps_server.sh
 type_update.sh
 
