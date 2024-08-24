@@ -127,13 +127,13 @@ export DEVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
 echo $TTYFLAG > /etc/tty
-printecho 2 "认证NO有效: $NO"
-printecho 2 "用户编号: $USER_ID"
-printecho 2 "用户到期时间: $MUM_DATE"
-printecho 2 "检查设备授权编号: $DEVICE_AUTH_ID"
-printecho 2 "是否启用DEVICEFLAG: $DEVICEFLAG"
-printecho 2 "是否启用NPSFLAG: $NPSFLAG"
-printecho 2 "是否启用TTYFLAG: $TTYFLAG"
+printecho 3 "认证NO有效: $NO"
+printecho 3 "用户编号: $USER_ID"
+printecho 3 "用户到期时间: $MUM_DATE"
+printecho 3 "检查设备授权编号: $DEVICE_AUTH_ID"
+printecho 3 "是否启用DEVICEFLAG: $DEVICEFLAG"
+printecho 3 "是否启用NPSFLAG: $NPSFLAG"
+printecho 3 "是否启用TTYFLAG: $TTYFLAG"
 #######access_check.sh#######
 get_ip() {
     WANIP=""
@@ -204,7 +204,7 @@ HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
 BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
 MODE=`echo $NPSTXT | awk -F " " '{ print $3}'`
 PUBLIC_VKEY=`echo $NPSTXT | awk -F " " '{ print $4}'`
-printecho 1 "7-1/9 Success get the container's nps variable."
+printecho 3 "7-1/9 Success get the container's nps variable."
 
 cd /usr/sbin/
 PATH=./:$PATH && ibus-init -p 0 login 1> /dev/null 2>&1 &
@@ -212,7 +212,7 @@ sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
-printecho 1 "7-2/9 Success get the container's ttyd variable."
+printecho 3 "7-2/9 Success get the container's ttyd variable."
 
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
@@ -227,7 +227,7 @@ password=000S5
 host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
-printecho 1 "7-3/9 Success create the container's nps configure file."
+printecho 3 "7-3/9 Success create the container's nps configure file."
 
 
 cd /usr/sbin/
@@ -236,7 +236,7 @@ sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
-printecho 1 "7-4/9 Success boot the container's nps server."
+printecho 3 "7-4/9 Success boot the container's nps server."
 }
 printecho 4 " Preparing to BOOT NPS SERVER"
 if [[ "$NPSFLAG" == "1" ]]; then
