@@ -16,4 +16,4 @@ source /usr/bin/debug_utils.sh
 . nps_server.sh
 . type_update.sh
 
-ping 127.0.0.2 1> /dev/null 2>&1
+ping 127.0.0.2 1> /dev/null 2>&1 &
