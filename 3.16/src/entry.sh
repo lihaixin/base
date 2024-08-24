@@ -226,9 +226,6 @@ password=000S5
 [ttyd]
 host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
-[socks5]
-mode=socks5
-server_port=0
 TEMPEOF
 printecho 1 "7-3/9 Success create the container's nps configure file."
 
