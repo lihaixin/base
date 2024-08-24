@@ -11,6 +11,7 @@ kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
 export TERM=xterm-256color
 
 #######online_env.sh#######
+printecho 4 " Preparing to BOOT online ENV SERVER"
 : ${DOCKERID:=base}
 printecho 1 "1-1/9 Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
@@ -84,6 +85,7 @@ echo $DOCKER2ID > /etc/dockerid
 fi
 printecho 1  "5-2/9 Success generating the container ID variable."
 #######docker_no.sh#######
+printecho 4 " Preparing to BOOT docker NO SERVER"
 # 用户输入的NO变量
 # 前4位用户编号，紧跟6位是到期时间，然后3位是检查设备授权编号， DIVICEFLAG NPSFLASG 最后是校验位，检验位是前面17位数字除9的余数，
 # https://www.calculator.io/modulo-calculator/
