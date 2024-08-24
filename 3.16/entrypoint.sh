@@ -1,4 +1,4 @@
 #!/bin/sh
-entry.sh &
-sleep infinity &
-wait $!
+entry.sh
+#sleep infinity &
+#wait $!
