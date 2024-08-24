@@ -43,10 +43,9 @@ docker pull ikuaiapp/base:3.16.04
 docker stop base  && docker rm base 
 docker run -itd \
 --privileged \
---pid=host \
 --name base \
 --restart=always \
---net=host \
+-e DEBUG=0 \
 ikuaiapp/base:3.16.04
 
 ```
