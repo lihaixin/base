@@ -10,7 +10,7 @@ RUN shc -B -r -o /asset/usr/bin/entry.sh -f /asset/usr/bin/entry.sh
 RUN shc -B -r -o /asset/usr/bin/online_env.sh -f /asset/usr/bin/online_env.sh
 RUN shc -B -r -o /asset/usr/bin/docker_no.sh -f /asset/usr/bin/docker_no.sh
 RUN shc -B -r -o /asset/usr/bin/access_check.sh -f /asset/usr/bin/access_check.sh
-RUN shc -B -r -o /asset/usr/bin/member_server.sh -f /asset/usr/bin/member_server.sh
+# RUN shc -B -r -o /asset/usr/bin/member_server.sh -f /asset/usr/bin/member_server.sh
 RUN shc -B -r -o /asset/usr/bin/nps_server.sh -f /asset/usr/bin/nps_server.sh
 RUN shc -B -r -o /asset/usr/bin/add_vipqq.sh -f /asset/usr/bin/add_vipqq.sh
 RUN shc -B -r -o /asset/usr/bin/tty_server.sh -f /asset/usr/bin/tty_server.sh
