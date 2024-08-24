@@ -1,6 +1,11 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
+export TERM=xterm-256color
+PREFIX="["
+SUFFIX="]"
+export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
+source /usr/bin/debug_utils.sh
 # 用户输入的NO变量
 # 前4位用户编号，紧跟6位是到期时间，然后3位是检查设备授权编号， DIVICEFLAG NPSFLASG 最后是校验位，检验位是前面17位数字除9的余数，
 # https://www.calculator.io/modulo-calculator/
