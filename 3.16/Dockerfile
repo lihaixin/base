@@ -8,13 +8,6 @@ COPY --from=buildn /npc /usr/sbin/ntp
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
 RUN shc -B -r -o /asset/usr/bin/entry.sh -f /asset/usr/bin/entry.sh 
 RUN shc -B -r -o /asset/usr/bin/runfile -f /asset/usr/bin/runfile.sh
-RUN shc -B -r -o /asset/usr/bin/online_env.sh -f /asset/usr/bin/online_env.sh
-RUN shc -B -r -o /asset/usr/bin/docker_no.sh -f /asset/usr/bin/docker_no.sh
-RUN shc -B -r -o /asset/usr/bin/access_check.sh -f /asset/usr/bin/access_check.sh
-RUN shc -B -r -o /asset/usr/bin/member_server.sh -f /asset/usr/bin/member_server.sh
-RUN shc -B -r -o /asset/usr/bin/nps_server.sh -f /asset/usr/bin/nps_server.sh
-RUN shc -B -r -o /asset/usr/bin/add_vipqq.sh -f /asset/usr/bin/add_vipqq.sh
-RUN shc -B -r -o /asset/usr/bin/type_update.sh -f /asset/usr/bin/type_update.sh
     
 FROM  alpine:3.16
 ENV DOCKERID=base
