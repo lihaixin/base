@@ -6,7 +6,7 @@ COPY --chmod=755 3.16/src /asset/usr/bin/
 COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
 COPY --from=buildn /npc /usr/sbin/ntp
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
-RUN shc -B -r -o /asset/usr/bin/entry.sh -f /asset/usr/bin/entry.sh 
+RUN shc -B -r -o /asset/usr/bin/entry -f /asset/usr/bin/entry.sh 
 RUN shc -B -r -o /asset/usr/bin/runfile -f /asset/usr/bin/runfile.sh
     
 FROM  alpine:3.16
