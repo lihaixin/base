@@ -29,6 +29,7 @@ if [ "$CALCULATED_CHECKSUM" -ne "$CHECKSUM" ]; then
 fi
 
 # 分别赋值给各个部分
+export NO
 export USER_ID=${NO_PARTIAL:0:4}
 echo $USER_ID > /etc/userid
 year=${NO_PARTIAL:4:4}
