@@ -10,7 +10,7 @@ get_ip() {
     [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s https://api.myip.com | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
     [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s icanhazip.com)
     [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s myip.ipip.net | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
-    [[ -z $WANIP ]] &&printecho 3 "这垃圾网络小鸡扔了吧!" &&exit
+    [[ -z $WANIP ]] &&printecho 3 "Container network is not working!" &&exit
 }
 
 device_auth() {
