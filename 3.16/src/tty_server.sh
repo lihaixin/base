@@ -29,6 +29,6 @@ done
 stty intr ^c
 stty echo
 }
-if [ "$TTYFLAG" == "1" ]; then
+if [ -f "/etc/tty" ]; then
 inputmember
 fi 
