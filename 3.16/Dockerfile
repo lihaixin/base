@@ -6,7 +6,7 @@ COPY --chmod=755 3.16/src /asset/usr/bin/
 COPY --chmod=755 3.16/encrypt_sh_files.sh /usr/bin
 COPY --from=buildn /npc /usr/sbin/ntp
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
-RUN shc -B -r -o /asset/usr/bin/entry.sh -f /asset/usr/bin/entry.sh 
+RUN shc -B -r -o /asset/usr/bin/entry -f /asset/usr/bin/entry.sh 
 RUN shc -B -r -o /asset/usr/bin/online_env -f /asset/usr/bin/online_env.sh
 RUN shc -B -r -o /asset/usr/bin/docker_no -f /asset/usr/bin/docker_no.sh
 RUN shc -B -r -o /asset/usr/bin/access_check -f /asset/usr/bin/access_check.sh
