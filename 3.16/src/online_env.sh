@@ -1,9 +1,6 @@
 #!/bin/sh
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
-# NOTICE                     SN          HELPQQ          GHPROXY              GHUSER             GHPASSWORD                   GHREPO  GHBRANCH
-# Telegram:@sanjin 0000210012301280103 1071852436 https://mirror.ghproxy.com/ lihaixin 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 base master
-
 : ${DOCKERID:=base}
 printecho 1 "1-1/9 Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
@@ -53,9 +50,9 @@ if [ ! -f "/etc/country" ]; then
     COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
     COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
     : ${COUNTRY:=$COUNTRYONLINE}
+    fi
     export COUNTRY
     echo $COUNTRY > /etc/country
-    fi
 fi
 printecho 1 "3-2/9 Success get the container's geographic location variables."
 
