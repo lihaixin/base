@@ -300,7 +300,7 @@ printecho 4 " Preparing to BOOT TYPE UPDATE"
 if [[ "$UPDATE" == "1" ]]; then
 typeupdate
 fi
-# unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
+unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
 env | grep -v " "  > /etc/envfile
 
 
