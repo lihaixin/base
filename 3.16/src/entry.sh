@@ -126,6 +126,7 @@ export DEVICE_AUTH_ID=$(echo "$DEVICE_ID" | sed 's/^0*//')
 export DEVICEFLAG=${NO_PARTIAL:15:1}
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
+echo $TTYFLAG > /etc/tty
 printecho 2 "认证NO有效: $NO"
 printecho 2 "用户编号: $USER_ID"
 printecho 2 "用户到期时间: $MUM_DATE"
