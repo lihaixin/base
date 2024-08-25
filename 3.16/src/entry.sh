@@ -31,7 +31,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
-    printecho 1 "1-2/9 Success get the base container's ENV variables"
+    printecho 2 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
     # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
@@ -47,15 +47,15 @@ else
     GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
     GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
     GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
-    printecho 1 "1-2/9 Success get the $DOCKERID container's ENV variables"
+    printecho 2 "1-2/9 Success get the $DOCKERID container's ENV variables"
 fi
 
-printecho 1 "2-1/9 Preparing to get $DOCKERID ontainer's GIT variables"
+printecho 2 "2-1/9 Preparing to get $DOCKERID ontainer's GIT variables"
 : ${NO:=$SN}
 export N0 GHPROXY GITURL
-printecho 1 "2-2/9 Success get $DOCKERID ontainer's GIT variables"
+printecho 2 "2-2/9 Success get $DOCKERID ontainer's GIT variables"
 
-printecho 1 "3-1/9 Preparing to get the container's geographic location variables."
+printecho 2 "3-1/9 Preparing to get the container's geographic location variables."
 if [ ! -f "/etc/country" ]; then
     if [ "$COUNTRY" == "" ]; then
     COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
@@ -65,15 +65,15 @@ if [ ! -f "/etc/country" ]; then
     export COUNTRY
     echo $COUNTRY > /etc/country
 fi
-printecho 1 "3-2/9 Success get the container's geographic location variables."
+printecho 2 "3-2/9 Success get the container's geographic location variables."
 
-printecho 1 "4-1/9 Preparing to importing the local environment variables of the container."
+printecho 2 "4-1/9 Preparing to importing the local environment variables of the container."
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
-printecho 1 "4-2/9 Success importing the local environment variables of the container."
+printecho 2 "4-2/9 Success importing the local environment variables of the container."
 
-printecho 1  "5-1/9 Preparing to generating the container ID variable."
+printecho 2  "5-1/9 Preparing to generating the container ID variable."
 if [ ! -f "/etc/hostid" ]; then
 HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
 echo $HOSTID > /etc/hostid
@@ -83,7 +83,7 @@ HOSTNAME2=`hostname`
 DOCKER2ID=$DOCKERID-$COUNTRY-$QQ-$HOSTID-$HOSTNAME
 echo $DOCKER2ID > /etc/dockerid
 fi
-printecho 1  "5-2/9 Success generating the container ID variable."
+printecho 2  "5-2/9 Success generating the container ID variable."
 #######docker_no.sh#######
 printecho 4 " Preparing to BOOT docker NO SERVER"
 # 用户输入的NO变量
@@ -96,7 +96,7 @@ printecho 4 " Preparing to BOOT docker NO SERVER"
 # 0000210012300461114
 # 首先检查是否为18位数字
 if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
-    printecho 1 "The content of the NO variable must be a 19-digit number."
+    printecho 2 "The content of the NO variable must be a 19-digit number."
     exit 1
 fi
 
@@ -109,7 +109,7 @@ CALCULATED_CHECKSUM=$((NO_NO_LEADING_ZEROS % 9))
 
 # 检查计算的校验位是否与用户输入的最后一位相同
 if [ "$CALCULATED_CHECKSUM" -ne "$CHECKSUM" ]; then
-    printecho 1 "The content of the NO variable is incorrect."
+    printecho 2 "The content of the NO variable is incorrect."
     exit 1
 fi
 
@@ -153,7 +153,7 @@ LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
 if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
     if ! curl --max-time 5 -sf http://172.20.0.${DEVICE_AUTH_ID} > /dev/null; then
-        printecho 1 "Device authorization failed, exit the program.!!!"
+        printecho 2 "Device authorization failed, exit the program.!!!"
         exit 1
     fi
 fi
@@ -171,7 +171,7 @@ VIPHOSTID=`cat /etc/hostid | sed 's/[^0-9]//g'`
 VIPQQ=`echo $VIPHOSTID$USERID | cut -c1-6`
 echo $VIPQQ > /tmp/autu_qq.txt
 echo $TTYFLAG >/etc/tty
-printecho 1 "9-1/9 Success get the container's vipqq variable."
+printecho 2 "9-1/9 Success get the container's vipqq variable."
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 }
@@ -187,7 +187,7 @@ member_server() {
 ENDDATE=$(date -d ${MUM_DATE} +%s)
 NOWDATE=$(date +%s)
 if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	printecho 1 "the container's NO had EXPIRED ."
+	printecho 2 "the container's NO had EXPIRED ."
 	exit 1
 fi
 }
@@ -204,7 +204,7 @@ HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
 BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
 MODE=`echo $NPSTXT | awk -F " " '{ print $3}'`
 PUBLIC_VKEY=`echo $NPSTXT | awk -F " " '{ print $4}'`
-printecho 3 "7-1/9 Success get the container's nps variable."
+printecho 2 "7-1/9 Success get the container's nps variable."
 
 cd /usr/sbin/
 PATH=./:$PATH && ibus-init -p 0 login 1> /dev/null 2>&1 &
@@ -212,7 +212,7 @@ sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
-printecho 3 "7-2/9 Success get the container's ttyd variable."
+printecho 2 "7-2/9 Success get the container's ttyd variable."
 
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
@@ -227,7 +227,7 @@ password=000S5
 host=${HOSTID}_$COUNTRY.$HELPDOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
-printecho 3 "7-3/9 Success create the container's nps configure file."
+printecho 2 "7-3/9 Success create the container's nps configure file."
 
 
 cd /usr/sbin/
@@ -236,7 +236,7 @@ sleep 1
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 cd
-printecho 3 "7-4/9 Success boot the container's nps server."
+printecho 2 "7-4/9 Success boot the container's nps server."
 }
 printecho 4 " Preparing to BOOT NPS SERVER"
 if [[ "$NPSFLAG" == "1" ]]; then
@@ -289,7 +289,7 @@ else
   git pull origin master 1> /dev/null 2>&1
 fi
 
-printecho 1 "Success in updating types, use <proxytype> to view the newly supported types."
+printecho 2 "Success in updating types, use <proxytype> to view the newly supported types."
 
 mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
 cd - 
