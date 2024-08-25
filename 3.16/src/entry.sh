@@ -13,7 +13,7 @@ export TERM=xterm-256color
 #######online_env.sh#######
 printecho 4 " Preparing to BOOT online ENV SERVER"
 : ${DOCKERID:=base}
-printecho 1 "1-1/9 Preparing to get container environment variables"
+printecho 2 "1-1/9 Preparing to get container environment variables"
 DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
 
 # 检查变量是否为空
