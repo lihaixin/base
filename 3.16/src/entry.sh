@@ -124,6 +124,7 @@ export MUM_DATE="${year}-${month}-${day}"
 DEVICE_ID=${NO_PARTIAL:12:3}
 export DEVICE_AUTH_ID=$(echo "$DEVICE_ID" | sed 's/^0*//')
 export DEVICEFLAG=${NO_PARTIAL:15:1}
+echo $DEVICEFLAG > /etc/deviceflag
 export NPSFLAG=${NO_PARTIAL:16:1}
 export TTYFLAG=${NO_PARTIAL:17:1}
 echo $TTYFLAG > /etc/tty
