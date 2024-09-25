@@ -27,16 +27,26 @@ geox-url:
   geosite: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
   mmdb: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb"
 
+geo-auto-update: true   # 是否自动更新 geodata
+geo-update-interval: 24 # 更新间隔，单位：小时
+
+ipv6: true # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
+
+profile: # 存储 select 选择记录
+  store-selected: false
+
+  # 持久化 fake-ip
+  store-fake-ip: true
+  
 # TCP并发连接将使用所有IP进行TCP握手，并使用最先握手的IP进行后续请求
 tcp-concurrent: true
-store-selected: true
 #  find-process-mode has 3 values:always, strict, off
 #  - always, 开启，强制匹配所有进程
 #  - strict, 默认，由 mihomo 判断是否开启
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: true                         # 嗅探开关
+  enable: false                        # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
