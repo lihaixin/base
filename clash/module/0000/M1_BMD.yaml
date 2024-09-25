@@ -317,6 +317,13 @@ rule-providers:
     path: /etc/clash/rules/applications.yaml
     interval: 86400
 
+  customallow:
+    type: http
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/lihaixin/dockerfile/stacks/clash/customallow.txt"
+    path: /etc/clash/rules/customcllow.yaml
+    interval: 86400
+    
 # 规则
 rules:
   - RULE-SET,applications,DIRECT
@@ -327,6 +334,7 @@ rules:
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
+  - RULE-SET,customallow,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,customreject,REJECT
