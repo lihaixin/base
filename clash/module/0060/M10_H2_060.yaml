@@ -51,7 +51,7 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: true                         # 嗅探开关
+  enable: false                         # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
@@ -318,6 +318,7 @@ rules:
   - DOMAIN-SUFFIX,oray.com,DIRECT
   - DOMAIN-SUFFIX,tiktokcdn.com,REJECT
   - DOMAIN-SUFFIX,tiktokv.com,REJECT
+  - DOMAIN-SUFFIX,youtube.com,REJECT
   - RULE-SET,customallow,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
