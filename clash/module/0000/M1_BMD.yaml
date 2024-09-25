@@ -16,7 +16,7 @@ redir-port: 7891
 allow-lan: true
 mode: $CLASH_MODE                             # rule / global / direct / (default is rule)
 log-level: debug                        # info / warning / error / debug / silent
-ipv6: false
+
 external-controller: 0.0.0.0:9090
 external-ui: /etc/clash/ui
 # secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
