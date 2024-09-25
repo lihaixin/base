@@ -16,6 +16,7 @@ redir-port: 7891
 allow-lan: true
 mode: $CLASH_MODE                             # rule / global / direct / (default is rule)
 log-level: info                        # info / warning / error / debug / silent
+ipv6: false
 external-controller: 0.0.0.0:9090
 external-ui: /etc/clash/ui
 # secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
@@ -149,15 +150,15 @@ dns:
       - 197.4.4.12/32
       - 220.250.64.24/32
       
-# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中  url: $CLASH_SUBURL
+# 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
 proxy-providers:
   # 从链接导入的配置文件
   $CLASH_SUBNAME:
     type: $CLASH_SUBTYPE
     path: /etc/clash/proxies/$CLASH_SUBNAME.yaml
     url: $CLASH_SUBURL
-    filter: "(?i)^(?!.*(?:vless.kcp|vless.h2|vmess.tcp)).*"
-    interval: 3600 
+    interval: 3600
+    proxy: DIRECT
     health-check:
       enable: true
       url: http://www.gstatic.com/generate_204
@@ -170,13 +171,11 @@ proxy-groups:
     proxies:
       - 算法随机
       - 手动选择
-      - 延迟最低
-
+      - 延迟最低  
   - name: 延迟最低
     type: url-test
     interval: 3600 
     url: http://www.gstatic.com/generate_204
-    filter: "(?i)^(?!.*(?:vless.kcp|vless.h2|vmess.tcp)).*"
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Auto.png"
     tolerance: 50                                   # 容差值：节点差值低于设定值时，不自动切换
     use:
@@ -185,14 +184,12 @@ proxy-groups:
     type: select
     interval: 3600 
     url: http://www.gstatic.com/generate_204
-    filter: "(?i)^(?!.*(?:vless.kcp|vless.h2|vmess.tcp)).*"
     use:
       - $CLASH_SUBNAME
   - name: 算法随机
     type: load-balance
     interval: 300
     url: "https://cp.cloudflare.com/generate_204"
-    filter: "(?i)^(?!.*(?:vless.kcp|vless.h2|vmess.tcp)).*"
     strategy: consistent-hashing # 可选 round-robin 和 sticky-sessions
     use:
       - $CLASH_SUBNAME
@@ -207,6 +204,13 @@ rule-providers:
     path: /etc/clash/rules/reject.yaml
     interval: 86400
 
+  customreject:
+    type: http
+    behavior: domain
+    url: "https://cdn.jsdelivr.net/gh/lihaixin/dockerfile/stacks/clash/reject.txt"
+    path: /etc/clash/rules/customreject.yaml
+    interval: 86400
+    
   icloud:
     type: http
     behavior: domain
@@ -304,14 +308,13 @@ rules:
   - DOMAIN,clash.razord.top,DIRECT
   - DOMAIN,yacd.haishan.me,DIRECT
   - DOMAIN,cdn.jsdelivr.net,DIRECT
-  - DOMAIN,hk7cdn.15099.net,DIRECT
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
-  - DOMAIN,kr3.15099.net,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
+  - RULE-SET,customreject,REJECT
   - RULE-SET,icloud,DIRECT
   - RULE-SET,apple,DIRECT
   - RULE-SET,google,PROXY
