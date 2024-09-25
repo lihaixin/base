@@ -318,7 +318,6 @@ rules:
   - DOMAIN-SUFFIX,oray.com,DIRECT
   - DOMAIN-SUFFIX,tiktokcdn.com,REJECT
   - DOMAIN-SUFFIX,tiktokv.com,REJECT
-  - DOMAIN-SUFFIX,youtube.com,REJECT
   - RULE-SET,customallow,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
