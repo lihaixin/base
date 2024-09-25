@@ -51,7 +51,7 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false
+  enable: true
   force-dns-mapping: true
   parse-pure-ip: true
   override-destination: false
@@ -87,7 +87,7 @@ tun:
 dns:
   enable: true                         # DNS开关(false/true)
   listen: 0.0.0.0:1053                 # DNS监听地址
-  enhanced-mode: redir-host               # fake-ip /redir-host
+  enhanced-mode: fake-ip               # fake-ip /redir-host
   fake-ip-range: 28.0.0.1/8
   fake-ip-filter:
     - '*'
