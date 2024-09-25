@@ -30,7 +30,7 @@ geox-url:
 geo-auto-update: true   # 是否自动更新 geodata
 geo-update-interval: 24 # 更新间隔，单位：小时
 
-ipv6: false # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
+ipv6: ${IPV6:-false}    # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
 
 profile: # 存储 select 选择记录
   store-selected: false
