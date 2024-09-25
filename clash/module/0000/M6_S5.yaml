@@ -13,25 +13,40 @@ socks-port: $S5PORT
 port: $HTTPPORT
 mixed-port: $CLASH_MIXED_PORT
 redir-port: 7891
-tproxy-port: 7892
 #---------------------------------------------------#
 ## 配置文件需要放置在 /etc/clash/*.yaml
 allow-lan: true
 mode: $CLASH_MODE                             # rule / global / direct / (default is rule)
-log-level: info                        # info / warning / error / debug / silent
-ipv6: false
+log-level: debug                        # info / warning / error / debug / silent
+
 external-controller: 0.0.0.0:9090
 external-ui: /etc/clash/ui
 # secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
+
+#自定义 geodata url
+geox-url:
+  geoip: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  mmdb: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb"
+
+geo-auto-update: true   # 是否自动更新 geodata
+geo-update-interval: 24 # 更新间隔，单位：小时
+
+ipv6: false             # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
+
+profile: # 存储 select 选择记录
+  store-selected: false
+
+  # 持久化 fake-ip
+  store-fake-ip: true
+  
 # TCP并发连接将使用所有IP进行TCP握手，并使用最先握手的IP进行后续请求
 tcp-concurrent: true
-store-selected: true
 #  find-process-mode has 3 values:always, strict, off
 #  - always, 开启，强制匹配所有进程
 #  - strict, 默认，由 mihomo 判断是否开启
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
-
 sniffer:                               #【Meta专属】sniffer域名嗅探器
   enable: true                         # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
@@ -48,7 +63,7 @@ sniffer:                               #【Meta专属】sniffer域名嗅探器
   # - ''                               # 去掉注释后等于全局嗅探
     - '+.google.com'
     - '+.v2ex.com'
-    
+
 tun:
   enable: true
   stack: system
@@ -56,10 +71,16 @@ tun:
   auto-detect-interface: true
   dns-hijack:
     - any:53
+
 dns:
   enable: true                         # DNS开关(false/true)
   listen: 0.0.0.0:1053                 # DNS监听地址
-  # enhanced-mode: redir-host
+  enhanced-mode: redir-host            # fake-ip
+  fake-ip-range: 28.0.0.1/8
+  fake-ip-filter:
+    - '*'
+    - '+.lan'
+    
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
 
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
@@ -69,6 +90,7 @@ dns:
   fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
     - tls://1.1.1.1:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
     - tls://9.9.9.9:853
+
 
   fallback-filter:                    # 回落DNS服务器过滤
     geoip: true                       # 为真时，不匹配为geoip规则的使用fallback返回结果
@@ -187,7 +209,14 @@ rule-providers:
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt"
     path: /etc/clash/rules/reject.yaml
     interval: 86400
-
+    
+  customreject:
+    type: http
+    behavior: domain
+    url: "https://cdn.jsdelivr.net/gh/lihaixin/dockerfile/stacks/clash/reject.txt"
+    path: /etc/clash/rules/customreject.yaml
+    interval: 86400
+    
   icloud:
     type: http
     behavior: domain
@@ -291,6 +320,7 @@ rules:
   - DOMAIN-SUFFIX,oray.com,DIRECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
+  - RULE-SET,customreject,REJECT
   - RULE-SET,icloud,DIRECT
   - RULE-SET,apple,DIRECT
   - RULE-SET,google,PROXY
