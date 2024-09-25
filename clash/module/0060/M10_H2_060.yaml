@@ -51,10 +51,18 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false                          # 嗅探开关
-  sniffing:                            # 嗅探协议对象：目前支持tls/http
-    - tls
-    - http
+  enable: false
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
 
   skip-domian:                         # 列表中的sni字段，保留mapping结果，不通过嗅探还原域名，优先级比force-domain高
     - 'Mijia Cloud'                    # 米家设备，建议加
