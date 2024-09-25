@@ -51,7 +51,7 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false                         # 嗅探开关
+  enable: true                         # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
@@ -60,6 +60,8 @@ sniffer:                               #【Meta专属】sniffer域名嗅探器
     - 'Mijia Cloud'                    # 米家设备，建议加
     - 'dlg.io.mi.com'
     - '+.apple.com'                    # 苹果域名，建议加
+    - '+.tiktokcdn.com'
+    - '+.tiktokv.com'
   # - '*.baidu.com'                    # 支持通配符
 
   force-domain:                        # 需要强制嗅探的域名，默认只对IP嗅探
