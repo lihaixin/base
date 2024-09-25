@@ -98,6 +98,7 @@ dns:
     - '+.lan'
     
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
+  use-hosts: true                      # 查询 hosts
 
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
     - tls://223.6.6.6:853
