@@ -68,8 +68,7 @@ sniffer:                               #【Meta专属】sniffer域名嗅探器
     - 'Mijia Cloud'                    # 米家设备，建议加
     - 'dlg.io.mi.com'
     - '+.apple.com'                    # 苹果域名，建议加
-    - '+.tiktokcdn.com'
-    - '+.tiktokv.com'
+
   # - '*.baidu.com'                    # 支持通配符
 
   force-domain:                        # 需要强制嗅探的域名，默认只对IP嗅探
@@ -88,7 +87,7 @@ tun:
 dns:
   enable: true                         # DNS开关(false/true)
   listen: 0.0.0.0:1053                 # DNS监听地址
-  enhanced-mode: fake-ip               # fake-ip
+  enhanced-mode: redir-host               # fake-ip /redir-host
   fake-ip-range: 28.0.0.1/8
   fake-ip-filter:
     - '*'
