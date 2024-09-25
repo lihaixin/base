@@ -73,7 +73,12 @@ tun:
 dns:
   enable: true                         # DNS开关(false/true)
   listen: 0.0.0.0:1053                 # DNS监听地址
-  # enhanced-mode: redir-host
+  enhanced-mode: redir-host / fake-ip
+  fake-ip-range: 28.0.0.1/8
+  fake-ip-filter:
+    - '*'
+    - '+.lan'
+    
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
 
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
