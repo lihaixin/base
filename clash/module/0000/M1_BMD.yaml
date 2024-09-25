@@ -30,7 +30,7 @@ geox-url:
 geo-auto-update: true   # 是否自动更新 geodata
 geo-update-interval: 24 # 更新间隔，单位：小时
 
-ipv6: true # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
+ipv6: false # 开启 IPv6 总开关，关闭阻断所有 IPv6 链接和屏蔽 DNS 请求 AAAA 记录
 
 profile: # 存储 select 选择记录
   store-selected: false
@@ -46,7 +46,7 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false                        # 嗅探开关
+  enable: true                         # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
