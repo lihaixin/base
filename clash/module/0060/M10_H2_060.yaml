@@ -51,7 +51,7 @@ tcp-concurrent: true
 #  - off, 不匹配进程，推荐在路由器上使用此模式
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: true                         # 嗅探开关
+  enable: false                          # 嗅探开关
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
@@ -94,7 +94,7 @@ dns:
 
   fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
     - tls://1.1.1.1:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
-    - tls://9.9.9.9:853
+    - tls://9.9.9.9:853#PROXY
 
   fallback-filter:                    # 回落DNS服务器过滤
     geoip: true                       # 为真时，不匹配为geoip规则的使用fallback返回结果
