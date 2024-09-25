@@ -334,6 +334,9 @@ rules:
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
+  - DOMAIN-SUFFIX,google.com,REJECT
+  - DOMAIN-SUFFIX,tiktokv.com,REJECT
+  - DOMAIN-SUFFIX,tiktokcdn.com,REJECT
   - RULE-SET,customallow,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
