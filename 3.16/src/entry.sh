@@ -73,17 +73,7 @@ export $(grep -v '^#' /etc/envfile | xargs)
 fi
 printecho 2 "4-2/9 Success importing the local environment variables of the container."
 
-printecho 2  "5-1/9 Preparing to generating the container ID variable."
-if [ ! -f "/etc/hostid" ]; then
-HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
-echo $HOSTID > /etc/hostid
-echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
-HOSTNAME2=`hostname`
-: ${HOSTNAME:=$HOSTNAME2}
-DOCKER2ID=$DOCKERID-$COUNTRY-$QQ-$HOSTID-$HOSTNAME
-echo $DOCKER2ID > /etc/dockerid
-fi
-printecho 2  "5-2/9 Success generating the container ID variable."
+
 #######docker_no.sh#######
 printecho 4 " Preparing to BOOT docker NO SERVER"
 # 用户输入的NO变量
@@ -135,6 +125,18 @@ printecho 3 "检查设备授权编号: $DEVICE_AUTH_ID"
 printecho 3 "是否启用DEVICEFLAG: $DEVICEFLAG"
 printecho 3 "是否启用NPSFLAG: $NPSFLAG"
 printecho 3 "是否启用TTYFLAG: $TTYFLAG"
+
+printecho 2  "5-1/9 Preparing to generating the container ID variable."
+if [ ! -f "/etc/hostid" ]; then
+HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
+echo $HOSTID > /etc/hostid
+echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
+HOSTNAME2=`hostname`
+: ${HOSTNAME:=$HOSTNAME2}
+DOCKER2ID=$DOCKERID-$COUNTRY-$USER_ID-$HOSTID-$HOSTNAME
+echo $DOCKER2ID > /etc/dockerid
+fi
+printecho 2  "5-2/9 Success generating the container ID variable."
 #######access_check.sh#######
 get_ip() {
     WANIP=""
@@ -214,7 +216,8 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 sleep 1
 TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
 printecho 2 "7-2/9 Success get the container's ttyd variable."
-
+HOSTID=`cat /etc/hostid`
+DOCKER2ID=`cat /etc/dockerid`
 cat > /usr/sbin/conf/npc.conf<< TEMPEOF
 [common]
 server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
