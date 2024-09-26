@@ -248,9 +248,9 @@ rules:
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
+  - DOMAIN-KEYWORD,gecko,PROXY
   - DOMAIN-SUFFIX,tiktokcdn.com,REJECT
   - DOMAIN-SUFFIX,tiktokv.com,REJECT
-  - DOMAIN-SUFFIX,google.com,REJECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,icloud,DIRECT
