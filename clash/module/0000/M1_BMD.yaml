@@ -102,8 +102,8 @@ dns:
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
     - 114.114.114.114
     - 223.6.6.6
-    - 114.114.115.115
-    - 223.5.5.5
+    - 180.76.76.76
+    - 119.29.29.29
 
   fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
     - tls://8.8.8.8:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
