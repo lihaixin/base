@@ -48,7 +48,7 @@ tcp-concurrent: true
   
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false                        # false | true 开启与否，REJECT 规则都有效
+  enable: true                         # false | true 开启与否，REJECT 规则都有效,开启后如何客户端配置DNS为路由器IP的DNS也能嗅探到海外过滤域名，更通用一点
   sniff:
     HTTP:
       ports: [80, 8080-8880]
