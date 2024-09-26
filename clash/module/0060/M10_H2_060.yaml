@@ -250,6 +250,7 @@ rules:
   - DOMAIN-SUFFIX,oray.com,DIRECT
   - DOMAIN-SUFFIX,tiktokcdn.com,REJECT
   - DOMAIN-SUFFIX,tiktokv.com,REJECT
+  - DOMAIN-SUFFIX,google.com,REJECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,icloud,DIRECT
