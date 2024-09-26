@@ -11,11 +11,12 @@ socks-port: $S5PORT
 port: $HTTPPORT
 mixed-port: $CLASH_MIXED_PORT
 redir-port: 7891
+tproxy-port: 7892
 #---------------------------------------------------#
 ## 配置文件需要放置在 /etc/clash/*.yaml
 allow-lan: true
 mode: $CLASH_MODE                             # rule / global / direct / (default is rule)
-log-level: debug                        # info / warning / error / debug / silent
+log-level: debug                               # info / warning / error / debug / silent
 
 external-controller: 0.0.0.0:9090
 external-ui: /etc/clash/ui
@@ -44,17 +45,24 @@ tcp-concurrent: true
 #  - always, 开启，强制匹配所有进程
 #  - strict, 默认，由 mihomo 判断是否开启
 #  - off, 不匹配进程，推荐在路由器上使用此模式
+  
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: false                         # 嗅探开关
-  sniffing:                            # 嗅探协议对象：目前支持tls/http
-    - tls
-    - http
+  enable: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
 
   skip-domian:                         # 列表中的sni字段，保留mapping结果，不通过嗅探还原域名，优先级比force-domain高
     - 'Mijia Cloud'                    # 米家设备，建议加
     - 'dlg.io.mi.com'
     - '+.apple.com'                    # 苹果域名，建议加
+
   # - '*.baidu.com'                    # 支持通配符
 
   force-domain:                        # 需要强制嗅探的域名，默认只对IP嗅探
@@ -71,99 +79,39 @@ tun:
     - any:53
 
 dns:
+  cache-algorithm: arc
   enable: true                         # DNS开关(false/true)
-  listen: 0.0.0.0:1053                 # DNS监听地址
-  enhanced-mode: redir-host            # fake-ip
+  listen: 0.0.0.0:53                 # DNS监听地址
+  enhanced-mode: fake-ip            # fake-ip redir-host
   fake-ip-range: 28.0.0.1/8
   fake-ip-filter:
-    - '*'
     - '+.lan'
     
+  default-nameserver:
+    - 114.114.114.114
+    - 8.8.8.8
+    - system                           # append DNS server from system configuration. If not found, it would print an error log and skip.
+    
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
-
+  # use-hosts: true                      # 查询 hosts
+  respect-rules: true
+  proxy-server-nameserver:
+    - https://dns.google/dns-query
+    - tls://one.one.one.one
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
-    - tls://223.6.6.6:853
-    - tls://223.5.5.5:853
+    - 114.114.114.114
+    - 223.6.6.6
+    - 114.114.115.115
+    - 223.5.5.5
 
   fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
-    - tls://1.1.1.1:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
+    - tls://8.8.8.8:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
     - tls://9.9.9.9:853
-
-  fallback-filter:                    # 回落DNS服务器过滤
-    geoip: true                       # 为真时，不匹配为geoip规则的使用fallback返回结果
-    geoip-code: CN                    # geoip匹配区域设定
-    ipcidr:                           # 列表中的ip使用fallback返回解析结果
-      - 0.0.0.0/8
-      - 10.0.0.0/8
-      - 100.64.0.0/10
-      - 127.0.0.0/8
-      - 169.254.0.0/16
-      - 172.16.0.0/12
-      - 192.0.0.0/24
-      - 192.0.2.0/24
-      - 192.88.99.0/24
-      - 192.168.0.0/16
-      - 198.18.0.0/15
-      - 198.51.100.0/24
-      - 203.0.113.0/24
-      - 224.0.0.0/4
-      - 233.252.0.0/24
-      - 240.0.0.0/4
-      - 255.255.255.255/32
-      - 74.125.127.102/32
-      - 74.125.155.102/32
-      - 74.125.39.102/32
-      - 74.125.39.113/32
-      - 209.85.229.138/32
-      - 128.121.126.139/32
-      - 159.106.121.75/32
-      - 169.132.13.103/32
-      - 192.67.198.6/32
-      - 202.106.1.2/32
-      - 202.181.7.85/32
-      - 203.161.230.171/32
-      - 203.98.7.65/32
-      - 207.12.88.98/32
-      - 208.56.31.43/32
-      - 209.145.54.50/32
-      - 209.220.30.174/32
-      - 209.36.73.33/32
-      - 211.94.66.147/32
-      - 213.169.251.35/32
-      - 216.221.188.182/32
-      - 216.234.179.13/32
-      - 37.61.54.158/32
-      - 4.36.66.178/32
-      - 46.82.174.68/32
-      - 59.24.3.173/32
-      - 64.33.88.161/32
-      - 64.33.99.47/32
-      - 64.66.163.251/32
-      - 65.104.202.252/32
-      - 65.160.219.113/32
-      - 66.45.252.237/32
-      - 69.55.52.253/32
-      - 72.14.205.104/32
-      - 72.14.205.99/32
-      - 78.16.49.15/32
-      - 8.7.198.45/32
-      - 93.46.8.89/32
-      - 37.61.54.158/32
-      - 190.93.247.4/32
-      - 190.93.246.4/32
-      - 190.93.245.4/32
-      - 190.93.244.4/32
-      - 65.49.2.178/32
-      - 189.163.17.5/32
-      - 23.89.5.60/32
-      - 49.2.123.56/32
-      - 54.76.135.1/32
-      - 77.4.7.92/32
-      - 118.5.49.6/32
-      - 159.24.3.173/32
-      - 188.5.4.96/32
-      - 197.4.4.12/32
-      - 220.250.64.24/32
+    - tls://1.1.1.1:853
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
       
 # 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
 proxy-providers:
