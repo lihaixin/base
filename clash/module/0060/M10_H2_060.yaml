@@ -251,7 +251,8 @@ rules:
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
   - DOMAIN-KEYWORD,gecko,PROXY
-  - DOMAIN-REGEX,^v.*tiktokcdn.com,REJECT
+  - DOMAIN-REGEX,^webcast.*tiktokv.com,REJECT
+  - DOMAIN-REGEX,^api.*tiktokv.com,REJECT
   - DOMAIN-REGEX,^v.*tiktokv.com,REJECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
