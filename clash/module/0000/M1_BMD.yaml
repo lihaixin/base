@@ -82,10 +82,10 @@ dns:
   cache-algorithm: arc
   enable: true                         # DNS开关(false/true)
   listen: 0.0.0.0:53                 # DNS监听地址
-  enhanced-mode: fake-ip            # fake-ip redir-host
-  fake-ip-range: 28.0.0.1/8
-  fake-ip-filter:
-    - '+.lan'
+  #enhanced-mode: fake-ip            # fake-ip redir-host
+  #fake-ip-range: 28.0.0.1/8
+  #fake-ip-filter:
+  #  - '+.lan'
     
   default-nameserver:
     - 114.114.114.114
