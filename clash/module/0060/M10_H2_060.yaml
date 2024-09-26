@@ -253,7 +253,7 @@ rules:
   - DOMAIN-KEYWORD,gecko,PROXY
   - DOMAIN-REGEX,^webcast.*tiktokv.com,REJECT
   - DOMAIN-REGEX,^api.*tiktokv.com,REJECT
-  - DOMAIN-REGEX,^v.*tiktokv.com,REJECT
+  - DOMAIN-REGEX,^v.*tiktokcdn.com,REJECT
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,icloud,DIRECT
