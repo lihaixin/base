@@ -93,7 +93,7 @@ dns:
   default-nameserver:
     - 114.114.114.114
     - 8.8.8.8
-    - tls://1.12.12.12:853
+    - tls://114.114.115.115:853
     - tls://223.5.5.5:853
     - system                           # append DNS server from system configuration. If not found, it would print an error log and skip.
     
@@ -105,12 +105,14 @@ dns:
     - tls://one.one.one.one
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
     - tls://114.114.114.114:853
+    - tls://223.6.6.6:853
     - tls://114.114.115.115:853
-    - 223.5.5.5
+    - tls://223.5.5.5:853
 
   fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
-    - tls://1.1.1.1:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
+    - tls://8.8.8.8:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
     - tls://9.9.9.9:853
+    - tls://1.1.1.1:853
   nameserver-policy:
     "geosite:cn,private":
       - https://doh.pub/dns-query
