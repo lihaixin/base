@@ -104,8 +104,8 @@ dns:
     - https://dns.google/dns-query
     - tls://one.one.one.one
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
-    - tls://114.114.114.114:853
-    - tls://223.6.6.6:853
+    - 114.114.114.114
+    - 223.6.6.6
     - tls://114.114.115.115:853
     - tls://223.5.5.5:853
 
