@@ -48,7 +48,7 @@ tcp-concurrent: true
   
 find-process-mode: off
 sniffer:                               #【Meta专属】sniffer域名嗅探器
-  enable: true                         # false
+  enable: false                        # false | true 开启与否，REJECT 规则都有效
   sniff:
     HTTP:
       ports: [80, 8080-8880]
@@ -283,7 +283,6 @@ rules:
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - DOMAIN-SUFFIX,todesk.com,DIRECT
   - DOMAIN-SUFFIX,oray.com,DIRECT
-  - DOMAIN-SUFFIX,google.com,REJECT
   - RULE-SET,customallow,PROXY
   - RULE-SET,private,DIRECT
   - RULE-SET,reject,REJECT
