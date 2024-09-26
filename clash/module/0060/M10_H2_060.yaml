@@ -93,8 +93,6 @@ dns:
   default-nameserver:
     - 114.114.114.114
     - 8.8.8.8
-    - tls://114.114.115.115:853
-    - tls://223.5.5.5:853
     - system                           # append DNS server from system configuration. If not found, it would print an error log and skip.
     
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
