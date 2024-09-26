@@ -52,6 +52,7 @@ tcp-concurrent: true
 hosts:
   '*.tiktokcdn.com': 127.0.0.1
   '*.tiktokv.com': 127.0.0.1
+  'www.tiktokv.com': 127.0.0.1
   'alpha.clash.dev': '::1'
   test.com: [1.1.1.1, 2.2.2.2]
   baidu.com: google.com
