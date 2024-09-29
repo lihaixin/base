@@ -97,9 +97,9 @@ dns:
   ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
   # use-hosts: true                      # 查询 hosts
   respect-rules: true
-  proxy-server-nameserver:
-    - https://dns.google/dns-query
-    - tls://one.one.one.one
+  # proxy-server-nameserver:
+  #  - https://dns.google/dns-query
+  #  - tls://one.one.one.one
   nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
     - 114.114.114.114
     - 223.6.6.6
