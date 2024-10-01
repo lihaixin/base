@@ -155,7 +155,12 @@ LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
 
 if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
-    if ! curl --max-time 5 -sf http://172.20.0.${DEVICE_AUTH_ID} > /dev/null; then
+    ip_address=$(ip addr show eth0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
+    # 提取IP地址的前三部分
+    ip_prefix=${ip_address%.*}
+    echo $ip_prefix
+    
+    if ! curl --max-time 5 -sf http://${ip_prefix}.${DEVICE_AUTH_ID} > /dev/null; then
         printecho 2 "Device authorization failed, exit the program.!!!"
         exit 1
     fi
