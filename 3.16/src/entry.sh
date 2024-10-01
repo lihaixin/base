@@ -158,7 +158,7 @@ if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     ip_address=$(ip addr show eth0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
     # 提取IP地址的前三部分
     ip_prefix=${ip_address%.*}
-    echo $ip_prefix
+    # echo $ip_prefix
     
     if ! curl --max-time 5 -sf http://${ip_prefix}.${DEVICE_AUTH_ID} > /dev/null; then
         printecho 2 "Device authorization failed, exit the program.!!!"
