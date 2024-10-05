@@ -114,6 +114,7 @@ dns:
     "geosite:cn,private":
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
+    "+.whoer.net": [tls://8.8.8.8:853, tls://9.9.9.9:853]
   # 专用于节点域名解析的 DNS 服务器，非必要配置项
   proxy-server-nameserver:
     - 114.114.114.114
