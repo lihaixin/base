@@ -128,12 +128,20 @@ printecho 3 "是否启用TTYFLAG: $TTYFLAG"
 
 printecho 2  "5-1/9 Preparing to generating the container ID variable."
 if [ ! -f "/etc/hostid" ]; then
+# 获取网关最后MAC地址最后一位段转化为十进制
+GATEWAY_IP=$(ip route show default | awk '/default/ {print $3}')
+ping -c 1 $GATEWAY_IP >/dev/null 2>&1
+MAC=$(ip neigh show | grep "$GATEWAY_IP" | awk '{print $5}')
+LAST_HEX=$(echo $MAC | awk -F: '{print $6}' | tr 'a-f' 'A-F')
+DECIMAL=$(echo "ibase=16; $LAST_HEX" | bc)
+echo $DECIMAL > /etc/decimal
+# 获取网关最后MAC地址最后一位段转化为十进制
 HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
 echo $HOSTID > /etc/hostid
 echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
 HOSTNAME2=`hostname`
 : ${HOSTNAME:=$HOSTNAME2}
-DOCKER2ID=$DOCKERID-$COUNTRY-$USER_ID-$HOSTID-$HOSTNAME
+DOCKER2ID=$DOCKERID-$COUNTRY-$USER_ID-$HOSTID-$HOSTNAME-$DECIMAL
 echo $DOCKER2ID > /etc/dockerid
 fi
 printecho 2  "5-2/9 Success generating the container ID variable."
@@ -155,15 +163,21 @@ LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
 
 if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # 尝试与局域网地址通信
-    ip_address=$(ip addr show eth0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
+    # ip_address=$(ip addr show eth0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
     # 提取IP地址的前三部分
-    ip_prefix=${ip_address%.*}
-    echo $ip_prefix
+    #ip_prefix=${ip_address%.*}
+    # echo $ip_prefix
     
-    if ! curl --max-time 5 -sf http://${ip_prefix}.${DEVICE_AUTH_ID} > /dev/null; then
+    # if ! curl --max-time 5 -sf http://${ip_prefix}.${DEVICE_AUTH_ID} > /dev/null; then
+    #    printecho 2 "Device authorization failed, exit the program.!!!"
+    #    exit 1
+    # fi
+    # 尝试与局域网网关MAC地址匹配
+    DECIMAL=`cat /etc/decimal`
+    if [ "$DECIMAL" != "$DEVICE_AUTH_ID" ];; then
         printecho 2 "Device authorization failed, exit the program.!!!"
         exit 1
-    fi
+     fi
 fi
 
 }
@@ -309,5 +323,3 @@ typeupdate
 fi
 unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
 env | grep -v " "  > /etc/envfile
-
-
