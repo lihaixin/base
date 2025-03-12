@@ -35,7 +35,7 @@ echo " # -----------------------------------------------------------------------
 echo " # `cat /tmp/npsnotice` 容器ID: `cat /etc/dockerid` "
 echo " # "
 echo " # 设备操作指南："
-echo " # 1. 输入 <proxyedit> 修改S5信息"
+echo " # 1. 输入 <proxyedit> 修改Socks5信息"
 echo " # 2. 输入 <proxyreboot> 重启容器使代理生效"
 echo " # 3. 输入 <proxyip> 检查是否显示的代理IP，如果不是,检查代理信息是否正确"
 echo " # 4. 导航到【网络设置】【VPN客户端】添加一条L2TP连接: $MainIP 帐号: ikuai  密码: ikuai  "
