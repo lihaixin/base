@@ -12,7 +12,7 @@ COPY --from=buildV /usr/vpncmd/vpncmd /asset/usr/bin/vpncmd
 COPY --from=buildV /usr/vpnserver/vpn_server.config /asset/usr/bin/vpn_server.config
 
    
-FROM lihaixin/base:3.16
+FROM ikuaiapp/base:3.16
 LABEL org.softether.source="https://github.com/SoftEtherVPN/SoftEtherVPN_Stable"
 ARG TARGETARCH
 
