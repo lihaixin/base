@@ -19,10 +19,10 @@ alias rm='rm -i'
 alias mv='mv -i'
 alias tmux='tmux -u'
 alias h='cd ~;clear;'
-alias proxyip='time curl -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT ipinfo.io && time curl -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT ip.sb'
-alias proxyipcn='time curl -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT myip.ipip.net && time curl -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT members.3322.org/dyndns/getip'
-alias proxyspeed='time curl -o /dev/null -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT http://cachefly.cachefly.net/10mb.test'
-alias proxyspeedcn='time curl -o /dev/null -x socks5://$S5USER:S5PASSWD@$S5IP:$S5PORT https://dldir1.qq.com/qqfile/qq/QQ9.0.8/24201/QQ9.0.8.24201.exe'
+alias proxyip='time curl -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT ipinfo.io && time curl -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT ip.sb'
+alias proxyipcn='time curl -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT myip.ipip.net && time curl -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT members.3322.org/dyndns/getip'
+alias proxyspeed='time curl -o /dev/null -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT http://cachefly.cachefly.net/10mb.test'
+alias proxyspeedcn='time curl -o /dev/null -x socks5://$S5USER:$S5PASSWD@$S5IP:$S5PORT https://dldir1.qq.com/qqfile/qq/QQ9.0.8/24201/QQ9.0.8.24201.exe'
 alias proxyreboot='pkill -s 1;sleep 1;pkill -s 1'
 alias reboot='pkill -s 1;sleep 1;pkill -s 1'
 alias proxyenvedit='nano -c /etc/envfile'
@@ -40,7 +40,6 @@ echo " # 2. 输入 <proxyreboot> 重启容器使代理生效"
 echo " # 3. 输入 <proxyip> 检查是否显示的代理IP，如果不是,检查代理信息是否正确"
 echo " # 4. 导航到【网络设置】【VPN客户端】添加一条L2TP连接: $MainIP 帐号: ikuai  密码: ikuai  "
 echo " # 5. 导航到【流控分流】【端口分流】添加一个客户端进行分流 "
-echo " # 6. 访问 <http://${MainIP}:9090/ui> 状态面板地址,选择代理或调整全局还是分流"
 echo " # --------------------------------------------------------------------------------------------------------------------------------- #"
 echo " # 查看代理IP：  输入 <proxyip> "
 echo " # 测试代理速度: 输入 <proxyspeed> "
