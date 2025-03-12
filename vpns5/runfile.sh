@@ -63,7 +63,7 @@ CIDR_FORMAT=$(ip addr show $INTERFACE | awk '/inet /{print $2}')
 CONTAINER_CIDR=${CIDR_FORMAT%/*}"/"${CIDR_FORMAT##*/}
 CONTAINER_MUM=`nmap -p 9090 -Pn $CONTAINER_CIDR --open | awk '/Nmap scan report for /{print $NF}' | wc -l`
 HELPQQ=`cat /etc/helpqq`
-if [ "$CONTAINER_MUM" -gt 2 ]; then
+if [ "$CONTAINER_MUM" -gt 10 ]; then
     echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
     killall vpnserver 1> /dev/null 2>&1
     exit 1  # 使用exit命令退出脚本，1表示非正常退出
