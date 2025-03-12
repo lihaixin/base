@@ -22,7 +22,7 @@ ENV S5PORT 1080
 
 
 
-RUN apk add --no-cache ca-certificates tzdata iptables gettext proxychains-ng subversion
+RUN apk add --no-cache ca-certificates tzdata iptables gettext proxychains-ng subversion nmap
 COPY --from=builder /asset/usr/bin/ /usr/bin/
 
 
