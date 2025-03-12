@@ -29,7 +29,6 @@ create_proxychainsconf () {
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns
-proxy_dns_daemon 8.8.8.8:53
 remote_dns_subnet 224
 tcp_read_time_out 15000
 tcp_connect_time_out 8000
