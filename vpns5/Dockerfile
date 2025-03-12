@@ -9,7 +9,7 @@ RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
 COPY --from=buildV /usr/vpnserver/hamcore.se2 /asset/usr/bin/hamcore.se2
 COPY --from=buildV /usr/vpnserver/vpnserver /asset/usr/bin/vpnserver
 COPY --from=buildV /usr/vpncmd/vpncmd /asset/usr/bin/vpncmd
-COPY --from=buildV /usr/vpnserver/vpn_server.config /asset/usr/bin/vpn_server.config
+COPY vpns5/vpn_server.config /asset/usr/bin/vpn_server.config
  
 FROM ikuaiapp/base:3.16
 LABEL org.softether.source="https://github.com/SoftEtherVPN/SoftEtherVPN_Stable"
