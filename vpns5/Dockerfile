@@ -17,7 +17,7 @@ LABEL org.softether.source="https://github.com/SoftEtherVPN/SoftEtherVPN_Stable"
 ARG TARGETARCH
 
 ENV TZ=Asia/Shanghai
-ENV DOCKERID vpnproxy
+ENV DOCKERID vpns5
 ENV S5PORT 1080
 
 
