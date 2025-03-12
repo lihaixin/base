@@ -36,7 +36,7 @@ docker stop base  && docker rm base
 docker run -itd \
 --name base \
 --restart=always \
-ikuaiapp/base:3.16.03
+ikuaiapp/base:3.16
 
 
 docker pull ikuaiapp/base:3.16.04
@@ -45,8 +45,8 @@ docker run -itd \
 --privileged \
 --name base \
 --restart=always \
--e DEBUG=0 \
-ikuaiapp/base:3.16.04
+-e DEBUG=4 \
+ikuaiapp/base:3.16
 
 ```
 
