@@ -174,7 +174,7 @@ if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
     # fi
     # 尝试与局域网网关MAC地址匹配
     DECIMAL=`cat /etc/decimal`
-    if [ "$DECIMAL" != "$DEVICE_AUTH_ID" ];; then
+    if [ "$DECIMAL" != "$DEVICE_AUTH_ID" ]; then
         printecho 2 "Device authorization failed, exit the program.!!!"
         exit 1
      fi
