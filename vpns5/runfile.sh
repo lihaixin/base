@@ -37,7 +37,7 @@ socks5  $S5IP $S5PORT $S5USER $S5PASSWD
 TEMPEOF
 
 proxychains4 vpnserver start 1> /dev/null 2>&1 &
-# sleep $INTERVAL && vpncmd /server 127.0.0.1:5555  /password:softether /adminhub:DEFAULT /cmd DhcpSet /START:192.168.30.10 /END:192.168.30.250 /MASK:255.255.255.0 /EXPIRE:7200 /GW:192.168.30.1 /DNS:${MainIP} /DNS2:${MainIP} /DOMAIN:15099.net /LOG:no 1> /dev/null 2>&1
+sleep $INTERVAL && vpncmd /server 127.0.0.1:5555  /password:softether /adminhub:DEFAULT /cmd DhcpSet /START:192.168.30.10 /END:192.168.30.250 /MASK:255.255.255.0 /EXPIRE:7200 /GW:192.168.30.1 /DNS:8.8.8.8 /DNS2:1.1.1.1 /DOMAIN:15099.net /LOG:no 1> /dev/null 2>&1
 }
 
 
