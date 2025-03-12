@@ -3,6 +3,11 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS builder
 ARG TARGETARCH
 ADD vpns5/runfile.sh /usr/bin/runfile.sh
 
+LABEL vendor="15099.net" \
+      release-date="2025-3-12" \
+      version="0.1.0" \
+      maintainer=noreply@15099.net
+
 RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
    && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
 
