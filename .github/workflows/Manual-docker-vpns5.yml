@@ -58,5 +58,5 @@ jobs:
         username: ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}
         password: ${{ secrets.DOCKER_PASSWORD_IKUAIAPP }}
         repository: ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/vpns5
-        short-description: ${{ github.event.repository.description }}
+        short-description: vpns5
         readme-filepath: ./vpns5/README.md
