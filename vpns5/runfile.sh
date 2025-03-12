@@ -58,8 +58,7 @@ done
 ################# 启动数量################# 
 container_num() {
 # 自动检测主要网络接口
-INTERFACE=eth0
-
+INTERFACE=$(ip route | grep "default via" |awk '{ print $5}')
 # 获取CIDR格式的网段
 CIDR_FORMAT=$(ip addr show $INTERFACE | awk '/inet /{print $2}')
 CONTAINER_CIDR=${CIDR_FORMAT%/*}"/"${CIDR_FORMAT##*/}
