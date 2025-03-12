@@ -35,7 +35,7 @@ jobs:
       with:
         username: ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}
         password: ${{ secrets.DOCKER_PASSWORD_IKAUIAPP }}
-
+        
     - name: Build and push multi-platform images
       id: build-and-push
       uses: docker/build-push-action@v6
@@ -46,6 +46,11 @@ jobs:
         push: true
         tags: |
           ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/vpns5:latest
+  
+  dockerHubDescription:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
     - 
       name: Docker Hub Description
       uses: peter-evans/dockerhub-description@v4
