@@ -4,7 +4,7 @@ ARG TARGETARCH
 ADD vpns5/runfile.sh /usr/bin/runfile.sh
 
 LABEL vendor="15099.net" \
-      release-date="2025-3-12" \
+      release-date="2025-3-13" \
       version="0.1.0" \
       maintainer=noreply@15099.net
 
