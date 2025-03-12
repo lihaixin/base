@@ -1,7 +1,7 @@
 FROM --platform=${TARGETPLATFORM}  lihaixin/softether:4.41 AS buildV
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS builder
 ARG TARGETARCH
-ADD runfile.sh /usr/bin/runfile.sh
+ADD vpns5/runfile.sh /usr/bin/runfile.sh
 
 RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
    && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
@@ -29,8 +29,8 @@ RUN apk add --no-cache ca-certificates tzdata iptables gettext proxychains-ng su
 COPY --from=builder /asset/usr/bin/ /usr/bin/
 
 
-ADD ./.bashrc /root/.bashrc
-COPY entrypoint.sh /entrypoint.sh
+ADD vpns5/.bashrc /root/.bashrc
+COPY vpns5/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
