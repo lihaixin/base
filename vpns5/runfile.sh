@@ -11,7 +11,7 @@ source /usr/bin/debug_utils.sh
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
-
+: ${INTERVAL:=3}
 #################创建用户列表#################
 create_userlist() {
 if [ ! -f "/etc/username.list" ]; then
