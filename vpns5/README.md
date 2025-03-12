@@ -15,7 +15,7 @@ services:
     image: "ikuaiapp/vpns5"
     restart: unless-stopped                          # unless-stopped  always          
     environment:
-      NO: ""                                         # 联系客服获取
+      NO: ""                                         # 联系客服免费获取试用
       S5IP: xx.xx.xx.xx
       S5PORT: yy
       S5USER: user
