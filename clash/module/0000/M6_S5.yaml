@@ -73,44 +73,15 @@ tun:
     - any:53
 
 dns:
-  cache-algorithm: arc
-  enable: true                         # DNS开关(false/true)
-  listen: 0.0.0.0:1053                 # DNS监听地址
-  #enhanced-mode: fake-ip            # fake-ip redir-host
-  #fake-ip-range: 28.0.0.1/8
-  #fake-ip-filter:
-  #  - '+.lan'
-    
-  default-nameserver:
-    - 223.5.5.5
-    - 8.8.8.8
-    - system                           # append DNS server from system configuration. If not found, it would print an error log and skip.
-    
-  ipv6: false                          # IP6解析开关；如果为false，将返回ip6结果为空
-  # use-hosts: true                    # 查询 hosts
-  respect-rules: true
-  # proxy-server-nameserver:
-  #  - https://dns.google/dns-query
-  #  - tls://one.one.one.one
-  nameserver:                         # 默认DNS服务器，支持udp/tcp/dot/doh/doq
-    - 223.5.5.5
-    - 223.6.6.6
-    - 180.76.76.76
-    - 119.29.29.29
-
-  fallback:                           # 回落DNS服务器，支持udp/tcp/dot/doh/doq
-    - tls://8.8.8.8:853               #【Meta专属】"#DNS"代表该DNS服务器通过名为"DNS"的proxy Group访问
-    - tls://9.9.9.9:853
-    - tls://1.1.1.1:853
-  nameserver-policy:
-    "geosite:cn,private":
-      - https://doh.pub/dns-query
-      - https://dns.alidns.com/dns-query
-    "+.whoer.net": [tls://8.8.8.8:853, tls://9.9.9.9:853]
-  # 专用于节点域名解析的 DNS 服务器，非必要配置项
-  proxy-server-nameserver:
-    - 114.114.114.114
-    - 223.6.6.6
+    enable: true
+    ipv6: false
+    default-nameserver: [223.5.5.5, 119.29.29.29]
+    enhanced-mode: fake-ip
+    fake-ip-range: 198.18.0.1/16
+    use-hosts: true
+    nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
+    fallback: ['https://doh.dns.sb/dns-query', 'https://dns.cloudflare.com/dns-query', 'https://dns.twnic.tw/dns-query', 'tls://8.8.4.4:853']
+    fallback-filter: { geoip: true, ipcidr: [240.0.0.0/4, 0.0.0.0/32] }
       
 # 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
 
