@@ -144,6 +144,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt"
     path: /etc/clash/rules/google.yaml
+    proxy: PROXY
     interval: 86400
 
   proxy:
