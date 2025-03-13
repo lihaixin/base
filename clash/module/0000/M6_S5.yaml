@@ -123,6 +123,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt"
     path: /etc/clash/rules/reject.yaml
+    proxy: PROXY
     interval: 86400
     
   icloud:
@@ -130,6 +131,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/icloud.txt"
     path: /etc/clash/rules/icloud.yaml
+    proxy: PROXY
     interval: 86400
 
   apple:
@@ -137,6 +139,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/apple.txt"
     path: /etc/clash/rules/apple.yaml
+    proxy: PROXY
     interval: 86400
 
   google:
@@ -152,6 +155,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt"
     path: /etc/clash/rules/proxy.yaml
+    proxy: PROXY
     interval: 86400
 
   direct:
@@ -159,6 +163,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt"
     path: /etc/clash/rules/direct.yaml
+    proxy: PROXY
     interval: 86400
 
   private:
@@ -166,6 +171,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt"
     path: /etc/clash/rules/private.yaml
+    proxy: PROXY
     interval: 86400
 
   gfw:
@@ -173,6 +179,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt"
     path: /etc/clash/rules/gfw.yaml
+    proxy: PROXY
     interval: 86400
 
   greatfire:
@@ -180,6 +187,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/greatfire.txt"
     path: /etc/clash/rules/greatfire.yaml
+    proxy: PROXY
     interval: 86400
 
   tld-not-cn:
@@ -187,6 +195,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt"
     path: /etc/clash/rules/tld-not-cn.yaml
+    proxy: PROXY
     interval: 86400
 
   telegramcidr:
@@ -194,6 +203,7 @@ rule-providers:
     behavior: ipcidr
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt"
     path: /etc/clash/rules/telegramcidr.yaml
+    proxy: PROXY
     interval: 86400
 
   cncidr:
@@ -201,6 +211,7 @@ rule-providers:
     behavior: ipcidr
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt"
     path: /etc/clash/rules/cncidr.yaml
+    proxy: PROXY
     interval: 86400
 
   lancidr:
@@ -208,6 +219,7 @@ rule-providers:
     behavior: ipcidr
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt"
     path: /etc/clash/rules/lancidr.yaml
+    proxy: PROXY
     interval: 86400
     
   applications:
@@ -215,6 +227,7 @@ rule-providers:
     behavior: classical
     url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt"
     path: /etc/clash/rules/applications.yaml
+    proxy: PROXY
     interval: 86400
     
   customallow:
@@ -222,6 +235,7 @@ rule-providers:
     behavior: classical
     url: "https://cdn.jsdelivr.net/gh/lihaixin/dockerfile/stacks/clash/customallow.txt"
     path: /etc/clash/rules/customcllow.yaml
+    proxy: PROXY
     interval: 86400
 
   customreject:
@@ -229,6 +243,7 @@ rule-providers:
     behavior: domain
     url: "https://cdn.jsdelivr.net/gh/lihaixin/dockerfile/stacks/clash/customreject.txt"
     path: /etc/clash/rules/customreject.yaml
+    proxy: PROXY
     interval: 86400
     
 # 规则
