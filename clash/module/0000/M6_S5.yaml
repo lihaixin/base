@@ -105,6 +105,7 @@ proxy-groups:
     proxies:
       - SOCKS5
       - DIRECT
+      - REJECT
 proxies:
   - name: SOCKS5
     type: socks5
