@@ -105,16 +105,6 @@ proxy-groups:
     proxies:
       - SOCKS5
       - DIRECT
-  - name: GLOBAL
-    type: select
-    # disable-udp: true
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    proxies:
-      - SOCKS5
-      - DIRECT
-      - PROXY
-      - REJECT
 proxies:
   - name: SOCKS5
     type: socks5
