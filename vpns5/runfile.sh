@@ -25,7 +25,7 @@ TEMPEOF
 fi
 }
 #################proxychains 配置文件 #################
-case "${LOGFILE:-2}" in
+case "${LOGFILE:-0}" in
     0)
         LOG_TARGET="/dev/null"
         ;;
