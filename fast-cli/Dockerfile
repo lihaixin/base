@@ -1,40 +1,20 @@
-# Stage 1: Build the fast-cli application
-FROM alpine:3.21 AS builder
+# 使用官方Node.js镜像作为基础镜像
+FROM node:20
 
-# Install necessary dependencies
-RUN apk add --no-cache \
-    git \
-    nodejs \
-    npm
+# 安装git
+RUN apt-get update && apt-get install -y git
 
-# Clone the fast-cli repository
-RUN git clone https://github.com/sindresorhus/fast-cli.git /fast-cli
+# 克隆仓库
+RUN git clone https://github.com/sindresorhus/fast-cli.git /app
 
-# Change to the fast-cli directory
-WORKDIR /fast-cli
+# 设置工作目录
+WORKDIR /app
 
-# Install dependencies and build the application
+# 安装项目依赖
 RUN npm install
 
-# Verify the files in the directory to find the correct entry file
-RUN ls -la /fast-cli
+# 安装fast-cli
+RUN npm install -g fast-cli
 
-# Stage 2: Create a clean, final image
-FROM alpine:3.21
-
-# Install nodejs (required to run fast-cli)
-RUN apk add --no-cache \
-    nodejs
-
-# Copy the built files from the builder stage
-COPY --from=builder /fast-cli /fast-cli
-
-# Set the working directory
-WORKDIR /fast-cli
-
-# Set the entrypoint to the fast-cli command
-# Update the entrypoint based on the actual entry file found in the previous stage
-ENTRYPOINT [ "node", "cli.js" ]
-
-# Default command to run when container starts
-CMD [ "--help" ]
+# 定义容器启动时的默认命令
+ENTRYPOINT ["fast"]
