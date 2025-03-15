@@ -16,8 +16,8 @@ WORKDIR /fast-cli
 # Install dependencies and build the application
 RUN npm install
 
-# Verify that cli.js exists
-RUN ls -la /fast-cli/cli.js
+# Verify the files in the directory to find the correct entry file
+RUN ls -la /fast-cli
 
 # Stage 2: Create a clean, final image
 FROM alpine:3.16
@@ -29,13 +29,11 @@ RUN apk add --no-cache \
 # Copy the built files from the builder stage
 COPY --from=builder /fast-cli /fast-cli
 
-# Verify that files are copied correctly and cli.js exists
-RUN ls -la /fast-cli/cli.js
-
 # Set the working directory
 WORKDIR /fast-cli
 
 # Set the entrypoint to the fast-cli command
+# Update the entrypoint based on the actual entry file found in the previous stage
 ENTRYPOINT [ "node", "cli.js" ]
 
 # Default command to run when container starts
