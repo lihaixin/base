@@ -17,7 +17,6 @@ COPY --from=buildV /usr/vpncmd/vpncmd /asset/usr/bin/vpncmd
 COPY vpns5/vpn_server.config /asset/usr/bin/vpn_server.config
  
 FROM ikuaiapp/base:3.16
-LABEL org.softether.source="https://github.com/SoftEtherVPN/SoftEtherVPN_Stable"
 ARG TARGETARCH
 
 ENV TZ=Asia/Shanghai
@@ -26,8 +25,6 @@ ENV S5IP 6.6.6.6
 ENV S5PORT 1080
 ENV S5USER s5user
 ENV S5PASSWD s5passwd
-
-ENV LOGFILE 0
 
 RUN apk add --no-cache ca-certificates tzdata iptables gettext proxychains-ng subversion nmap
 COPY --from=builder /asset/usr/bin/ /usr/bin/
