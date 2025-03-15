@@ -27,6 +27,8 @@ ENV S5PORT 1080
 ENV S5USER s5user
 ENV S5PASSWD s5passwd
 
+ENV LOGFILE 0
+
 RUN apk add --no-cache ca-certificates tzdata iptables gettext proxychains-ng subversion nmap
 COPY --from=builder /asset/usr/bin/ /usr/bin/
 
