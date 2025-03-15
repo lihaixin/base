@@ -3,5 +3,6 @@
 3. 命令行界面：提供一个简单的命令行界面，允许用户通过终端快速测试互联网连接。
 4. 这个工具完全用 JavaScript 编写，非常适合需要在脚本或自动化任务中集成互联网速度测试的用户。
 ```
-docker run --rm fast-cli:latest --upload
+docker pull lihaixin/fast-cli:latest
+docker run --rm lihaixin/fast-cli:latest --upload
 ```
