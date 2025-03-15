@@ -30,7 +30,7 @@ case "${LOGFILE:-0}" in
         LOG_TARGET="/dev/null"
         ;;
     1)
-        LOG_TARGET="/home/gost.log"
+        LOG_TARGET="/home/softether.log"
         # 确保日志文件存在并可写
 	rm -rf $LOG_TARGET
         touch $LOG_TARGET && chmod 666 $LOG_TARGET
