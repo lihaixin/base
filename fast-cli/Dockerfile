@@ -1,5 +1,5 @@
 # Stage 1: Build the fast-cli application
-FROM alpine:3.16 AS builder
+FROM alpine:3.21 AS builder
 
 # Install necessary dependencies
 RUN apk add --no-cache \
@@ -20,7 +20,7 @@ RUN npm install
 RUN ls -la /fast-cli
 
 # Stage 2: Create a clean, final image
-FROM alpine:3.16
+FROM alpine:3.21
 
 # Install nodejs (required to run fast-cli)
 RUN apk add --no-cache \
