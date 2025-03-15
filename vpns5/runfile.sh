@@ -25,19 +25,34 @@ TEMPEOF
 fi
 }
 #################proxychains 配置文件 #################
+case "${LOGFILE:-2}" in
+    0)
+        LOG_TARGET="/dev/null"
+        ;;
+    1)
+        LOG_TARGET="/home/gost.log"
+        # 确保日志文件存在并可写
+	rm -rf $LOG_TARGET
+        touch $LOG_TARGET && chmod 666 $LOG_TARGET
+        ;;
+    *)
+        LOG_TARGET="/dev/stdout"
+        ;;
+esac
+
 create_proxychainsconf () {
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns
 remote_dns_subnet 224
-tcp_read_time_out 15000
-tcp_connect_time_out 8000
+tcp_read_time_out 20000
+tcp_connect_time_out 10000
 [ProxyList]
 socks5  $S5IP $S5PORT $S5USER $S5PASSWD
 TEMPEOF
 
-proxychains4 vpnserver start 1> /dev/null 2>&1 &
-sleep $INTERVAL && vpncmd /server 127.0.0.1:5555  /password:softether /adminhub:DEFAULT /cmd DhcpSet /START:192.168.30.10 /END:192.168.30.250 /MASK:255.255.255.0 /EXPIRE:7200 /GW:192.168.30.1 /DNS:8.8.8.8 /DNS2:1.1.1.1 /DOMAIN:15099.net /LOG:no 1> /dev/null 2>&1
+proxychains4 vpnserver start 1> "$LOG_TARGET" 2>&1 &
+# sleep $INTERVAL && vpncmd /server 127.0.0.1:5555  /password:softether /adminhub:DEFAULT /cmd DhcpSet /START:192.168.30.10 /END:192.168.30.250 /MASK:255.255.255.0 /EXPIRE:7200 /GW:192.168.30.1 /DNS:8.8.8.8 /DNS2:1.1.1.1 /DOMAIN:15099.net /LOG:no 1> /dev/null 2>&1
 }
 
 
