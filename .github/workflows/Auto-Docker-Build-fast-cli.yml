@@ -44,7 +44,7 @@ jobs:
         platforms: linux/amd64,linux/arm64
         push: true
         tags: |
-          ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/fast-cli:latest
+          ${{ secrets.DOCKER_USERNAME }}/fast-cli:latest
   
     - name: Docker Hub Description
       uses: peter-evans/dockerhub-description@v4
