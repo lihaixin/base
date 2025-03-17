@@ -61,8 +61,8 @@ case "${LOGFILE:-0}" in
 esac
 
 create_proxychainsconf () {
-S5IP=$(resolve_ip "$S5IP")
-printecho 1 "Resolved S5IP: $S5IP"
+S5IPONLY=$(resolve_ip "$S5IP")
+printecho 1 "Resolved S5IP: $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 #strict_chain
 dynamic_chain
