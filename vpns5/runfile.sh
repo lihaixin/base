@@ -22,7 +22,7 @@ resolve_ip() {
         resolved_ip=$(getent hosts "$ip_or_domain" | awk '{ print $1 }')
         
         if [[ -z "$resolved_ip" ]]; then
-            printecho 2 "Error: Unable to resolve domain $ip_or_domain"
+            printecho 1 "Error: Unable to resolve domain $ip_or_domain"
             return 1
         else
             printecho 1 "Resolved S5IP: $resolved_ip "
