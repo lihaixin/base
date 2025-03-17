@@ -9,6 +9,21 @@ source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
 : ${INTERVAL:=3}
 
+case "${LOGFILE:-0}" in
+    0)
+        LOG_TARGET="/dev/null"
+        ;;
+    1)
+        LOG_TARGET="/home/softether.log"
+        # 确保日志文件存在并可写
+	rm -rf $LOG_TARGET
+        touch $LOG_TARGET && chmod 666 $LOG_TARGET
+        ;;
+    *)
+        LOG_TARGET="/dev/stdout"
+        ;;
+esac
+
 ################# 域名解析到IP函数#################
 resolve_ip() {
     local ip_or_domain="$1"
@@ -25,6 +40,8 @@ resolve_ip() {
             echo "Error: Unable to resolve domain $ip_or_domain"
             return 1
         else
+	    echo "$resolved_ip" > /tmp/s5ip
+     	    echo '*/5 * * * * /usr/bin/ip_change 1> "$LOG_TARGET" 2>&1' >>/var/spool/cron/crontabs/root
             echo "$resolved_ip"
         fi
     fi
@@ -61,20 +78,6 @@ fi
 
 #################proxychains 配置文件 #################
 create_proxychainsconf () {
-case "${LOGFILE:-0}" in
-    0)
-        LOG_TARGET="/dev/null"
-        ;;
-    1)
-        LOG_TARGET="/home/softether.log"
-        # 确保日志文件存在并可写
-	rm -rf $LOG_TARGET
-        touch $LOG_TARGET && chmod 666 $LOG_TARGET
-        ;;
-    *)
-        LOG_TARGET="/dev/stdout"
-        ;;
-esac
 S5IPONLY=$(resolve_ip "$S5IP")
 printecho 1 "$S5IP resolve_ip $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
