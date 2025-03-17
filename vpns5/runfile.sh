@@ -8,6 +8,31 @@ export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
 
+resolve_ip() {
+    local ip_or_domain="$1"
+
+    # Check if the input is already an IP address
+    if [[ "$ip_or_domain" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "$ip_or_domain"
+    else
+        # Resolve the domain to an IP address
+        local resolved_ip
+        resolved_ip=$(getent hosts "$ip_or_domain" | awk '{ print $1 }')
+        
+        if [[ -z "$resolved_ip" ]]; then
+            echo "Error: Unable to resolve domain $ip_or_domain"
+            return 1
+        else
+            echo "$resolved_ip"
+        fi
+    fi
+}
+
+# Usage example
+S5IP="example.com"
+S5IP=$(resolve_ip "$S5IP")
+echo "Resolved S5IP: $S5IP"
+
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
