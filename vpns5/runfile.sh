@@ -15,17 +15,18 @@ resolve_ip() {
 
     # Check if the input is already an IP address
     if [[ "$ip_or_domain" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        echo "$ip_or_domain"
+        printecho 1 "S5IP: $ip_or_domain"
     else
         # Resolve the domain to an IP address
         local resolved_ip
         resolved_ip=$(getent hosts "$ip_or_domain" | awk '{ print $1 }')
         
         if [[ -z "$resolved_ip" ]]; then
-            echo "Error: Unable to resolve domain $ip_or_domain"
+            printecho 2 "Error: Unable to resolve domain $ip_or_domain"
             return 1
         else
-            echo "$resolved_ip"
+            printecho 1 "Resolved S5IP: $resolved_ip "
+	    /usr/bin/ip_change.sh &
         fi
     fi
 }
@@ -77,7 +78,6 @@ case "${LOGFILE:-0}" in
         ;;
 esac
 S5IPONLY=$(resolve_ip "$S5IP")
-printecho 1 "Resolved S5IP: $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns
