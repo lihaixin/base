@@ -17,7 +17,7 @@ FROM ikuaiapp/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-3-17" \
-      version="0.1.8" \
+      version="0.1.9" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID vpns5
