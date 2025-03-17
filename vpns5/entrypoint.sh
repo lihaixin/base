@@ -12,7 +12,7 @@ flushenv () {
 }
 
 runfile &
-ip_change &
+ip_change $S5IP &
 trap 'flushenv; exit' TERM INT
 sleep infinity &
 wait $!
