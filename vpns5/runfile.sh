@@ -29,7 +29,6 @@ resolve_ip() {
 }
 
 # Usage example
-S5IP="example.com"
 S5IP=$(resolve_ip "$S5IP")
 echo "Resolved S5IP: $S5IP"
 
