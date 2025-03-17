@@ -14,11 +14,11 @@ export TERM=xterm-256color
 printecho 4 " Preparing to BOOT online ENV SERVER"
 : ${DOCKERID:=base}
 printecho 2 "1-1/9 Preparing to get container environment variables"
-DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short)
+DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short @8.8.8.8)
 
 # 检查变量是否为空
 if [ -z "$DOCKERID_ENV" ]; then
-    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short)
+    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short @8.8.8.8)
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
@@ -34,7 +34,7 @@ if [ -z "$DOCKERID_ENV" ]; then
     printecho 2 "1-2/9 Success get the base container's ENV variables"
     # 可能需要的其他处理逻辑
 else
-    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short`
+    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short  @8.8.8.8`
     DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
     NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
     echo $NOTICE > /tmp/npsnotice
@@ -220,7 +220,7 @@ create_nps() {
 if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
 mkdir -p /usr/sbin/conf
 fi
-NPSTXT=`dig -t txt npstxt.nps.15099.net +short`
+NPSTXT=`dig -t txt npstxt.nps.15099.net +short @8.8.8.8`
 NPSTXT="${NPSTXT:1:${#NPSTXT}-2}"
 HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
 BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
@@ -275,7 +275,7 @@ COUNTRY=`cat /etc/country`
 : ${MODULELDIR:=/root}
 
 #############生成代理文件################
-HHPROXY=`dig -t txt hhproxy.nps.15099.net +short`
+HHPROXY=`dig -t txt hhproxy.nps.15099.net +short @8.8.8.8`
 HHPROXY="${HHPROXY:1:${#HHPROXY}-2}"
 echo $HHPROXY > /tmp/hhproxy
 if sudo bash -c '[ ! -f "/etc/proxychains/proxychains.conf" ]'
