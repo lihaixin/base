@@ -26,7 +26,6 @@ resolve_ip() {
             return 1
         else
             printecho 1 "Resolved S5IP: $resolved_ip "
-	    /usr/bin/ip_change &
         fi
     fi
 }
