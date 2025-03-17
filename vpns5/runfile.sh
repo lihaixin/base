@@ -15,21 +15,20 @@ resolve_ip() {
 
     # Check if the input is already an IP address
     if [[ "$ip_or_domain" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        printecho 1 "S5IP: $ip_or_domain"
+        echo "$ip_or_domain"
     else
         # Resolve the domain to an IP address
         local resolved_ip
         resolved_ip=$(getent hosts "$ip_or_domain" | awk '{ print $1 }')
         
         if [[ -z "$resolved_ip" ]]; then
-            printecho 1 "Error: Unable to resolve domain $ip_or_domain"
+            echo "Error: Unable to resolve domain $ip_or_domain"
             return 1
         else
-            printecho 1 "Resolved S5IP: $resolved_ip "
+            echo "$resolved_ip"
         fi
     fi
 }
-
 
 #################创建用户列表#################
 create_userlist() {
