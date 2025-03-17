@@ -64,7 +64,8 @@ create_proxychainsconf () {
 S5IP=$(resolve_ip "$S5IP")
 printecho 1 "Resolved S5IP: $S5IP"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
-strict_chain
+#strict_chain
+dynamic_chain
 proxy_dns
 remote_dns_subnet 224
 tcp_read_time_out 20000
