@@ -7,7 +7,9 @@ SUFFIX="]"
 export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
+: ${INTERVAL:=3}
 
+################# 域名解析到IP函数#################
 resolve_ip() {
     local ip_or_domain="$1"
 
@@ -28,10 +30,7 @@ resolve_ip() {
     fi
 }
 
-if [ -f "/etc/envfile" ]; then
-export $(grep -v '^#' /etc/envfile | xargs)
-fi
-: ${INTERVAL:=3}
+
 #################创建用户列表#################
 create_userlist() {
 if [ ! -f "/etc/username.list" ]; then
@@ -44,7 +43,25 @@ $S5IP $S5PORT $S5USER $S5PASSWD
 TEMPEOF
 fi
 }
+
+################# 刷新变量################# 
+flushenv () {
+if [ -f "/etc/envfile" ]; then
+export $(grep -v '^#' /etc/envfile | xargs)
+sleep $INTERVAL
+cat /etc/username.list | grep -v ^# | head -n 1 | while read -r list
+do
+export S5IP=`echo $list | awk -F " " '{ print $1}'`
+export S5PORT=`echo $list | awk -F " " '{ print $2}'`
+export S5USER=`echo $list | awk -F " " '{ print $3}'`
+export S5PASSWD=`echo $list | awk -F " " '{ print $4}'`
+env | grep -v " " > /etc/envfile
+done
+fi
+}
+
 #################proxychains 配置文件 #################
+create_proxychainsconf () {
 case "${LOGFILE:-0}" in
     0)
         LOG_TARGET="/dev/null"
@@ -59,8 +76,6 @@ case "${LOGFILE:-0}" in
         LOG_TARGET="/dev/stdout"
         ;;
 esac
-
-create_proxychainsconf () {
 S5IPONLY=$(resolve_ip "$S5IP")
 printecho 1 "Resolved S5IP: $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
@@ -77,41 +92,32 @@ proxychains4 vpnserver start 1> "$LOG_TARGET" 2>&1 &
 # sleep $INTERVAL && vpncmd /server 127.0.0.1:5555  /password:softether /adminhub:DEFAULT /cmd DhcpSet /START:192.168.30.10 /END:192.168.30.250 /MASK:255.255.255.0 /EXPIRE:7200 /GW:192.168.30.1 /DNS:8.8.8.8 /DNS2:1.1.1.1 /DOMAIN:15099.net /LOG:no 1> /dev/null 2>&1
 }
 
-
-
-################# 刷新变量################# 
-flushenv () {
-cat /etc/username.list | grep -v ^# | head -n 1 | while read -r list
-do
-export S5IP=`echo $list | awk -F " " '{ print $1}'`
-export S5PORT=`echo $list | awk -F " " '{ print $2}'`
-export S5USER=`echo $list | awk -F " " '{ print $3}'`
-export S5PASSWD=`echo $list | awk -F " " '{ print $4}'`
-env | grep -v " " > /etc/envfile
-done
-}
-
 ################# 启动数量################# 
 container_num() {
-# 自动检测主要网络接口
-INTERFACE=$(ip route | grep "default via" |awk '{ print $5}')
-# 获取CIDR格式的网段
-CIDR_FORMAT=$(ip addr show $INTERFACE | awk '/inet /{print $2}')
-CONTAINER_CIDR=${CIDR_FORMAT%/*}"/"${CIDR_FORMAT##*/}
-CONTAINER_MUM=`nmap -p 9090 -Pn $CONTAINER_CIDR --open | awk '/Nmap scan report for /{print $NF}' | wc -l`
-HELPQQ=`cat /etc/helpqq`
-if [ "$CONTAINER_MUM" -gt 10 ]; then
-    echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
-    killall vpnserver 1> /dev/null 2>&1
-    exit 1  # 使用exit命令退出脚本，1表示非正常退出
-fi
+    # 自动检测主要网络接口
+    INTERFACE=$(ip route | awk '/default via/ {print $5; exit}')
+    
+    # 获取CIDR格式的网段
+    CIDR_FORMAT=$(ip -o -f inet addr show $INTERFACE | awk '{print $4}')
+    
+    # 计算容器数量
+    CONTAINER_MUM=$(nmap -p 1701 -sU -Pn $CIDR_FORMAT --open | grep -c 'Nmap scan report for')
+    
+    # 读取帮助QQ
+    HELPQQ=$(< /etc/helpqq)
+    
+    if (( CONTAINER_MUM > 10 )); then
+        echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
+        killall vpnserver &> /dev/null
+        exit 1  # 使用exit命令退出脚本，1表示非正常退出
+    fi
 }
 
 ################# 主程序 #################
 boot_main() {
 create_userlist
-create_proxychainsconf
 flushenv
+create_proxychainsconf
 }
 
 entry || exit 1
