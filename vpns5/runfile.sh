@@ -111,7 +111,7 @@ container_num() {
     
     if (( CONTAINER_MUM > 10 )); then
         echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
-        killall vpnserver &> /dev/null
+        pkill -9 vpnserver &> /dev/null
         exit 1  # 使用exit命令退出脚本，1表示非正常退出
     fi
 }
