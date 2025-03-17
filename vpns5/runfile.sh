@@ -76,6 +76,7 @@ case "${LOGFILE:-0}" in
         ;;
 esac
 S5IPONLY=$(resolve_ip "$S5IP")
+printecho 1 "$S5IP resolve_ip $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns
