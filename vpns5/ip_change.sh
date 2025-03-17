@@ -13,7 +13,7 @@ source /usr/bin/debug_utils.sh
 local ip_or_domain="$1"
 
 # Check if the input is already an IP address
-if [[ "$ip_or_domain" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+if [[ ! "$ip_or_domain" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     LAST_IP=$(getent hosts "$ip_or_domain" | awk '{ print $1 }')
     while true; do
         # 获取当前IP地址
