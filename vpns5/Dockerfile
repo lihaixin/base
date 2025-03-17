@@ -2,8 +2,11 @@ FROM --platform=${TARGETPLATFORM}  lihaixin/softether:4.41 AS buildV
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS builder
 ARG TARGETARCH
 ADD vpns5/runfile.sh /usr/bin/runfile.sh
+ADD vpns5/ip_change.sh /usr/bin/ip_change.sh
 RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
-   && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
+   && shc -B -r -o /asset/usr/bin/ip_change -f /usr/bin/ip_change.sh \
+   && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh \
+   && chmod +x /asset/usr/bin/ip_change /usr/bin/ip_change.sh 
 
 COPY --from=buildV /usr/vpnserver/hamcore.se2 /asset/usr/bin/hamcore.se2
 COPY --from=buildV /usr/vpnserver/vpnserver /asset/usr/bin/vpnserver
