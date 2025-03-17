@@ -28,9 +28,9 @@ resolve_ip() {
     fi
 }
 
-# Usage example
-S5IP=$(resolve_ip "$S5IP")
-echo "Resolved S5IP: $S5IP"
+
+
+
 
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
@@ -65,6 +65,8 @@ case "${LOGFILE:-0}" in
 esac
 
 create_proxychainsconf () {
+S5IP=$(resolve_ip "$S5IP")
+printecho 1 "Resolved S5IP: $S5IP"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
 strict_chain
 proxy_dns
