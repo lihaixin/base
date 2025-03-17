@@ -64,14 +64,13 @@ create_proxychainsconf () {
 S5IPONLY=$(resolve_ip "$S5IP")
 printecho 1 "Resolved S5IP: $S5IPONLY"
 cat > /etc/proxychains/proxychains.conf<< TEMPEOF
-#strict_chain
-dynamic_chain
+strict_chain
 proxy_dns
 remote_dns_subnet 224
 tcp_read_time_out 20000
 tcp_connect_time_out 10000
 [ProxyList]
-socks5  $S5IP $S5PORT $S5USER $S5PASSWD
+socks5  $S5IPONLY $S5PORT $S5USER $S5PASSWD
 TEMPEOF
 
 proxychains4 vpnserver start 1> "$LOG_TARGET" 2>&1 &
