@@ -28,10 +28,6 @@ resolve_ip() {
     fi
 }
 
-
-
-
-
 if [ -f "/etc/envfile" ]; then
 export $(grep -v '^#' /etc/envfile | xargs)
 fi
