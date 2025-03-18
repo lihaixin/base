@@ -44,7 +44,7 @@
 1.  爱快 Docker 管理界面直接下载`ikuaiapp/vpns5`容器镜像
     
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/124e4e67-355e-4696-aa49-157ca911ae4d.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/1.png)
 
 国内环境：请自行替换合适的代理下载
 
@@ -61,17 +61,17 @@
 2.  添加这四个变量 `S5IP` `S5PORT` `S5USER` `S5PASSWD`,对应于socks5 `代理IP` `代理端口` `代理用户名` `代理密码`
     
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/c3b6a772-d639-42fa-a0a6-979a011bce8c.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/2.png)
 
 3.  导航到【网络设置】【VPN客户端】添加一条L2TP连接: IP: `容器IP` 帐号: `ikuai` 密码: `ikuai`
     
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/a0355d62-6b22-48ff-ac7d-e8b4d836448f.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/3.png)
 
 4.  导航到【流控分流】【端口分流】添加一个客户端进行分流
     
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/a6054cba-05c9-4763-a449-15dae6f695ea.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/4.png)
 
 ## 方法二： 本地 NAS 、Linux 独立主机用法
 
@@ -81,7 +81,7 @@
 
 环境安装脚本：[个人脚本管理系统](https://bash.15099.net/)
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/76efe9be-f79c-4ed1-a95e-f2b6912f5df7.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/5.png)
 
 ## 方法三：云端部署 Linux Docker 环境
 
@@ -89,4 +89,4 @@
 
 环境安装脚本：[个人脚本管理系统](https://bash.15099.net/)
 
-![image.png](https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ZWGl0BE5zW0Bq34Y/img/3219693f-1128-4560-b2d6-c3a3010b7ecf.png)
+![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/vpns5/images/6.png)
