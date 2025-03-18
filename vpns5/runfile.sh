@@ -41,7 +41,7 @@ resolve_ip() {
             return 1
         else
 	    echo "$resolved_ip" > /tmp/s5ip
-     	    eval "echo '*/5 * * * * /usr/bin/ip_change 1> \"$LOG_TARGET\" 2>&1'" >> /var/spool/cron/crontabs/root
+     	    eval "echo '*/5 * * * * /usr/bin/ip_change 1> \"$LOG_TARGET\" 2>&1'" > /var/spool/cron/crontabs/root
 	    /usr/sbin/crond
             echo "$resolved_ip"
         fi
