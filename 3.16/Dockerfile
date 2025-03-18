@@ -21,7 +21,7 @@ COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
 
 RUN set -ex \
-  && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git ncurses \
+  && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git ncurses speedtest-cli \
   && mkdir -p /etc/dropbear/ \
   && adduser -D li \
   && mkdir -p /etc/sudoers.d \
