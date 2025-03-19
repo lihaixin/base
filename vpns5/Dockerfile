@@ -16,7 +16,7 @@ COPY vpns5/vpn_server.config /asset/usr/bin/vpn_server.config
 FROM ikuaiapp/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
-      release-date="2025-3-18" \
+      release-date="2025-3-19" \
       version="0.1.3" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
