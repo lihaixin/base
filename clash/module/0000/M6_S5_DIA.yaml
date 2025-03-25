@@ -89,6 +89,9 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - 中转落地
+      - 延迟最低
+      - 手动选择
+      - 算法随机
       - DIRECT
   - name: GLOBAL
     type: select
@@ -99,6 +102,9 @@ proxy-groups:
       - 链式落地
       - 直连落地
       - 中转落地
+      - 延迟最低
+      - 手动选择
+      - 算法随机
       - DIRECT
       - PROXY
       - REJECT
