@@ -108,6 +108,7 @@ proxy-groups:
       - 算法随机
       - DIRECT
       - REJECT
+      - PROXY
   - name: 中转落地
     type: select
     # disable-udp: true
