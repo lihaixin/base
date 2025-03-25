@@ -93,6 +93,7 @@ proxy-groups:
       - 手动选择
       - 算法随机
       - DIRECT
+      - REJECT
   - name: GLOBAL
     type: select
     # disable-udp: true
@@ -106,7 +107,6 @@ proxy-groups:
       - 手动选择
       - 算法随机
       - DIRECT
-      - PROXY
       - REJECT
   - name: 中转落地
     type: select
