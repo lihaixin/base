@@ -128,7 +128,7 @@ create_proxychainsconf
 
 entry || exit 1
 boot_main
-# DEVICEFLAG=`cat /etc/deviceflag`
-# if [ "$DEVICEFLAG" == "0" ]; then
-#         container_num
-# fi
+DEVICEFLAG=`cat /etc/deviceflag`
+if [ "$DEVICEFLAG" == "3" ]; then
+        container_num
+fi
