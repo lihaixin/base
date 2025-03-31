@@ -36,7 +36,7 @@ RUN apk add --no-cache \
     iproute2
 
 # Copy the built binaries from the builder stage
-COPY --from=builder /opt/ipt2socks/ipt2socks /usr/local/bin/ipt2socks
+COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
 
 # Define the entrypoint
 ENTRYPOINT ["ipt2socks"]
