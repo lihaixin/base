@@ -1,20 +1,13 @@
 # Use the official multi-architecture Alpine Linux image as the base image
 FROM --platform=$BUILDPLATFORM alpine:latest AS builder
-
+ARG TARGETPLATFORM
 # Install necessary packages
 RUN apk add --no-cache \
     git \
     iptables \
     iproute2 \
-    build-base
-
-# Set the target architecture
-ARG TARGETPLATFORM
-RUN case "$TARGETPLATFORM" in \
-    "linux/amd64") apk add --no-cache gcc ;; \
-    "linux/arm64") apk add --no-cache gcc-aarch64-linux-musl ;; \
-    *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
-    esac
+    build-base \
+    gcc
 
 # Clone the repository
 RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
