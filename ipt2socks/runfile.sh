@@ -77,8 +77,8 @@ start_iptables() {
     iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5353
     iptables -t mangle -A FORWARD -p udp --dport 5353 -j MARK --set-mark 0x2333
     
-    iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
-    iptables -t mangle -A INPUT -p udp --dport 5353 -j MARK --set-mark 0x2333
+    # iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
+    # iptables -t mangle -A INPUT -p udp --dport 5353 -j MARK --set-mark 0x2333
 }
 
 start_iproute2() {
@@ -87,7 +87,7 @@ start_iproute2() {
 }
 
 start_resolvconf() {
-    echo "nameserver $DNS" >/etc/resolv.conf
+    # echo "nameserver $DNS" >/etc/resolv.conf
 }
 
 
