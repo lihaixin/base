@@ -16,11 +16,7 @@ RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
 WORKDIR /opt/ipt2socks
 
 # Build the project
-RUN case "$TARGETPLATFORM" in \
-    "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
-    *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
-    esac
+RUN make clean && make
 
 # Clone the repository
 RUN git clone https://github.com/zfl9/dns2tcp /opt/dns2tcp
@@ -29,11 +25,7 @@ RUN git clone https://github.com/zfl9/dns2tcp /opt/dns2tcp
 WORKDIR /opt/dns2tcp
 
 # Build the project
-RUN case "$TARGETPLATFORM" in \
-    "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
-    *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
-    esac
+RUN make clean && make
 
 # Use a minimal Alpine image for the final stage
 FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
