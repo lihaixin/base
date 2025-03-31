@@ -7,7 +7,7 @@ RUN apk add --no-cache \
     iptables \
     iproute2 \
     build-base \
-    gcc musl-dev
+    gcc musl-dev libev-dev
 
 # Clone the repository
 RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
