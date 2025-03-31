@@ -1,5 +1,5 @@
 # Use the official multi-architecture Alpine Linux image as the base image
-FROM --platform=$BUILDPLATFORM alpine:3.16 AS builder
+FROM --platform=${TARGETPLATFORM} alpine:3.16 AS builder
 ARG TARGETARCH
 # Install necessary packages
 RUN apk add --no-cache \
@@ -18,7 +18,7 @@ WORKDIR /opt/ipt2socks
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
+    "linux/arm64") make clean && make CC=aarch64-alpine-linux-musl-gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
@@ -31,12 +31,12 @@ WORKDIR /opt/dns2tcp
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
+    "linux/arm64") make clean && make CC=aarch64-alpine-linux-musl-gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
 # Use a minimal Alpine image for the final stage
-FROM lihaixin/base:3.16
+FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-3-31" \
