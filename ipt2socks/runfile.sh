@@ -49,6 +49,7 @@ start_iptables() {
     iptables -t mangle -A SSREDIR -d 224.0.0.0/4        -j RETURN
     iptables -t mangle -A SSREDIR -d 240.0.0.0/4        -j RETURN
     iptables -t mangle -A SSREDIR -d 255.255.255.255/32 -j RETURN
+    iptables -t mangle -A SSREDIR -p udp --dport 53 -j RETURN
 
     # mark the first packet of the connection
     iptables -t mangle -A SSREDIR -p tcp --syn                      -j MARK --set-mark 0x2333
@@ -73,9 +74,11 @@ start_iptables() {
     iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
 
     # 将目标端口53/udp 的包重定向至 dns2tcp 监听端口，实现透明 udp2tcp 转换
-    iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
-    # 将局域网内访问 53 端口的流量重定向至 5353 端口
     iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5353
+    iptables -t mangle -A FORWARD -p udp --dport 5353 -j MARK --set-mark 0x2333
+    
+    iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
+    iptables -t mangle -A INPUT -p udp --dport 5353 -j MARK --set-mark 0x2333
 }
 
 start_iproute2() {
