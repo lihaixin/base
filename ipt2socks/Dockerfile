@@ -18,7 +18,7 @@ WORKDIR /opt/ipt2socks
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
+    "linux/arm64") make clean && make CC=aarch64-linux-gnu-gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
@@ -31,7 +31,7 @@ WORKDIR /opt/dns2tcp
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=gcc ;; \
+    "linux/arm64") make clean && make CC=aarch64-linux-gnu-gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
@@ -40,7 +40,7 @@ FROM lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-3-31" \
-      version="0.1.6" \
+      version="0.1.7" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID ipt2socks
