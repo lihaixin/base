@@ -43,7 +43,7 @@ LABEL vendor="15099.net" \
       version="0.1.6" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
-ENV DOCKERID vpns5
+ENV DOCKERID ipt2socks
 ENV S5IP 6.6.6.6
 ENV S5PORT 1080
 ENV S5USER s5user
