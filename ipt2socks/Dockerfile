@@ -7,10 +7,7 @@ RUN apk add --no-cache \
     iptables \
     iproute2 \
     build-base \
-    gcc musl-dev libev-dev \
-    && if [ "$TARGETARCH" = "arm64" ]; then \
-         apk add --no-cache gcc-aarch64-linux-musl; \
-       fi
+    gcc
 
 # Clone the repository
 RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
