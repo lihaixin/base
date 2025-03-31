@@ -72,10 +72,10 @@ start_iptables() {
     iptables -t mangle -A PREROUTING -p tcp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
     iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
 
-    # redirect local and LAN DNS traffic to port 5353
-    iptables -t mangle -A OUTPUT -p udp --dport 53 -j MARK --set-mark 0x2333
-    iptables -t mangle -A PREROUTING -p udp --dport 53 -j MARK --set-mark 0x2333
-    iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-port 5353
+    # 将目标端口53/udp 的包重定向至 dns2tcp 监听端口，实现透明 udp2tcp 转换
+    iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
+    # 将局域网内访问 53 端口的流量重定向至 5353 端口
+    iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5353
 }
 
 start_iproute2() {
