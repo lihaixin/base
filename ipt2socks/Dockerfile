@@ -59,7 +59,7 @@ COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
 COPY ipt2socks/runfile.sh /usr/sbin/runfile.sh
 COPY ipt2socks/.bashrc /root/.bashrc
 COPY ipt2socks/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh /usr/sbin/runfile.sh
+RUN chmod +x /entrypoint.sh /usr/bin/runfile.sh
 
 
 # Define the entrypoint
