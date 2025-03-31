@@ -99,6 +99,6 @@ start() {
     start_resolvconf
     echo "start end"
 }
-
+entry || exit 1
 start
 
