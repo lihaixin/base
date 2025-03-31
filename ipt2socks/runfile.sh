@@ -71,6 +71,11 @@ start_iptables() {
     # marked packet -> ss-redir:60080 (via TPROXY)
     iptables -t mangle -A PREROUTING -p tcp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
     iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
+
+    # redirect local and LAN DNS traffic to port 5353
+    iptables -t mangle -A OUTPUT -p udp --dport 53 -j MARK --set-mark 0x2333
+    iptables -t mangle -A PREROUTING -p udp --dport 53 -j MARK --set-mark 0x2333
+    iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-port 5353
 }
 
 start_iproute2() {
