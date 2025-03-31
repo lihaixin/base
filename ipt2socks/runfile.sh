@@ -16,10 +16,7 @@ start_ipt2socks() {
     else
         (ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD </dev/null &>>/var/log/ipt2socks.log &)
     fi
-}
-
-stop_ipt2socks() {
-    kill -9 $(pidof ipt2socks) &>/dev/null
+    (dns2tcp -L "127.0.0.1#5353" -R "$DNS#53" </dev/null &>>/var/log/dns2tcp.log &)
 }
 
 start_iptables() {
@@ -70,26 +67,10 @@ start_iptables() {
     iptables -t mangle -A PREROUTING -p tcp -m addrtype ! --src-type LOCAL ! --dst-type LOCAL -j SSREDIR
     iptables -t mangle -A PREROUTING -p udp -m addrtype ! --src-type LOCAL ! --dst-type LOCAL -j SSREDIR
 
+
     # marked packet -> ss-redir:60080 (via TPROXY)
     iptables -t mangle -A PREROUTING -p tcp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
     iptables -t mangle -A PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080
-}
-
-stop_iptables() {
-    ##################### PREROUTING #####################
-    iptables -t mangle -D PREROUTING -p tcp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080 &>/dev/null
-    iptables -t mangle -D PREROUTING -p udp -m mark --mark 0x2333 -j TPROXY --on-ip 127.0.0.1 --on-port 60080 &>/dev/null
-
-    iptables -t mangle -D PREROUTING -p tcp -m addrtype ! --src-type LOCAL ! --dst-type LOCAL -j SSREDIR &>/dev/null
-    iptables -t mangle -D PREROUTING -p udp -m addrtype ! --src-type LOCAL ! --dst-type LOCAL -j SSREDIR &>/dev/null
-
-    ##################### OUTPUT #####################
-    iptables -t mangle -D OUTPUT -p tcp -m addrtype --src-type LOCAL ! --dst-type LOCAL -j SSREDIR &>/dev/null
-    iptables -t mangle -D OUTPUT -p udp -m addrtype --src-type LOCAL ! --dst-type LOCAL -j SSREDIR &>/dev/null
-
-    ##################### SSREDIR #####################
-    iptables -t mangle -F SSREDIR &>/dev/null
-    iptables -t mangle -X SSREDIR &>/dev/null
 }
 
 start_iproute2() {
@@ -97,18 +78,10 @@ start_iproute2() {
     ip rule  add fwmark 0x2333        table 100
 }
 
-stop_iproute2() {
-    ip rule  del   table 100 &>/dev/null
-    ip route flush table 100 &>/dev/null
-}
-
 start_resolvconf() {
-    echo "nameserver 1.1.1.1" >/etc/resolv.conf
+    echo "nameserver $DNS" >/etc/resolv.conf
 }
 
-stop_resolvconf() {
-    echo "nameserver 223.5.5.5" >/etc/resolv.conf
-}
 
 start() {
     echo "start ..."
@@ -119,38 +92,5 @@ start() {
     echo "start end"
 }
 
-stop() {
-    echo "stop ..."
-    stop_resolvconf
-    stop_iproute2
-    stop_iptables
-    stop_ipt2socks
-    echo "stop end"
-}
+start
 
-restart() {
-    stop
-    sleep 1
-    start
-}
-
-main() {
-    if [ $# -eq 0 ]; then
-        echo "usage: $0 start|stop|restart ..."
-        return 1
-    fi
-
-    for funcname in "$@"; do
-        if [ "$(type -t $funcname)" != 'function' ]; then
-            echo "'$funcname' not a shell function"
-            return 1
-        fi
-    done
-
-    for funcname in "$@"; do
-        $funcname
-    done
-    return 0
-}
-
-main "$@"
