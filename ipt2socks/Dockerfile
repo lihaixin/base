@@ -40,7 +40,7 @@ FROM lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-3-31" \
-      version="0.1.4" \
+      version="0.1.5" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID vpns5
