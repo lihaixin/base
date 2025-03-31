@@ -18,7 +18,7 @@ WORKDIR /opt/ipt2socks
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=aarch64-alpine-linux-musl-gcc ;; \
+    "linux/arm64") make clean && aarch64-alpine-linux-musl-gcc -o ipt2socks dns2tcp.c ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
@@ -31,7 +31,7 @@ WORKDIR /opt/dns2tcp
 # Build the project
 RUN case "$TARGETPLATFORM" in \
     "linux/amd64") make clean && make CC=gcc ;; \
-    "linux/arm64") make clean && make CC=aarch64-alpine-linux-musl-gcc ;; \
+    "linux/arm64") make clean && aarch64-alpine-linux-musl-gcc -o dns2tcp dns2tcp.c ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
 
