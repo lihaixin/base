@@ -1,5 +1,5 @@
 # Use the official multi-architecture Alpine Linux image as the base image
-FROM --platform=$BUILDPLATFORM alpine:latest AS builder
+FROM --platform=$BUILDPLATFORM alpine:3.16 AS builder
 ARG TARGETPLATFORM
 # Install necessary packages
 RUN apk add --no-cache \
@@ -23,15 +23,29 @@ RUN case "$TARGETPLATFORM" in \
     esac
     
 # Use a minimal Alpine image for the final stage
-FROM alpine:latest
+FROM lihaixin/base:3.16
+ARG TARGETARCH
+LABEL vendor="15099.net" \
+      release-date="2025-3-31" \
+      version="0.1.0" \
+      maintainer=noreply@15099.net
+ENV TZ=Asia/Shanghai
+ENV DOCKERID vpns5
+ENV S5IP 6.6.6.6
+ENV S5PORT 1080
+ENV S5USER s5user
+ENV S5PASSWD s5passwd
 
 # Install necessary runtime packages
-RUN apk add --no-cache \
-    iptables \
-    iproute2
+RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext nmap
 
 # Copy the built binaries from the builder stage
-COPY --from=builder /opt/ipt2socks/ipt2socks /usr/local/bin/ipt2socks
+COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
+COPY ipt2socks/runfile.sh /usr/sbin/runfile.sh
+COPY ipt2socks/.bashrc /root/.bashrc
+COPY ipt2socks/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh /usr/sbin/runfile.sh
+
 
 # Define the entrypoint
-ENTRYPOINT ["ipt2socks"]
+ENTRYPOINT ["/entrypoint.sh"]
