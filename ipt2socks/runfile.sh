@@ -11,7 +11,11 @@ source /usr/bin/debug_utils.sh
 
 start_ipt2socks() {
     # ss-libev 3.3.5+ support `-T` option
-    (ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD </dev/null &>>/var/log/ipt2socks.log &)
+    if [ -z "$S5USER" ]; then
+        (ipt2socks -4 -s $S5IP -p $S5PORT </dev/null &>>/var/log/ipt2socks.log &)
+    else
+        (ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD </dev/null &>>/var/log/ipt2socks.log &)
+    fi
 }
 
 stop_ipt2socks() {
