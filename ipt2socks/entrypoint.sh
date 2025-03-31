@@ -11,7 +11,7 @@ flushenv () {
   done
 }
 
-runfile &
+runfile.sh start &
 trap 'flushenv; exit' TERM INT
 sleep infinity &
 wait $!
