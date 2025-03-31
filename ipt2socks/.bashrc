@@ -49,7 +49,7 @@ echo " # 落地代理修改: 输入 <proxyedit> "
 echo " # 重启代理程序: 输入 <proxyreboot> "
 echo " # 测试代理速度: 输入 <proxyspeed> "
 echo " # "
-echo " # 更多信息访问网页查看: https://hub.docker.com/r/ikuaiapp/vpns5 "
+echo " # 更多信息访问网页查看: https://hub.docker.com/r/liaixin/ipt2socks "
 echo " # --------------------------------------------------------------------------------------------------------------------------------- #"
 if [ -f "/etc/tty" ]; then
 /usr/bin/tty_server.sh
