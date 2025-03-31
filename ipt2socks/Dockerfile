@@ -21,7 +21,20 @@ RUN case "$TARGETPLATFORM" in \
     "linux/arm64") make clean && make CC=gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
-    
+
+# Clone the repository
+RUN git clone https://github.com/zfl9/dns2tcp /opt/dns2tcp
+
+# Change working directory
+WORKDIR /opt/dns2tcp
+
+# Build the project
+RUN case "$TARGETPLATFORM" in \
+    "linux/amd64") make clean && make CC=gcc ;; \
+    "linux/arm64") make clean && make CC=gcc ;; \
+    *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
+    esac
+
 # Use a minimal Alpine image for the final stage
 FROM lihaixin/base:3.16
 ARG TARGETARCH
@@ -35,12 +48,14 @@ ENV S5IP 6.6.6.6
 ENV S5PORT 1080
 ENV S5USER s5user
 ENV S5PASSWD s5passwd
+ENV DNS 8.8.8.8
 
 # Install necessary runtime packages
 RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext nmap
 
 # Copy the built binaries from the builder stage
 COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
+COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
 COPY ipt2socks/runfile.sh /usr/sbin/runfile.sh
 COPY ipt2socks/.bashrc /root/.bashrc
 COPY ipt2socks/entrypoint.sh /entrypoint.sh
