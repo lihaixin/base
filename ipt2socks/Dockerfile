@@ -15,6 +15,9 @@ RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
 # Change working directory
 WORKDIR /opt/ipt2socks
 
+# Build the project
+RUN make
+
 # Use a minimal Alpine image for the final stage
 FROM alpine:latest
 
