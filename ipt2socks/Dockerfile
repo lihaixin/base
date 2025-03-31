@@ -16,12 +16,8 @@ RUN git clone https://github.com/zfl9/ipt2socks /opt/ipt2socks
 WORKDIR /opt/ipt2socks
 
 # Build the project
-ARG TARGETPLATFORM
-RUN case "$TARGETPLATFORM" in \
-    "linux/amd64") make ;; \
-    "linux/arm64") make CC=aarch64-linux-musl-gcc ;; \
-    *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
-    esac
+make clean
+make
     
 # Use a minimal Alpine image for the final stage
 FROM alpine:latest
