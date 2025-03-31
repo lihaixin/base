@@ -18,7 +18,7 @@ WORKDIR /opt/ipt2socks
 # Build the project
 ARG TARGETPLATFORM
 RUN case "$TARGETPLATFORM" in \
-    "linux/amd64") make CC=gcc ;; \
+    "linux/amd64") make ;; \
     "linux/arm64") make CC=aarch64-linux-musl-gcc ;; \
     *) echo "unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac
