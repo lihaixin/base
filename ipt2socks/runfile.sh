@@ -87,7 +87,7 @@ start_iproute2() {
 }
 
 start_resolvconf() {
-    # echo "nameserver $DNS" >/etc/resolv.conf
+    echo "nameserver $DNS" >/etc/resolv.conf
 }
 
 
