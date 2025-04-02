@@ -1,4 +1,4 @@
 #!/bin/sh
-runfile.sh
+runfile
 sleep infinity &
 wait $!
