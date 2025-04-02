@@ -90,7 +90,33 @@ start_resolvconf() {
     echo "nameserver $DNS" >/etc/resolv.conf
 }
 
-
+container_num() {
+    # 自动检测主要网络接口
+    INTERFACE=$(ip route | awk '/default via/ {print $5; exit}')
+    
+    # 获取CIDR格式的网段
+    CIDR_FORMAT=$(ip -o -f inet addr show $INTERFACE | awk '{print $4}')
+    
+    # 使用 fping 扫描网段所有 IP
+    fping -a -g $CIDR_FORMAT > /tmp/ips.txt
+    
+    # 统计开放 UDP 1701 端口的 IP 数量
+    CONTAINER_NUM=0
+    while read -r ip; do
+        if nc -z -u -v -w 1 $ip 5353 2>&1 | grep -q "open"; then
+            CONTAINER_NUM=$((CONTAINER_NUM + 1))
+        fi
+    done < /tmp/ips.txt
+    
+    # 读取帮助QQ
+    HELPQQ=$(< /etc/helpqq)
+    
+    if (( CONTAINER_NUM > 10 )); then
+        echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
+        pkill -9 ipt2socks  &> /dev/null
+        exit 1
+    fi
+}
 start() {
     echo "start ..."
     start_ipt2socks
@@ -101,4 +127,8 @@ start() {
 }
 entry || exit 1
 start
+DEVICEFLAG=`cat /etc/deviceflag`
+if [ "$DEVICEFLAG" == "0" ]; then
+        container_num
+fi
 
