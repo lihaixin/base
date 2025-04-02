@@ -28,8 +28,6 @@ alias proxyspeedcn1='time curl -o /dev/null -x socks5://$S5USER:$S5PASSWD@$S5IP:
 alias speed='time speedtest'
 alias proxyreboot='pkill -s 1;sleep 1;pkill -s 1'
 alias reboot='pkill -s 1;sleep 1;pkill -s 1'
-alias proxyenvedit='nano -c /etc/envfile'
-alias proxyedit="nano /etc/username.list"
 . /etc/os-release
 
 echo -e -n '\E[1;34m'
@@ -38,16 +36,10 @@ echo " # -----------------------------------------------------------------------
 echo " # `cat /tmp/npsnotice` 容器ID: `cat /etc/dockerid` "
 echo " # "
 echo " # 设备操作指南："
-echo " # 1. 输入 <proxyedit> 修改Socks5信息"
-echo " # 2. 输入 <proxyreboot> 重启容器使代理生效"
-echo " # 3. 输入 <proxyip> 检查是否显示的代理IP，如果不是,检查代理信息是否正确"
-echo " # 4. 导航到【网络设置】【VPN客户端】添加一条L2TP连接: IP: $MainIP 帐号: $S5USER  密码: $S5PASSWD  "
-echo " # 5. 导航到【流控分流】【端口分流】添加一个客户端进行分流 "
+echo " # 1. 输入 <proxyip> 检查是否显示的代理IP，如果不是,检查代理信息是否正确"
+echo " # 2. 导航到【流控分流】【端口分流】添加一个客户端进行【下一跳网关】分流 "
 echo " # --------------------------------------------------------------------------------------------------------------------------------- #"
 echo " # 查看代理IP：  输入 <proxyip> "
-echo " # 落地代理修改: 输入 <proxyedit> "
-echo " # 重启代理程序: 输入 <proxyreboot> "
-echo " # 测试代理速度: 输入 <proxyspeed> "
 echo " # "
 echo " # 更多信息访问网页查看: https://hub.docker.com/r/liaixin/ipt2socks "
 echo " # --------------------------------------------------------------------------------------------------------------------------------- #"
