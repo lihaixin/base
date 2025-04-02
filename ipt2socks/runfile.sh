@@ -98,7 +98,7 @@ container_num() {
     CIDR_FORMAT=$(ip -o -f inet addr show $INTERFACE | awk '{print $4}')
     
     # 使用 fping 扫描网段所有 IP
-    fping -a -g $CIDR_FORMAT > /tmp/ips.txt
+    fping -a -q -g $CIDR_FORMAT > /tmp/ips.txt
     
     # 统计开放 UDP 1701 端口的 IP 数量
     CONTAINER_NUM=0
