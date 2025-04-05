@@ -134,14 +134,14 @@ container_num() {
     fi
 }
 start() {
-    echo "start ..."
-    start_realm
-    start_ipt2socks
-    start_iptables
-    start_iproute2
-    start_resolvconf
-    echo ""
-    echo "start end"
+echo "start ..."
+start_realm
+start_ipt2socks
+start_iptables
+start_iproute2
+start_resolvconf
+echo ""
+echo "start end"
 }
 entry || exit 1
 start
