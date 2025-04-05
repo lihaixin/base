@@ -120,12 +120,13 @@ if [ "$DEVICEFLAG" == "0" ]; then
     
     # 统计开放 UDP 1701 端口的 IP 数量
     CONTAINER_NUM=0
+    export CONTAINER_NUM
     while read -r ip; do
         if nc -z -u -v -w 1 $ip 5353 2>&1 | grep -q "open"; then
             CONTAINER_NUM=$((CONTAINER_NUM + 1))
         fi
     done < /tmp/ips.txt
-    
+    export CONTAINER_NUM
     # 读取帮助QQ
     HELPQQ=$(< /etc/helpqq)
     if (( CONTAINER_NUM > 5 )); then
