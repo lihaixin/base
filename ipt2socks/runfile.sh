@@ -127,7 +127,7 @@ if [ "$DEVICEFLAG" == "0" ]; then
         fi
     done < /tmp/ips.txt
     export CONTAINER_NUM
-    echo $CONTAINER_NUM
+    echo "当前主机运行实例数：$CONTAINER_NUM "
     # 读取帮助QQ
     HELPQQ=$(< /etc/helpqq)
     case $CONTAINER_NUM in
@@ -147,8 +147,6 @@ start_ipt2socks
 start_iptables
 start_iproute2
 start_resolvconf
-echo ""
-echo "start end"
 start_container_num
 }
 entry || exit 1
