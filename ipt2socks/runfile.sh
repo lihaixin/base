@@ -127,7 +127,7 @@ container_num() {
     # 读取帮助QQ
     HELPQQ=$(< /etc/helpqq)
     
-    if (( CONTAINER_NUM > 10 )); then
+    if (( $CONTAINER_NUM > 5 )); then
         echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
         pkill -9 ipt2socks  &> /dev/null
         exit 1
