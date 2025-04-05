@@ -9,6 +9,19 @@ source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
 : ${INTERVAL:=3}
 
+start_realm() {
+    # Check if S5IP is an IP address or a domain name
+    if echo "$S5IP" | grep -q -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'; then
+        echo "S5IP is an IP address: $S5IP"
+    else
+        echo "S5IP is a domain name: $S5IP"
+        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT
+        S5IP="127.0.0.1"
+        echo "S5IP is now set to: $S5IP"
+    fi
+    start_ipt2socks
+}
+
 start_ipt2socks() {
     # ss-libev 3.3.5+ support `-T` option
     if [ -z "$S5USER" ]; then
@@ -50,6 +63,8 @@ start_iptables() {
     iptables -t mangle -A SSREDIR -d 240.0.0.0/4        -j RETURN
     iptables -t mangle -A SSREDIR -d 255.255.255.255/32 -j RETURN
     iptables -t mangle -A SSREDIR -p udp --dport 53 -j RETURN
+    iptables -t mangle -A SSREDIR -p udp --dport $S5PORT -j RETURN
+    iptables -t mangle -A SSREDIR -p tcp --dport $S5PORT -j RETURN
 
     # mark the first packet of the connection
     iptables -t mangle -A SSREDIR -p tcp --syn                      -j MARK --set-mark 0x2333
@@ -76,6 +91,8 @@ start_iptables() {
     # 将目标端口53/udp 的包重定向至 dns2tcp 监听端口，实现透明 udp2tcp 转换
     iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5353
     iptables -t mangle -A FORWARD -p udp --dport 5353 -j MARK --set-mark 0x2333
+    iptables -t mangle -A FORWARD -p tcp --dport $S5PORT -j MARK --set-mark 0x2333
+    iptables -t mangle -A FORWARD -p udp --dport $S5PORT -j MARK --set-mark 0x2333
     
     # iptables -t nat -A OUTPUT -p udp --dport 53 -j REDIRECT --to-ports 5353
     # iptables -t mangle -A INPUT -p udp --dport 5353 -j MARK --set-mark 0x2333
