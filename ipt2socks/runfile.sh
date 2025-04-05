@@ -140,6 +140,7 @@ start() {
     start_iptables
     start_iproute2
     start_resolvconf
+    echo ""
     echo "start end"
 }
 entry || exit 1
