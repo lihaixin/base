@@ -26,7 +26,7 @@ WORKDIR /opt/dns2tcp
 
 # Build the project
 RUN make clean && make
-
+FROM --platform=${TARGETPLATFORM} 4points/realm AS builderR
 FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS builders
 ARG TARGETARCH
 ADD ipt2socks/runfile.sh /usr/bin/runfile.sh
@@ -37,7 +37,7 @@ RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
 FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
-      release-date="2025-3-31" \
+      release-date="2025-4-5" \
       version="0.1.7" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
@@ -55,6 +55,7 @@ RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext fping
 COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
 COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
 COPY --from=builders /asset/usr/bin/ /usr/bin/
+COPY --from=builderR /usr/bin/realm /usr/bin/realm
 # COPY ipt2socks/runfile.sh /usr/bin/runfile.sh
 COPY ipt2socks/.bashrc /root/.bashrc
 COPY ipt2socks/entrypoint.sh /entrypoint.sh
