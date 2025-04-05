@@ -15,11 +15,10 @@ start_realm() {
         echo "S5IP is an IP address: $S5IP"
     else
         echo "S5IP is a domain name: $S5IP"
-        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT
+        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT >& /var/log/realm.log &
         S5IP="127.0.0.1"
         echo "S5IP is now set to: $S5IP"
     fi
-    start_ipt2socks
 }
 
 start_ipt2socks() {
@@ -136,6 +135,7 @@ container_num() {
 }
 start() {
     echo "start ..."
+    start_realm
     start_ipt2socks
     start_iptables
     start_iproute2
