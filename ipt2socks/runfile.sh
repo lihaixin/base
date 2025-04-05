@@ -127,6 +127,7 @@ if [ "$DEVICEFLAG" == "0" ]; then
         fi
     done < /tmp/ips.txt
     export CONTAINER_NUM
+    echo $CONTAINER_NUM
     # 读取帮助QQ
     HELPQQ=$(< /etc/helpqq)
     if (( CONTAINER_NUM > 5 )); then
