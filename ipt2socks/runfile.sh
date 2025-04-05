@@ -134,7 +134,8 @@ if [ "$DEVICEFLAG" == "0" ]; then
         [6-9]|[1-9][0-9]*)
             echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
             pkill -9 ipt2socks &> /dev/null
-            exit 1
+            pkill -9 dns2tcp &> /dev/null
+            pkill -9 realm &> /dev/null
             ;;
     esac
 fi
