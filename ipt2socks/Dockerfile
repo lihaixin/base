@@ -38,7 +38,7 @@ FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-4-5" \
-      version="0.1.3" \
+      version="0.1.4" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID ipt2socks
