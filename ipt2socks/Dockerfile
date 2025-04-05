@@ -56,7 +56,7 @@ COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
 COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
 COPY --from=builders /asset/usr/bin/ /usr/bin/
 COPY --from=builderR /usr/bin/realm /usr/bin/realm
-# COPY ipt2socks/runfile.sh /usr/bin/runfile.sh
+COPY ipt2socks/runfile.sh /usr/bin/runfile.sh
 COPY ipt2socks/.bashrc /root/.bashrc
 COPY ipt2socks/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh /usr/bin/runfile.sh
