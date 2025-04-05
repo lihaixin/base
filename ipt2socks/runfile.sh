@@ -106,7 +106,9 @@ start_resolvconf() {
     echo "nameserver $DNS" >/etc/resolv.conf
 }
 
-container_num() {
+start_container_num() {
+DEVICEFLAG=`cat /etc/deviceflag`
+if [ "$DEVICEFLAG" == "0" ]; then
     # 自动检测主要网络接口
     INTERFACE=$(ip route | awk '/default via/ {print $5; exit}')
     
@@ -126,13 +128,14 @@ container_num() {
     
     # 读取帮助QQ
     HELPQQ=$(< /etc/helpqq)
-    
-    if (( $CONTAINER_NUM > 5 )); then
+    if (( CONTAINER_NUM > 5 )); then
         echo "同一服务器运行多个实例，请联系QQ: $HELPQQ购买授权"
         pkill -9 ipt2socks  &> /dev/null
         exit 1
     fi
+fi
 }
+
 start() {
 echo "start ..."
 start_realm
@@ -142,11 +145,9 @@ start_iproute2
 start_resolvconf
 echo ""
 echo "start end"
+start_container_num
 }
 entry || exit 1
 start
-DEVICEFLAG=`cat /etc/deviceflag`
-if [ "$DEVICEFLAG" == "0" ]; then
-        container_num
-fi
+
 
