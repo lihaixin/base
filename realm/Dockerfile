@@ -17,7 +17,7 @@ RUN apk add --no-cache curl && \
 FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
-      release-date="2025-4-5" \
+      release-date="2025-4-6" \
       version="0.1.8" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
