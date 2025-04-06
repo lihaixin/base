@@ -1,5 +1,5 @@
 FROM --platform=${TARGETPLATFORM} alpine:3.16 AS builder
-ENV VERSION=v2.7.0
+ENV VERSION=2.7.0
 ARG TARGETARCH
 
 WORKDIR /realm
