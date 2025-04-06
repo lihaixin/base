@@ -1,3 +1,7 @@
+[log]
+level = "warn"
+output = "stdout"
+
 [[endpoints]]
 listen = "$LISTEN"
 remote = "$REMOTE"
