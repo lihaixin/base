@@ -8,5 +8,8 @@ export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
 
+if [ ! -f "/etc/realm/config.toml" ]; then
+mkdir -p /etc/realm
 envsubst < /root/module/$TYPE.toml > /etc/realm/config.toml
+fi
 realm -c /etc/realm/config.toml
