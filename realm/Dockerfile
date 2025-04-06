@@ -29,7 +29,7 @@ ENV REMOTE_TRANSPORT "ws;host=live.com;path=/chat;tls;sni=live.com;insecure"
 ENV LISTEN_TRANSPORT "ws;host=live.com;path=/chat;tls;servername=live.com"
 
 COPY --from=builder /usr/bin/realm /usr/bin/realm
-# COPY realm/.bashrc /root/.bashrc
+COPY realm/.bashrc /root/.bashrc
 COPY realm/module /root/module
 COPY realm/runfile.sh /usr/bin/runfile.sh
 COPY realm/entrypoint.sh /entrypoint.sh
