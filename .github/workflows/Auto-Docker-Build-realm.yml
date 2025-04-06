@@ -1,4 +1,4 @@
-name: Auto Docker Build ipt2socks
+name: Auto Docker Build realm
 on:
   push:
     branches:
