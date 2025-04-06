@@ -12,4 +12,5 @@ if [ ! -f "/etc/realm/config.toml" ]; then
 mkdir -p /etc/realm
 envsubst < /root/module/$TYPE.toml > /etc/realm/config.toml
 fi
+entry || exit 1
 realm -c /etc/realm/config.toml &
