@@ -28,6 +28,8 @@ ENV REMOTE "www.google.com:10001"
 ENV REMOTE_TRANSPORT "ws;host=live.com;path=/chat;tls;sni=live.com;insecure"
 ENV LISTEN_TRANSPORT "ws;host=live.com;path=/chat;tls;servername=live.com"
 
+RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext fping
+
 COPY --from=builder /usr/bin/realm /usr/bin/realm
 COPY realm/.bashrc /root/.bashrc
 COPY realm/module /root/module
