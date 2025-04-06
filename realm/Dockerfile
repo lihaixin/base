@@ -21,7 +21,7 @@ LABEL vendor="15099.net" \
       version="0.1.8" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
-ENV DOCKERID ipt2socks
+ENV DOCKERID realm
 ENV TYPE realm
 ENV LISTEN "0.0.0.0:10001"
 ENV REMOTE "www.google.com:10001"
