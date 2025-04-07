@@ -9,4 +9,4 @@ use_udp = true
 [[endpoints]]
 listen = "$LISTEN"
 remote = "$REMOTE"
-listen_transport = "tls;sni=$DOMAIN;insecure"
+remote_transport = "tls;sni=$DOMAIN;insecure"
