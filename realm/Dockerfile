@@ -18,7 +18,7 @@ FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-4-7" \
-      version="0.1.9" \
+      version="0.1.0" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID realm
