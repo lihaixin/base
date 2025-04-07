@@ -9,4 +9,4 @@ use_udp = true
 [[endpoints]]
 listen = "$LISTEN"
 remote = "$REMOTE"
-listen_transport = "$LISTEN_TRANSPORT"
+listen_transport = "ws;host=$DOMAIN;path=/chat;tls;servername=$DOMAIN"
