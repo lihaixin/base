@@ -17,16 +17,15 @@ RUN apk add --no-cache curl && \
 FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
-      release-date="2025-4-6" \
-      version="0.1.8" \
+      release-date="2025-4-7" \
+      version="0.1.9" \
       maintainer=noreply@15099.net
 ENV TZ=Asia/Shanghai
 ENV DOCKERID realm
 ENV TYPE realm
 ENV LISTEN "0.0.0.0:10001"
 ENV REMOTE "www.google.com:10001"
-ENV REMOTE_TRANSPORT "ws;host=live.com;path=/chat;tls;sni=live.com;insecure"
-ENV LISTEN_TRANSPORT "ws;host=live.com;path=/chat;tls;servername=live.com"
+ENV DOMAIN "live.com"
 
 RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext fping
 
