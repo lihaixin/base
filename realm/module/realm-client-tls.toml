@@ -1,0 +1,12 @@
+[log]
+level = "warn"
+output = "stdout"
+
+[network]
+no_tcp = false
+use_udp = true
+
+[[endpoints]]
+listen = "$LISTEN"
+remote = "$REMOTE"
+listen_transport = "tls;sni=$DOMAIN;insecure"
