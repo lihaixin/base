@@ -118,7 +118,7 @@ if [ "$DEVICEFLAG" == "0" ]; then
     # 使用 fping 扫描网段所有 IP
     fping -a -q -g $CIDR_FORMAT > /tmp/ips.txt
     
-    # 统计开放 UDP 1701 端口的 IP 数量
+    # 统计开放 UDP 5353 端口的 IP 数量
     CONTAINER_NUM=0
     export CONTAINER_NUM
     while read -r ip; do
@@ -152,5 +152,3 @@ start_container_num
 }
 entry || exit 1
 start
-
-
