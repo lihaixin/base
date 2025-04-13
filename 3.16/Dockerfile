@@ -19,6 +19,10 @@ ADD 3.16/entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
+LABEL vendor="15099.net" \
+      release-date="2025-4-13" \
+      version="0.1.0" \
+      maintainer=noreply@15099.net
 
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git ncurses speedtest-cli \
