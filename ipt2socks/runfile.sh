@@ -23,10 +23,11 @@ start_realm() {
 
 start_ipt2socks() {
     # ss-libev 3.3.5+ support `-T` option
+    CPU_NUM=$(nproc)
     if [ -z "$S5USER" ]; then
-        ipt2socks -4 -s $S5IP -p $S5PORT >& /var/log/ipt2socks.log &
+        ipt2socks -4 -s $S5IP -p $S5PORT -j $CPU_NUM >& /var/log/ipt2socks.log &
     else
-        ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD >& /var/log/ipt2socks.log &
+        ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD -j $CPU_NUM >& /var/log/ipt2socks.log &
     fi
     dns2tcp -L "0.0.0.0#5353" -R "$DNS#53" >& /var/log/dns2tcp.log &
 }
