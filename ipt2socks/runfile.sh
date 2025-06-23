@@ -41,9 +41,11 @@ start_iptables() {
     iptables -t mangle -A SSREDIR -m mark --mark 0x2333 -j RETURN
 
     # ignore traffic to ss-server
-    iptables -t mangle -A SSREDIR -p tcp -d $S5IP --dport $S5PORT -j RETURN
-    iptables -t mangle -A SSREDIR -p udp -d $S5IP --dport $S5PORT -j RETURN
-
+    # iptables -t mangle -A SSREDIR -p tcp -d $S5IP --dport $S5PORT -j RETURN
+    # iptables -t mangle -A SSREDIR -p udp -d $S5IP --dport $S5PORT -j RETURN
+    iptables -t mangle -A SSREDIR -p tcp --dport $S5PORT -j RETURN
+    iptables -t mangle -A SSREDIR -p udp --dport $S5PORT -j RETURN
+    
     # ignore traffic to reserved addresses
     # can use ipset to reduce the rule count
     iptables -t mangle -A SSREDIR -d 0.0.0.0/8          -j RETURN
@@ -63,8 +65,8 @@ start_iptables() {
     iptables -t mangle -A SSREDIR -d 240.0.0.0/4        -j RETURN
     iptables -t mangle -A SSREDIR -d 255.255.255.255/32 -j RETURN
     iptables -t mangle -A SSREDIR -p udp --dport 53 -j RETURN
-    iptables -t mangle -A SSREDIR -p udp --dport $S5PORT -j RETURN
-    iptables -t mangle -A SSREDIR -p tcp --dport $S5PORT -j RETURN
+    iptables -t mangle -A SSREDIR -p tcp --dport 5353 -j RETURN
+    iptables -t mangle -A SSREDIR -p udp --dport 5353 -j RETURN
 
     # mark the first packet of the connection
     iptables -t mangle -A SSREDIR -p tcp --syn                      -j MARK --set-mark 0x2333
