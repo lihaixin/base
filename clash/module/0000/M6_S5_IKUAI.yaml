@@ -44,7 +44,7 @@ proxies:
     port: $RPORT
     username: $RUSER
     password: $RPASS
-    udp: true
+    udp: false
     tls: false # https
     skip-cert-verify: true
    
