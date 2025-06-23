@@ -3,7 +3,7 @@
 mixed-port: $CLASH_MIXED_PORT
 allow-lan: true
 mode: global                      # rule / global / direct / (default is rule)
-log-level: silent                       # info / warning / error / debug / silent
+log-level: info                      # info / warning / error / debug / silent
 ipv6: false
 
 # secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
