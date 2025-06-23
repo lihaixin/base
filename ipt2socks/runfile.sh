@@ -13,6 +13,9 @@ start_realm() {
     # Check if S5IP is an IP address or a domain name
     if echo "$S5IP" | grep -q -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'; then
         echo "S5IP is an IP address: $S5IP"
+        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT >& /var/log/realm.log &
+        S5IP="127.0.0.1"
+        echo "S5IP is now set to: $S5IP"
     else
         echo "S5IP is a domain name: $S5IP"
         realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT >& /var/log/realm.log &
