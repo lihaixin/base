@@ -12,8 +12,8 @@
 socks-port: $S5PORT
 port: $HTTPPORT
 mixed-port: $CLASH_MIXED_PORT
-redir-port: 7891
-tproxy-port: 7892
+# redir-port: 7891
+# tproxy-port: 7892
 #---------------------------------------------------#
 ## 配置文件需要放置在 /etc/clash/*.yaml
 allow-lan: true
@@ -37,7 +37,7 @@ sniffer:                               #【Meta专属】sniffer域名嗅探器
   sniffing:                            # 嗅探协议对象：目前支持tls/http
     - tls
     - http
-
+  override-destination: true           # 该项会将嗅探到的域名直接覆盖原始连接目标（有助于规则判断及 fake-ip 场景）
   skip-domian:                         # 列表中的sni字段，保留mapping结果，不通过嗅探还原域名，优先级比force-domain高
     - 'Mijia Cloud'                    # 米家设备，建议加
     - 'dlg.io.mi.com'
