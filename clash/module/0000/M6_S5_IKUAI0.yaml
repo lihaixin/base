@@ -51,6 +51,7 @@ sniffer:                               #【Meta专属】sniffer域名嗅探器
     
 tun:
   enable: true
+  mtu: 1500
   stack: system
   auto-route: true
   auto-detect-interface: true
