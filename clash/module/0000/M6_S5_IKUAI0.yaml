@@ -64,7 +64,7 @@ dns:
   # enhanced-mode: fake-ip
   nameserver:
     - tcp://${REMOTE_DNS}
-   default-nameserver:
+  default-nameserver:
     - tcp://${REMOTE_DNS}
   proxy-server-nameserver:
     - tcp://${REMOTE_DNS}
