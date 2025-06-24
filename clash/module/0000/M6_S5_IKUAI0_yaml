@@ -9,8 +9,8 @@
 # https://wiki.metacubex.one/config/proxies/socks/
 ###############################################################
 
-socks-port: $S5PORT
-port: $HTTPPORT
+# socks-port: $S5PORT
+# port: $HTTPPORT
 mixed-port: $CLASH_MIXED_PORT
 # redir-port: 7891
 # tproxy-port: 7892
@@ -20,12 +20,12 @@ allow-lan: true
 mode: $CLASH_MODE                      # rule / global / direct / (default is rule)
 log-level: info                        # info / warning / error / debug / silent
 ipv6: false
-external-controller: 0.0.0.0:9090
-external-ui: /etc/clash/ui
+# external-controller: 0.0.0.0:9090
+# external-ui: /etc/clash/ui
 # secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
 # TCP并发连接将使用所有IP进行TCP握手，并使用最先握手的IP进行后续请求
 tcp-concurrent: true
-store-selected: true
+store-selected: false
 #  find-process-mode has 3 values:always, strict, off
 #  - always, 开启，强制匹配所有进程
 #  - strict, 默认，由 mihomo 判断是否开启
