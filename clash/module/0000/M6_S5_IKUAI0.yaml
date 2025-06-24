@@ -62,12 +62,12 @@ dns:
   enable: true
   listen: 0.0.0.0:53
   # enhanced-mode: fake-ip
-  # nameserver:
-  #  - ${REMOTE_DNS}
-  # default-nameserver:
-  #  - ${REMOTE_DNS}
+  nameserver:
+    - tcp://${REMOTE_DNS}
+   default-nameserver:
+    - tcp://${REMOTE_DNS}
   proxy-server-nameserver:
-    - ${REMOTE_DNS}
+    - tcp://${REMOTE_DNS}
   use-host: false
   
 proxy-groups:
