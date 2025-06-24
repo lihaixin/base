@@ -63,11 +63,11 @@ dns:
   listen: 0.0.0.0:53
   # enhanced-mode: fake-ip
   nameserver:
-    - tcp://${REMOTE_DNS}
-  # default-nameserver:
-  #  - tcp://${REMOTE_DNS}
+    - tls://${REMOTE_DNS}
+  default-nameserver:
+    - tls://${REMOTE_DNS}
   proxy-server-nameserver:
-    - tcp://223.5.5.5
+    - tls://${REMOTE_DNS}
   use-host: false
   
 proxy-groups:
