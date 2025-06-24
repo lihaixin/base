@@ -87,4 +87,5 @@ proxies:
    
 # 规则
 rules:
+  - GEOIP,LAN,DIRECT
   - MATCH, AUTO
