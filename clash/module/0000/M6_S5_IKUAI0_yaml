@@ -1,0 +1,90 @@
+###############################################################
+# 本范例来源为网友
+# 正常上网用 添加链式代理
+# 意为「没有命中规则的网络流量，统统使用代理」
+# 适用于服务器线路网络质量稳定、快速，不缺服务器流量的用户
+# 爱快单独代理S5亚马逊专用版,不提供中转
+# 使用于国外环境或者只代理国内S5IP
+# https://github.com/Loyalsoldier/clash-rules
+# https://wiki.metacubex.one/config/proxies/socks/
+###############################################################
+
+socks-port: $S5PORT
+port: $HTTPPORT
+mixed-port: $CLASH_MIXED_PORT
+# redir-port: 7891
+# tproxy-port: 7892
+#---------------------------------------------------#
+## 配置文件需要放置在 /etc/clash/*.yaml
+allow-lan: true
+mode: $CLASH_MODE                      # rule / global / direct / (default is rule)
+log-level: info                        # info / warning / error / debug / silent
+ipv6: false
+external-controller: 0.0.0.0:9090
+external-ui: /etc/clash/ui
+# secret: "11051855-1667-4c8d-8c86-a3e3a47430bb"
+# TCP并发连接将使用所有IP进行TCP握手，并使用最先握手的IP进行后续请求
+tcp-concurrent: true
+store-selected: true
+#  find-process-mode has 3 values:always, strict, off
+#  - always, 开启，强制匹配所有进程
+#  - strict, 默认，由 mihomo 判断是否开启
+#  - off, 不匹配进程，推荐在路由器上使用此模式
+find-process-mode: off
+
+sniffer:                               #【Meta专属】sniffer域名嗅探器
+  enable: true                         # 嗅探开关
+  sniffing:                            # 嗅探协议对象：目前支持tls/http
+    - tls
+    - http
+  override-destination: true           # 该项会将嗅探到的域名直接覆盖原始连接目标（有助于规则判断及 fake-ip 场景）
+  skip-domain:                         # 列表中的sni字段，保留mapping结果，不通过嗅探还原域名，优先级比force-domain高
+    - 'Mijia Cloud'                    # 米家设备，建议加
+    - 'dlg.io.mi.com'
+    - '+.apple.com'                    # 苹果域名，建议加
+  # - '*.baidu.com'                    # 支持通配符
+
+  force-domain:                        # 需要强制嗅探的域名，默认只对IP嗅探
+  # - ''                               # 去掉注释后等于全局嗅探
+    - '+.google.com'
+    - '+.v2ex.com'
+    
+tun:
+  enable: true
+  stack: system
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+      
+dns:
+  enable: true
+  listen: 0.0.0.0:53
+  enhanced-mode: fake-ip
+  nameserver:
+    - ${REMOTE_DNS}
+  default-nameserver:
+    - ${REMOTE_DNS}
+  proxy-server-nameserver:
+    - ${REMOTE_DNS}
+  use-host: false
+  
+proxy-groups:
+  - name: "AUTO"
+    type: select
+    proxies:
+      - "SOCKS5"
+proxies:
+  - name: SOCKS5
+    type: socks5
+    server: $RSERVER
+    port: $RPORT
+    username: $RUSER
+    password: $RPASS
+    udp: true
+    tls: false # https
+    skip-cert-verify: true
+   
+# 规则
+rules:
+  - MATCH, AUTO
