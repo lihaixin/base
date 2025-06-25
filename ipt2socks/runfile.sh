@@ -13,12 +13,12 @@ start_realm() {
     # Check if S5IP is an IP address or a domain name
     if echo "$S5IP" | grep -q -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'; then
         echo "S5IP is an IP address: $S5IP"
-        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT >& /var/log/realm.log &
+        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT 2>&1 | tee /var/log/realm.log &
         S5IP="127.0.0.1"
         echo "S5IP is now set to: $S5IP"
     else
         echo "S5IP is a domain name: $S5IP"
-        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT >& /var/log/realm.log &
+        realm -u -l 0.0.0.0:$S5PORT -r $S5IP:$S5PORT 2>&1 | tee /var/log/realm.log &
         S5IP="127.0.0.1"
         echo "S5IP is now set to: $S5IP"
     fi
@@ -28,11 +28,11 @@ start_ipt2socks() {
     # ss-libev 3.3.5+ support `-T` option
     CPU_NUM=$(nproc)
     if [ -z "$S5USER" ]; then
-        ipt2socks -4 -s $S5IP -p $S5PORT -j $CPU_NUM -r -w -W >& /var/log/ipt2socks.log &
+        ipt2socks -4 -s $S5IP -p $S5PORT -j $CPU_NUM -r -w -W 2>&1 | tee /var/log/ipt2socks.log &
     else
-        ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD -j $CPU_NUM -r -w -W >& /var/log/ipt2socks.log &
+        ipt2socks -4 -s $S5IP -p $S5PORT -a $S5USER -k $S5PASSWD -j $CPU_NUM -r -w -W 2>&1 | tee /var/log/ipt2socks.log &
     fi
-    dns2tcp -L "0.0.0.0#5353" -R "$DNS#53" >& /var/log/dns2tcp.log &
+    dns2tcp -L "0.0.0.0#5353" -R "$DNS#53" 2>&1 | tee /var/log/dns2tcp.log &
 }
 
 start_iptables() {
