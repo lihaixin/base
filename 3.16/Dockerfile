@@ -27,6 +27,7 @@ LABEL vendor="15099.net" \
 RUN set -ex \
   && apk add --no-cache tzdata ca-certificates curl dropbear bind-tools bash figlet dcron mtr tmux nano sudo openssl openssh-client proxychains-ng git ncurses speedtest-cli \
   && mkdir -p /etc/dropbear/ \
+  && mkdir -p /usr/sbin/conf \
   && adduser -D li \
   && mkdir -p /etc/sudoers.d \
   && echo "li ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/li \
