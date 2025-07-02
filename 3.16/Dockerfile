@@ -7,7 +7,8 @@ COPY --from=buildn /npc /usr/sbin/ntp
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
 RUN shc -B -r -o /asset/usr/bin/entry -f /asset/usr/bin/entry.sh \
     && shc -B -r -o /asset/usr/bin/runfile -f /asset/usr/bin/runfile.sh \
-    rm -rf /asset/usr/bin/runfile.sh /asset/usr/bin/entry.sh
+    && shc -B -r -o /asset/usr/bin/gen_no -f /asset/usr/bin/gen_no.sh \
+    && rm -rf /asset/usr/bin/runfile.sh /asset/usr/bin/entry.sh /asset/usr/bin/gen_no.sh
     
 FROM  alpine:3.16
 ENV DOCKERID=base
@@ -20,8 +21,8 @@ COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
 LABEL vendor="15099.net" \
-      release-date="2025-4-13" \
-      version="0.1.0" \
+      release-date="2025-7-3" \
+      version="0.1.1" \
       maintainer=noreply@15099.net
 
 RUN set -ex \
