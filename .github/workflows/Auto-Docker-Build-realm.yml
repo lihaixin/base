@@ -45,6 +45,7 @@ jobs:
         push: true
         tags: |
           ${{ secrets.DOCKER_USERNAME }}/realm:latest
+          ${{ secrets.DOCKER_USERNAME }}/realm:${{ github.event.inputs.tag }}
   
     - name: Docker Hub Description
       uses: peter-evans/dockerhub-description@v4
