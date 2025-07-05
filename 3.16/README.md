@@ -9,7 +9,8 @@ docker buildx build --platform linux/386 -t lihaixin/base:3.16 .
 ```
 ## 版本
 
-3.16.04 大更新
+3.16 大更新
+2025-7-5 add gen_no 自动算出NO
 ## 运行
 
 ```
