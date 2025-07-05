@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # 输入前18位数字
 read -p "请输入前18位数字: " NO_PARTIAL
