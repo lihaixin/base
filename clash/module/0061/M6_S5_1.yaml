@@ -259,6 +259,7 @@ rules:
   - DOMAIN-KEYWORD,ci,REJECT
   - DOMAIN-KEYWORD,picasso-static,REJECT
   - DOMAIN-KEYWORD,qimg,REJECT
+  - RULE-SET,reject,REJECT
   - DOMAIN-KEYWORD,upload,DIRECT
   - DOMAIN-KEYWORD,myqcloud,DIRECT
   - DOMAIN-KEYWORD,moyunteng,DIRECT
@@ -270,7 +271,6 @@ rules:
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
   - DOMAIN-SUFFIX,ipdata.co,PROXY
   - RULE-SET,private,DIRECT
-  - RULE-SET,reject,REJECT
   - RULE-SET,direct,DIRECT
   - RULE-SET,lancidr,DIRECT
   - RULE-SET,cncidr,DIRECT
