@@ -187,4 +187,6 @@ rules:
   - RULE-SET,direct,DIRECT
   - RULE-SET,lancidr,DIRECT
   - RULE-SET,cncidr,DIRECT
+  - GEOIP,CN,DIRECT
+  - GEOIP,LAN,DIRECT
   - MATCH,PROXY
