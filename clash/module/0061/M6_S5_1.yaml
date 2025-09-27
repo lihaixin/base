@@ -165,6 +165,6 @@ rules:
   - RULE-SET,reject,REJECT
   - RULE-SET,private,DIRECT
   - RULE-SET,lancidr,DIRECT
-  - GEOIP,LAN,DIRECT
+  - GEOIP,LAN,PROXY
   - GEOIP,CN,PROXY
   - MATCH,PROXY
