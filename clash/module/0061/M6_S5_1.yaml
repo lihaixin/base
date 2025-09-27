@@ -128,14 +128,6 @@ rule-providers:
     proxy: PROXY
     interval: 86400
 
-  direct:
-    type: http
-    behavior: domain
-    url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt"
-    path: /etc/clash/rules/direct.yaml
-    proxy: PROXY
-    interval: 86400
-
   private:
     type: http
     behavior: domain
@@ -144,13 +136,6 @@ rule-providers:
     proxy: PROXY
     interval: 86400
     
-  cncidr:
-    type: http
-    behavior: ipcidr
-    url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt"
-    path: /etc/clash/rules/cncidr.yaml
-    proxy: PROXY
-    interval: 86400
 
   lancidr:
     type: http
@@ -177,16 +162,9 @@ rules:
   - DOMAIN-KEYWORD,upload,DIRECT
   - DOMAIN-KEYWORD,myqcloud,DIRECT
   - DOMAIN-KEYWORD,moyunteng,DIRECT
-  - DOMAIN,clash.razord.top,DIRECT
-  - DOMAIN,yacd.haishan.me,DIRECT
-  - DOMAIN,cdn.jsdelivr.net,DIRECT
-  - DOMAIN-SUFFIX,todesk.com,DIRECT
-  - DOMAIN-SUFFIX,oray.com,DIRECT
   - RULE-SET,reject,REJECT
   - RULE-SET,private,DIRECT
-  - RULE-SET,direct,DIRECT
   - RULE-SET,lancidr,DIRECT
-  - RULE-SET,cncidr,DIRECT
-  - GEOIP,CN,DIRECT
-  - GEOIP,LAN,DIRECT
+  - GEOIP,CN,PROXY
+  - GEOIP,LAN,PROXY
   - MATCH,PROXY
