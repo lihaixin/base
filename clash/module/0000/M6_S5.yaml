@@ -85,13 +85,14 @@ dns:
       'https://doh.opendns.com/dns-query',
       'https://dns.google/dns-query'
     ]
-    fallback: [
-      'https://doh.dns.sb/dns-query', 
-      'https://dns.cloudflare.com/dns-query', 
-      'https://dns.twnic.tw/dns-query', 
-      'tls://8.8.4.4:853',
-      'https://doh.dns.watch/dns-query'
-    ]
+    geosite:
+      cn:
+        - https://dns.alidns.com/dns-query
+        - https://doh.pub/dns-query
+      geolocation-!cn:    # 非中国
+        - https://dns.cloudflare.com/dns-query
+        - https://dns.google/dns-query
+        - https://doh.sb/dns-query
     fallback-filter: { geoip: true, ipcidr: [240.0.0.0/4, 0.0.0.0/32] }
       
 # 节点配置文件统一存放在 /etc/clash/proxies/ 目录中
