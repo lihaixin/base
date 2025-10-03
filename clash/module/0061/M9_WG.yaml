@@ -114,6 +114,7 @@ proxies:
     public-key: $RUSER
     private-key: $RPASS
     ip: $LOCALIP
+    PresharedKey: $PRESHAREDKEY
     allowed-ips: ['0.0.0.0/0']
     udp: true
     
