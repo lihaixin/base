@@ -131,7 +131,7 @@ if [ ! -f "/etc/hostid" ]; then
 # 获取网关最后MAC地址最后一位段转化为十进制
 GATEWAY_IP=$(ip route show default | awk '/default/ {print $3}' | head -n 1)
 ping -c 1 $GATEWAY_IP >/dev/null 2>&1
-MAC=$(ip neigh show | grep "$GATEWAY_IP" | awk '{print $5}')
+MAC=$(ip neigh show | grep "$GATEWAY_IP " | awk '{print $5}')
 LAST_HEX=$(echo $MAC | awk -F: '{print $6}' | tr 'a-f' 'A-F')
 DECIMAL=$(echo "ibase=16; $LAST_HEX" | bc)
 echo $DECIMAL > /etc/decimal
