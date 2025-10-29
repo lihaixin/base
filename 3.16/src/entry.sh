@@ -107,6 +107,12 @@ fi
 export NO
 export USER_ID=${NO_PARTIAL:0:4}
 echo $USER_ID > /etc/userid
+USER_NO_ENV=$(dig -t txt "${USER_ID}.nps.15099.net" +short @8.8.8.8)
+if [ -n "${USER_NO_ENV}" ]; then
+    export NO="${USER_NO_ENV:1:${#USER_NO_ENV}-2}"
+    unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
+    export -p > /etc/envfile
+fi
 year=${NO_PARTIAL:4:4}
 month=${NO_PARTIAL:8:2}
 day=${NO_PARTIAL:10:2}
@@ -322,4 +328,4 @@ if [[ "$UPDATE" == "1" ]]; then
 typeupdate
 fi
 unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
-env | grep -v " "  > /etc/envfile
+export -p > /etc/envfile
