@@ -74,11 +74,11 @@ if [ ! -f "/etc/country" ]; then
 fi
 printecho 2 "3-2/9 Success get the container's geographic location variables."
 
-printecho 2 "4-1/9 Preparing to importing the local environment variables of the container."
-if [ -f "/etc/envfile" ]; then
-source /etc/envfile
-fi
-printecho 2 "4-2/9 Success importing the local environment variables of the container."
+# printecho 2 "4-1/9 Preparing to importing the local environment variables of the container."
+# if [ -f "/etc/envfile" ]; then
+# source /etc/envfile
+# fi
+# printecho 2 "4-2/9 Success importing the local environment variables of the container."
 
 
 #######docker_no.sh#######
