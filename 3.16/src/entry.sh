@@ -330,3 +330,4 @@ typeupdate
 fi
 unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
 export -p > /etc/envfile
+export -p > /etc/envfile.base
