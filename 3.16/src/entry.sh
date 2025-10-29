@@ -76,7 +76,7 @@ printecho 2 "3-2/9 Success get the container's geographic location variables."
 
 printecho 2 "4-1/9 Preparing to importing the local environment variables of the container."
 if [ -f "/etc/envfile" ]; then
-export $(grep -v '^#' /etc/envfile | xargs)
+source /etc/envfile
 fi
 printecho 2 "4-2/9 Success importing the local environment variables of the container."
 
