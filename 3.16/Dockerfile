@@ -21,7 +21,7 @@ COPY --from=build /asset/usr/bin/  /usr/bin/
 COPY --from=build /usr/sbin/ntp  /usr/sbin/ntp
 
 LABEL vendor="15099.net" \
-      release-date="2025-7-3" \
+      base-date="2025-10-29" \
       version="0.1.1" \
       maintainer=noreply@15099.net
 
