@@ -59,7 +59,7 @@ if [ -n "${USER_NO_ENV}" ]; then
     export NO="${USER_NO_ENV:1:${#USER_NO_ENV}-2}"
 	printecho 2 "NO updated from DNS: ${NO}" 
 fi
-export N0 GHPROXY GITURL
+export NO GHPROXY GITURL
 printecho 2 "2-2/9 Success get $DOCKERID ontainer's GIT variables"
 
 printecho 2 "3-1/9 Preparing to get the container's geographic location variables."
