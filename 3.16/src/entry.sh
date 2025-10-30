@@ -313,10 +313,10 @@ git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
 
 if [ "$COUNTRY" == "cn" ]; then
   proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-  proxychains4 git pull origin master 1> /dev/null 2>&1
+  proxychains4 git pull origin $GHBRANCH 1> /dev/null 2>&1
 else
   git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-  git pull origin master 1> /dev/null 2>&1
+  git pull origin $GHBRANCH 1> /dev/null 2>&1
 fi
 
 printecho 2 "Success in updating types, use <proxytype> to view the newly supported types."
