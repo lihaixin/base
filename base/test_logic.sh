@@ -1,5 +1,5 @@
 #!/bin/sh
-# Test script for 3.16 logic
+# Test script for base logic
 
 # Mock variables
 NO="0001202603041231110" # Valid 19-digit NO

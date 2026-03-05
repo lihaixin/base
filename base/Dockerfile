@@ -2,7 +2,7 @@ FROM  lihaixin/nps:c AS buildn
 FROM  lihaixin/ttyd AS buildt
 FROM  lihaixin/shc AS build
 
-COPY --chmod=755 3.16/src /asset/usr/bin/
+COPY --chmod=755 base/src /asset/usr/bin/
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
 RUN shc -B -r -o /asset/usr/bin/entry -f /asset/usr/bin/entry.sh \
     && shc -B -r -o /asset/usr/bin/runfile -f /asset/usr/bin/runfile.sh \
@@ -14,14 +14,14 @@ ENV DOCKER_ID=base
 ENV TZ=Asia/Shanghai
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
-COPY 3.16/.bashrc /root/.bashrc
-COPY --chmod=755 3.16/entrypoint.sh /entrypoint.sh
+COPY base/.bashrc /root/.bashrc
+COPY --chmod=755 base/entrypoint.sh /entrypoint.sh
 COPY --from=build /asset/usr/bin/ /usr/bin/
 COPY --from=buildn /npc /usr/sbin/ntp
 
 LABEL vendor="15099.net" \
       base-date="2026-03-04" \
-      version="0.1.2" \
+      version="3.16" \
       maintainer=noreply@15099.net
 
 RUN set -ex \

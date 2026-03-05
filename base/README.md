@@ -1,28 +1,28 @@
 ## 构建镜像
 
 ```
-docker buildx build --platform linux/arm64,linux/amd64  -t lihaixin/base:3.16 . --push
-docker buildx build --platform linux/amd64 -t lihaixin/base:3.16 . 
-docker buildx build --platform linux/arm64 -t lihaixin/base:3.16 . 
-docker buildx build --platform linux/arm -t lihaixin/base:3.16 .
-docker buildx build --platform linux/386 -t lihaixin/base:3.16 . 
+docker buildx build --platform linux/arm64,linux/amd64  -t lihaixin/base:base . --push
+docker buildx build --platform linux/amd64 -t lihaixin/base:base . 
+docker buildx build --platform linux/arm64 -t lihaixin/base:base . 
+docker buildx build --platform linux/arm -t lihaixin/base:base .
+docker buildx build --platform linux/386 -t lihaixin/base:base . 
 ```
 ## 版本
 
-3.16 大更新
+base 大更新
 2025-7-5 add gen_no 自动算出NO
 ## 运行
 
 ```
-docker pull lihaixin/base:3.16
+docker pull lihaixin/base:base
 docker stop base  && docker rm base 
 docker run -itd \
 --name base \
 --restart=always \
-lihaixin/base:3.16.03
+lihaixin/base:latest
 
 
-docker pull lihaixin/base:3.16
+docker pull lihaixin/base:base
 docker stop base  && docker rm base 
 docker run -itd \
 --privileged \
@@ -30,24 +30,24 @@ docker run -itd \
 --name base \
 --restart=always \
 --net=host \
-lihaixin/base:3.16
+lihaixin/base:latest
 
-docker pull ikuaiapp/base:3.16.03
+docker pull ikuaiapp/base:base.03
 docker stop base  && docker rm base 
 docker run -itd \
 --name base \
 --restart=always \
-ikuaiapp/base:3.16
+ikuaiapp/base:latest
 
 
-docker pull ikuaiapp/base:3.16.04
+docker pull ikuaiapp/base:base.04
 docker stop base  && docker rm base 
 docker run -itd \
 --privileged \
 --name base \
 --restart=always \
 -e DEBUG=4 \
-ikuaiapp/base:3.16
+ikuaiapp/base:latest
 
 ```
 
