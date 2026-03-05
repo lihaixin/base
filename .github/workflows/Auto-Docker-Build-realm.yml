@@ -2,7 +2,7 @@ name: Auto Docker Build realm
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - realm/Dockerfile
       - realm/README.md

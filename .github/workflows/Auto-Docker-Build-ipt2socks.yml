@@ -2,7 +2,7 @@ name: Auto Docker Build ipt2socks
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - ipt2socks/Dockerfile
       - ipt2socks/README.md
