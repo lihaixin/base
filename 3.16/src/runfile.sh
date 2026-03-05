@@ -1,5 +1,5 @@
 #!/bin/sh
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
+# 执行 entry 程序，如果失败则退出
 entry || exit 1
-ping 127.0.0.2 1> /dev/null 2>&1 &

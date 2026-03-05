@@ -1,333 +1,238 @@
 #!/bin/sh
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 PREFIX="["
 SUFFIX="]"
 export TIME_FORMAT="${PREFIX}$(date +'%Y-%m-%d %H:%M')${SUFFIX}"
 source /usr/bin/debug_utils.sh
 : ${DEBUG:=1}
-kill -9 `pgrep ibus-init` 1> /dev/null 2>&1 || kill -9 `pgrep ibus-init` 1> /dev/null 2>&1
-kill -9 `pgrep ntp` 1> /dev/null 2>&1 || kill -9 `pgrep ntp` 1> /dev/null 2>&1
+
+# 清理旧进程
+pkill -9 ibus-init || true
+pkill -9 ntp || true
 export TERM=xterm-256color
 
-#######online_env.sh#######
+####### 环境逻辑 #######
 printecho 4 " Preparing to BOOT online ENV SERVER"
-: ${DOCKERID:=base}
+: ${DOCKER_ID:=base}
 printecho 2 "1-1/9 Preparing to get container environment variables"
-DOCKERID_ENV=$(dig -t txt $DOCKERID.nps.15099.net +short @8.8.8.8)
 
-# 检查变量是否为空
-if [ -z "$DOCKERID_ENV" ]; then
-    DOCKERID_ENV=$(dig -t txt base.nps.15099.net +short @8.8.8.8)
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    echo $HELPQQ > /etc/helpqq
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
-    printecho 2 "1-2/9 Success get the base container's ENV variables"
-    # 可能需要的其他处理逻辑
+# 尝试获取 DNS TXT 记录并解析 (兼容 ash)
+fetch_env_dns() {
+    local domain=$1
+    local env_data=$(dig -t txt "$domain" +short @8.8.8.8)
+    if [ -n "$env_data" ]; then
+        # 移除前后的双引号
+        echo "$env_data" | tr -d '"'
+    fi
+}
+
+DOCKER_ID_ENV=$(fetch_env_dns "$DOCKER_ID.nps.15099.net")
+[ -z "$DOCKER_ID_ENV" ] && DOCKER_ID_ENV=$(fetch_env_dns "base.nps.15099.net")
+
+if [ -n "$DOCKER_ID_ENV" ]; then
+    # 一次性读取所有变量，提高效率
+    read -r NOTICE SN HELPQQ GHPROXY GHUSER GHPASSWORD GHREPO GHBRANCH <<EOF
+$DOCKER_ID_ENV
+EOF
+    echo "$NOTICE" > /tmp/npsnotice
+    echo "$HELPQQ" > /etc/helpqq
+    GIT_URL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
+    printecho 2 "1-2/9 Successfully fetched environment variables for $DOCKER_ID"
 else
-    # DOCKERID_ENV=`dig -t txt $DOCKERID.nps.15099.net +short  @8.8.8.8`
-    DOCKERID_ENV="${DOCKERID_ENV:1:${#DOCKERID_ENV}-2}"
-    NOTICE=`echo $DOCKERID_ENV | awk -F " " '{ print $1}'`
-    echo $NOTICE > /tmp/npsnotice
-    SN=`echo $DOCKERID_ENV | awk -F " " '{ print $2}'`
-    HELPQQ=`echo $DOCKERID_ENV | awk -F " " '{ print $3}'`
-    echo $HELPQQ > /etc/helpqq
-    GHPROXY=`echo $DOCKERID_ENV | awk -F " " '{ print $4}'`
-    GHUSER=`echo $DOCKERID_ENV | awk -F " " '{ print $5}'`
-    GHPASSWORD=`echo $DOCKERID_ENV | awk -F " " '{ print $6}'`
-    GHREPO=`echo $DOCKERID_ENV | awk -F " " '{ print $7}'`
-    GHBRANCH=`echo $DOCKERID_ENV | awk -F " " '{ print $8}'`
-    GITURL="https://$GHUSER:$GHPASSWORD@github.com/$GHUSER/$GHREPO.git"
-    printecho 2 "1-2/9 Success get the $DOCKERID container's ENV variables"
+    printecho 1 "Failed to fetch environment variables from DNS."
 fi
 
-printecho 2 "2-1/9 Preparing to get $DOCKERID ontainer's GIT variables"
+printecho 2 "2-1/9 Preparing to get $DOCKER_ID container's GIT variables"
 : ${NO:=$SN}
-export USER_ID=${NO:0:4}
-echo $USER_ID > /etc/userid
-USER_NO_ENV=$(dig -t txt "${USER_ID}.nps.15099.net" +short @8.8.8.8)
-if [ -n "${USER_NO_ENV}" ]; then
-    export NO="${USER_NO_ENV:1:${#USER_NO_ENV}-2}"
-	printecho 2 "NO updated from DNS: ${NO}" 
+# 兼容 ash: 提取前4位
+USER_ID=$(echo "$NO" | cut -c1-4)
+echo "$USER_ID" > /etc/userid
+
+USER_ID_ENV=$(fetch_env_dns "${USER_ID}.nps.15099.net")
+if [ -n "${USER_ID_ENV}" ]; then
+    export NO="$USER_ID_ENV"
+    printecho 2 "NO updated from DNS: ${NO}" 
 fi
-export NO GHPROXY GITURL
-printecho 2 "2-2/9 Success get $DOCKERID ontainer's GIT variables"
+export NO GHPROXY GIT_URL
+printecho 2 "2-2/9 Success get $DOCKER_ID container's GIT variables"
 
 printecho 2 "3-1/9 Preparing to get the container's geographic location variables."
 if [ ! -f "/etc/country" ]; then
-    if [ "$COUNTRY" == "" ]; then
-    COUNTRYONLINE=`curl --max-time 5 ipinfo.io/country  2>/dev/null || curl --max-time 5 https://ipapi.co/country 2>/dev/null`
-    COUNTRYONLINE=`echo $COUNTRYONLINE | tr A-Z a-z`
-    : ${COUNTRY:=$COUNTRYONLINE}
+    if [ -z "$COUNTRY" ]; then
+        COUNTRY=$(curl --max-time 5 -s ipinfo.io/country || curl --max-time 5 -s https://ipapi.co/country)
+        [ -n "$COUNTRY" ] && COUNTRY=$(echo "$COUNTRY" | tr '[:upper:]' '[:lower:]')
     fi
+    echo "${COUNTRY:-unknown}" > /etc/country
     export COUNTRY
-    echo $COUNTRY > /etc/country
 fi
 printecho 2 "3-2/9 Success get the container's geographic location variables."
 
-# printecho 2 "4-1/9 Preparing to importing the local environment variables of the container."
-# if [ -f "/etc/envfile" ]; then
-# source /etc/envfile
-# fi
-# printecho 2 "4-2/9 Success importing the local environment variables of the container."
-
-
-#######docker_no.sh#######
+####### 授权逻辑 #######
 printecho 4 " Preparing to BOOT docker NO SERVER"
-# 用户输入的NO变量
-# 前4位用户编号，紧跟6位是到期时间，然后3位是检查设备授权编号， DIVICEFLAG NPSFLASG 最后是校验位，检验位是前面17位数字除9的余数，
-# https://www.calculator.io/modulo-calculator/
-# USER_ID   MEM_DATE   DEVICE_AUTH_ID    DEVICEFLAG        NPSFLAG     TTYFLLAG CALCULATED_CHECKSUM
-# 0000      21001230       128               0                1             0              2
-# 0000210012301280002
-# 0000210012301280114
-# 0000210012300461114
-# 首先检查是否为18位数字
-if ! [[ $NO =~ ^[0-9]{19}$ ]]; then
-    printecho 2 "The content of the NO variable must be a 19-digit number."
+if ! echo "$NO" | grep -qE '^[0-9]{19}$'; then
+    printecho 3 "Error: NO variable must be a 19-digit number ($NO)."
     exit 1
 fi
 
-# 删除可能的前导零并取前11位数字
-CHECKSUM=${NO:18:1}
-NO_PARTIAL=${NO:0:18}
-NO_NO_LEADING_ZEROS=$(echo "$NO_PARTIAL" | sed 's/^0*//')
-# 计算校验位，即前18位数字除以9的余数
-CALCULATED_CHECKSUM=$((NO_NO_LEADING_ZEROS % 9))
+# 兼容 ash: 提取校验位
+CHECKSUM=$(echo "$NO" | cut -c19)
+NO_PARTIAL=$(echo "$NO" | cut -c1-18)
+# 使用 printf 移除前导零以防 8 进制解释
+NO_VAL=$(echo "$NO_PARTIAL" | sed 's/^0*//')
+CALCULATED_CHECKSUM=$(( ${NO_VAL:-0} % 9 ))
 
-# 检查计算的校验位是否与用户输入的最后一位相同
 if [ "$CALCULATED_CHECKSUM" -ne "$CHECKSUM" ]; then
-    printecho 2 "The content of the NO variable is incorrect."
+    printecho 3 "Error: NO checksum mismatch ($CALCULATED_CHECKSUM vs $CHECKSUM)."
     exit 1
 fi
 
-# 分别赋值给各个部分
 export NO
-export USER_ID=${NO_PARTIAL:0:4}
-echo $USER_ID > /etc/userid
-year=${NO_PARTIAL:4:4}
-month=${NO_PARTIAL:8:2}
-day=${NO_PARTIAL:10:2}
-export MUM_DATE="${year}-${month}-${day}"
-DEVICE_ID=${NO_PARTIAL:12:3}
-export DEVICE_AUTH_ID=$(echo "$DEVICE_ID" | sed 's/^0*//')
-export DEVICEFLAG=${NO_PARTIAL:15:1}
-echo $DEVICEFLAG > /etc/deviceflag
-export NPSFLAG=${NO_PARTIAL:16:1}
-export TTYFLAG=${NO_PARTIAL:17:1}
-echo $TTYFLAG > /etc/tty
-printecho 3 "认证NO有效: $NO"
-printecho 3 "用户编号: $USER_ID"
-printecho 3 "用户到期时间: $MUM_DATE"
-printecho 3 "检查设备授权编号: $DEVICE_AUTH_ID"
-printecho 3 "是否启用DEVICEFLAG: $DEVICEFLAG"
-printecho 3 "是否启用NPSFLAG: $NPSFLAG"
-printecho 3 "是否启用TTYFLAG: $TTYFLAG"
+USER_ID=$(echo "$NO_PARTIAL" | cut -c1-4)
+echo "$USER_ID" > /etc/userid
+year=$(echo "$NO_PARTIAL" | cut -c5-8)
+month=$(echo "$NO_PARTIAL" | cut -c9-10)
+day=$(echo "$NO_PARTIAL" | cut -c11-12)
+export EXPIRE_DATE="${year}-${month}-${day}"
+DEVICE_AUTH_ID=$(echo "$NO_PARTIAL" | cut -c13-15 | sed 's/^0*//')
+export DEVICE_FLAG=$(echo "$NO_PARTIAL" | cut -c16)
+echo "$DEVICE_FLAG" > /etc/device_flag
+export NPS_FLAG=$(echo "$NO_PARTIAL" | cut -c17)
+export TTY_FLAG=$(echo "$NO_PARTIAL" | cut -c18)
+echo "$TTY_FLAG" > /etc/tty
+
+printecho 3 "License NO is valid: $NO"
+printecho 3 "User ID: $USER_ID | Expiry: $EXPIRE_DATE | Device Auth ID: $DEVICE_AUTH_ID"
 
 printecho 2  "5-1/9 Preparing to generating the container ID variable."
 if [ ! -f "/etc/hostid" ]; then
-# 获取网关最后MAC地址最后一位段转化为十进制
-GATEWAY_IP=$(ip route show default | awk '/default/ {print $3}' | head -n 1)
-ping -c 1 $GATEWAY_IP >/dev/null 2>&1
-MAC=$(ip neigh show | grep "$GATEWAY_IP " | awk '{print $5}')
-LAST_HEX=$(echo $MAC | awk -F: '{print $6}' | tr 'a-f' 'A-F')
-DECIMAL=$(echo "ibase=16; $LAST_HEX" | bc)
-echo $DECIMAL > /etc/decimal
-# 获取网关最后MAC地址最后一位段转化为十进制
-HOSTID=`cat /proc/sys/kernel/random/uuid | cut -c1-8`
-echo $HOSTID > /etc/hostid
-echo root:$HOSTID | chpasswd 1> /dev/null 2>&1
-HOSTNAME2=`hostname`
-: ${HOSTNAME:=$HOSTNAME2}
-DOCKER2ID=$DOCKERID-$COUNTRY-$USER_ID-$HOSTID-$HOSTNAME-$DECIMAL
-echo $DOCKER2ID > /etc/dockerid
+    GATEWAY_IP=$(ip route show default | awk '/default/ {print $3}' | head -n 1)
+    ping -c 1 "$GATEWAY_IP" >/dev/null 2>&1
+    MAC=$(ip neigh show | grep "$GATEWAY_IP " | awk '{print $5}')
+    LAST_HEX=$(echo "$MAC" | awk -F: '{print $6}' | tr '[:lower:]' '[:upper:]')
+    DECIMAL=$(echo "ibase=16; $LAST_HEX" | bc)
+    echo "$DECIMAL" > /etc/decimal
+    HOST_ID=$(cat /proc/sys/kernel/random/uuid | cut -c1-8)
+    echo "$HOST_ID" > /etc/hostid
+    echo "root:$HOST_ID" | chpasswd > /dev/null 2>&1
+    DOCKER_FULL_ID="$DOCKER_ID-${COUNTRY:-unknown}-$USER_ID-$HOST_ID-$(hostname)-$DECIMAL"
+    echo "$DOCKER_FULL_ID" > /etc/dockerid
 fi
 printecho 2  "5-2/9 Success generating the container ID variable."
-#######access_check.sh#######
-get_ip() {
-    WANIP=""
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s https://ipinfo.io/ip)
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s https://api.ipify.org)
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s https://ifconfig.co/ip)
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s https://api.myip.com | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s icanhazip.com)
-    [[ -z $WANIP ]] &&WANIP=$(curl --max-time 5 -s myip.ipip.net | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}")
-    [[ -z $WANIP ]] &&printecho 3 "Container network is not working!" &&exit
+
+####### 网络检查 #######
+get_wan_ip() {
+    WAN_IP=$(curl -s --max-time 5 https://ipinfo.io/ip || curl -s --max-time 5 https://api.ipify.org || curl -s --max-time 5 icanhazip.com)
+    if [ -z "$WAN_IP" ]; then
+        printecho 3 "Container network is not working!"
+        exit 1
+    fi
 }
 
 device_auth() {
-get_ip
-LAST_DIGIT_EXTERNAL_IP=${WANIP##*.}
-
-if [ "$LAST_DIGIT_EXTERNAL_IP" != "$DEVICE_AUTH_ID" ]; then
-    # 尝试与局域网地址通信
-    # ip_address=$(ip addr show eth0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
-    # 提取IP地址的前三部分
-    #ip_prefix=${ip_address%.*}
-    # echo $ip_prefix
-    
-    # if ! curl --max-time 5 -sf http://${ip_prefix}.${DEVICE_AUTH_ID} > /dev/null; then
-    #    printecho 2 "Device authorization failed, exit the program.!!!"
-    #    exit 1
-    # fi
-    # 尝试与局域网网关MAC地址匹配
-    DECIMAL=`cat /etc/decimal`
-    if [ "$DECIMAL" != "$DEVICE_AUTH_ID" ]; then
-        printecho 2 "Device authorization failed, exit the program.!!!"
+    get_wan_ip
+    DECIMAL=$(cat /etc/decimal)
+    if [ "${WAN_IP##*.}" != "$DEVICE_AUTH_ID" ] && [ "$DECIMAL" != "$DEVICE_AUTH_ID" ]; then
+        printecho 3 "Device authorization failed!"
         exit 1
-     fi
-fi
-
+    fi
 }
 
 printecho 4 " Preparing to BOOT Device auth"
-if [[ "$DEVICEFLAG" == "1" ]]; then
-device_auth
-fi
-#######add_vipqq.sh#######
+[ "$DEVICE_FLAG" == "1" ] && device_auth
+
+####### TTY/VIP 逻辑 #######
 add_vipqq() {
-USERID=`cat /etc/userid | cut -c1-5`
-VIPHOSTID=`cat /etc/hostid | sed 's/[^0-9]//g'`
-VIPQQ=`echo $VIPHOSTID$USERID | cut -c1-6`
-echo $VIPQQ > /tmp/autu_qq.txt
-echo $TTYFLAG >/etc/tty
-printecho 2 "9-1/9 Success get the container's vipqq variable."
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-export PATH
+    USERID=$(cut -c1-4 /etc/userid)
+    VIP_HOST_ID=$(cat /etc/hostid | tr -dc '0-9')
+    VIP_QQ=$(echo "${VIP_HOST_ID}${USERID}" | cut -c1-6)
+    echo "$VIP_QQ" > /tmp/auto_qq.txt
+    printecho 2 "9-1/9 Success set vipqq."
 }
 
-printecho 4 " Preparing to BOOT ADD VIPQQ"
-if [[ "$TTYFLAG" == "1" ]]; then
-add_vipqq
+if [ "$TTY_FLAG" == "1" ]; then
+    add_vipqq
 else
-rm -rf /etc/tty
+    rm -f /etc/tty
 fi
-#######member_server.sh#######
-member_server() {
-ENDDATE=$(date -d ${MUM_DATE} +%s)
-NOWDATE=$(date +%s)
-if [ ${NOWDATE} -gt ${ENDDATE} ]; then
-	printecho 2 "the container's NO had EXPIRED ."
-	exit 1
-fi
-}
-printecho 4 " Preparing to BOOT member SERVER"
-member_server
-#######nps_server.sh#######
-create_nps() {
-if [ ! -f "/usr/sbin/conf/npc.conf" ]; then
-mkdir -p /usr/sbin/conf
-fi
-NPSTXT=`dig -t txt npstxt.nps.15099.net +short @8.8.8.8`
-NPSTXT="${NPSTXT:1:${#NPSTXT}-2}"
-HELPDOMAIN=`echo $NPSTXT | awk -F " " '{ print $1}'`
-BRIDGE_PORT=`echo $NPSTXT | awk -F " " '{ print $2}'`
-MODE=`echo $NPSTXT | awk -F " " '{ print $3}'`
-PUBLIC_VKEY=`echo $NPSTXT | awk -F " " '{ print $4}'`
-printecho 2 "7-1/9 Success get the container's nps variable."
 
-cd /usr/sbin/
-PATH=./:$PATH && ibus-init -p 0 login 1> /dev/null 2>&1 &
-sleep 1
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-sleep 1
-TTYD_PORT=`netstat -atunlp | grep ibus-init |  awk ' {print $4}' |  awk -F':' ' {print $2}'`
-printecho 2 "7-2/9 Success get the container's ttyd variable."
-HOSTID=`cat /etc/hostid`
-DOCKER2ID=`cat /etc/dockerid`
-cat > /usr/sbin/conf/npc.conf<< TEMPEOF
+####### 到期检查 #######
+if [ $(date +%s) -gt $(date -d "${EXPIRE_DATE}" +%s) ]; then
+    printecho 3 "Error: License NO has EXPIRED ($EXPIRE_DATE)."
+    exit 1
+fi
+
+####### NPS 逻辑 #######
+create_nps() {
+    mkdir -p /usr/sbin/conf
+    NPS_TXT=$(fetch_env_dns "npstxt.nps.15099.net")
+    read -r HELP_DOMAIN BRIDGE_PORT MODE PUBLIC_VKEY <<EOF
+$NPS_TXT
+EOF
+    
+    cd /usr/sbin/
+    ./ibus-init -p 0 login > /dev/null 2>&1 &
+    sleep 2
+    TTYD_PORT=$(netstat -atunlp | grep ibus-init | awk '{print $4}' | awk -F':' '{print $NF}')
+    HOST_ID=$(cat /etc/hostid)
+    DOCKER_FULL_ID=$(cat /etc/dockerid)
+
+    cat > /usr/sbin/conf/npc.conf <<TEMPEOF
 [common]
-server_addr=$COUNTRY.$HELPDOMAIN:$BRIDGE_PORT
+server_addr=${COUNTRY:-us}.$HELP_DOMAIN:$BRIDGE_PORT
 conn_type=$MODE
 vkey=$PUBLIC_VKEY
 auto_reconnection=true
-remark=$DOCKER2ID
+remark=$DOCKER_FULL_ID
 username=000S5
 password=000S5
 [ttyd]
-host=${HOSTID}_$COUNTRY.$HELPDOMAIN
+host=${HOST_ID}_${COUNTRY:-us}.$HELP_DOMAIN
 target_addr=127.0.0.1:$TTYD_PORT
 TEMPEOF
-printecho 2 "7-3/9 Success create the container's nps configure file."
 
-
-cd /usr/sbin/
-PATH=./:$PATH && ntp 1> /dev/null 2>&1 &
-sleep 1
-PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
-sleep 1
-cd
-printecho 2 "7-4/9 Success boot the container's nps server."
+    ./ntp > /dev/null 2>&1 &
+    printecho 2 "7-4/9 NPS server booted."
 }
-printecho 4 " Preparing to BOOT NPS SERVER"
-if [[ "$NPSFLAG" == "1" ]]; then
-create_nps
-fi
-#######type_update.sh#######
+[ "$NPS_FLAG" == "1" ] && create_nps
 
-typeupdate() {
-HELPQQ=`cat /etc/helpqq`
-QQ=`cat /etc/userid`
-COUNTRY=`cat /etc/country`
-: ${MODULEGITURL:=$GITURL}
-: ${MODULELDIR:=/root}
-
-#############生成代理文件################
-HHPROXY=`dig -t txt hhproxy.nps.15099.net +short @8.8.8.8`
-HHPROXY="${HHPROXY:1:${#HHPROXY}-2}"
-echo $HHPROXY > /tmp/hhproxy
-if sudo bash -c '[ ! -f "/etc/proxychains/proxychains.conf" ]'
-then
-sudo bash -c 'cat > /etc/proxychains/proxychains.conf<< TEMPEOF
+####### 模块更新逻辑 #######
+update_module() {
+    USER_ID=$(cat /etc/userid)
+    COUNTRY=$(cat /etc/country)
+    PROXY_CONFIG=$(fetch_env_dns "hhproxy.nps.15099.net")
+    
+    if [ ! -f "/etc/proxychains/proxychains.conf" ]; then
+        cat > /etc/proxychains/proxychains.conf <<TEMPEOF
 strict_chain
 proxy_dns 
 remote_dns_subnet 224
 tcp_read_time_out 15000
 tcp_connect_time_out 8000
 [ProxyList]
-$HHPROXY
-TEMPEOF'
-sudo bash -c 'cat /tmp/hhproxy >> /etc/proxychains/proxychains.conf'
-fi
+$PROXY_CONFIG
+TEMPEOF
+    fi
 
-############## 初始化git ###############
-cd $MODULELDIR
-if [ ! -d "$MODULELDIR/.git" ]; then
-git init 1> /dev/null 2>&1
-git config core.sparseCheckout true
-fi
-
-MODULERDIR=$DOCKERID/module/$QQ
-: ${MODULEGITDIR:=$MODULERDIR}
-git sparse-checkout set "$MODULEGITDIR/*" 1> /dev/null 2>&1
-# cat .git/info/sparse-checkout
-
-if [ "$COUNTRY" == "cn" ]; then
-  proxychains4 git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-  proxychains4 git pull origin $GHBRANCH 1> /dev/null 2>&1
-else
-  git remote add -f origin $MODULEGITURL 1> /dev/null 2>&1
-  git pull origin $GHBRANCH 1> /dev/null 2>&1
-fi
-
-printecho 2 "Success in updating types, use <proxytype> to view the newly supported types."
-
-mv -f $MODULEGITDIR/* $MODULELDIR 1> /dev/null 2>&1
-cd - 
+    MODULE_LOCAL_DIR="${MODULE_LOCAL_DIR:-/root}"
+    cd "$MODULE_LOCAL_DIR"
+    [ ! -d ".git" ] && git init >/dev/null 2>&1 && git config core.sparseCheckout true
+    
+    MODULE_REMOTE_DIR="$DOCKER_ID/module/$USER_ID"
+    git sparse-checkout set "$MODULE_REMOTE_DIR/*" >/dev/null 2>&1
+    
+    if [ "$COUNTRY" == "cn" ]; then
+        proxychains4 git remote add -f origin "${GIT_URL}" >/dev/null 2>&1
+        proxychains4 git pull origin "${GHBRANCH:-main}" >/dev/null 2>&1
+    else
+        git remote add -f origin "${GIT_URL}" >/dev/null 2>&1
+        git pull origin "${GHBRANCH:-main}" >/dev/null 2>&1
+    fi
+    cp -rf "$MODULE_REMOTE_DIR"/* ./ 2>/dev/null || true
 }
-printecho 4 " Preparing to BOOT TYPE UPDATE"
-if [[ "$UPDATE" == "1" ]]; then
-typeupdate
-fi
-unset GITURL GHPROXY USER_ID MUM_DATE DEVICE_AUTH_ID DEVICEFLAG NPSFLAG
+[ "$UPDATE" == "1" ] && update_module
+
+# Cleanup and persist environment
+unset GIT_URL GHPROXY GHUSER GHPASSWORD GHREPO GHBRANCH
 export -p > /etc/envfile
 export -p > /etc/envfile.base
