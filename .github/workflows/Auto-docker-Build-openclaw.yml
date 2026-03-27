@@ -1,5 +1,8 @@
 name: Auto Docker Build openclaw
 on:
+  schedule:
+    # 每天 UTC 02:00 (北京时间 10:00) 检查新版本
+    - cron: '0 2 * * *'
   push:
     branches:
       - main
@@ -10,11 +13,68 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Docker image tag (e.g. v1.0.0, 留空则使用latest)'
+        description: 'Docker image tag (e.g. v2026.3.24, 留空则自动检测最新版本)'
         required: false
+      force:
+        description: '强制构建 (即使版本未更新)'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
+  check-update:
+    runs-on: ubuntu-latest
+    outputs:
+      new_version: ${{ steps.check.outputs.new_version }}
+      should_build: ${{ steps.check.outputs.should_build }}
+    steps:
+    - name: 检查官方最新稳定版本
+      id: check
+      run: |
+        # 如果手动指定了 tag，直接使用
+        if [ -n "${{ github.event.inputs.tag }}" ]; then
+          echo "new_version=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+          echo "should_build=true" >> $GITHUB_OUTPUT
+          echo "✅ 使用手动指定版本: ${{ github.event.inputs.tag }}"
+          exit 0
+        fi
+
+        # 通过 GitHub API 获取最新稳定 release (排除 beta/pre-release)
+        LATEST=$(curl -sf "https://api.github.com/repos/openclaw/openclaw/releases" \
+          | jq -r '[.[] | select(.prerelease == false and (.tag_name | test("beta|alpha|rc") | not))][0].tag_name')
+
+        if [ -z "$LATEST" ] || [ "$LATEST" = "null" ]; then
+          echo "❌ 无法获取官方最新版本"
+          echo "should_build=false" >> $GITHUB_OUTPUT
+          exit 0
+        fi
+        echo "📦 官方最新稳定版: $LATEST"
+
+        # 如果是 push 事件或强制构建，直接构建
+        if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event.inputs.force }}" = "true" ]; then
+          echo "new_version=$LATEST" >> $GITHUB_OUTPUT
+          echo "should_build=true" >> $GITHUB_OUTPUT
+          echo "✅ 触发构建 (event=${{ github.event_name }}, force=${{ github.event.inputs.force }})"
+          exit 0
+        fi
+
+        # 定时任务：检查 DockerHub 是否已有该版本
+        DOCKERHUB_USER="${{ secrets.DOCKER_USERNAME }}"
+        EXISTING_TAGS=$(curl -sf "https://hub.docker.com/v2/repositories/${DOCKERHUB_USER}/openclaw/tags?page_size=100" \
+          | jq -r '.results[].name' 2>/dev/null || echo "")
+
+        if echo "$EXISTING_TAGS" | grep -qx "$LATEST"; then
+          echo "⏭️ 版本 $LATEST 已存在于 DockerHub，跳过构建"
+          echo "should_build=false" >> $GITHUB_OUTPUT
+        else
+          echo "🆕 发现新版本 $LATEST，触发构建"
+          echo "new_version=$LATEST" >> $GITHUB_OUTPUT
+          echo "should_build=true" >> $GITHUB_OUTPUT
+        fi
+
   build-and-push:
+    needs: check-update
+    if: needs.check-update.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -43,9 +103,11 @@ jobs:
         file: ./openclaw/Dockerfile
         platforms: linux/amd64,linux/arm64
         push: true
+        build-args: |
+          OPENCLAW_VERSION=${{ needs.check-update.outputs.new_version }}
         tags: |
           ${{ secrets.DOCKER_USERNAME }}/openclaw:latest
-          ${{ secrets.DOCKER_USERNAME }}/openclaw:${{ github.event.inputs.tag || 'latest' }}
+          ${{ secrets.DOCKER_USERNAME }}/openclaw:${{ needs.check-update.outputs.new_version }}
 
     - name: Docker Hub Description
       uses: peter-evans/dockerhub-description@v4
@@ -69,9 +131,11 @@ jobs:
         file: ./openclaw/Dockerfile
         platforms: linux/amd64,linux/arm64
         push: true
+        build-args: |
+          OPENCLAW_VERSION=${{ needs.check-update.outputs.new_version }}
         tags: |
           ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/openclaw:latest
-          ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/openclaw:${{ github.event.inputs.tag || 'latest' }}
+          ${{ secrets.DOCKER_USERNAME_IKUAIAPP }}/openclaw:${{ needs.check-update.outputs.new_version }}
 
     - name: Docker Hub Description ikuai
       uses: peter-evans/dockerhub-description@v4
