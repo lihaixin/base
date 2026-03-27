@@ -13,7 +13,7 @@ RUN go mod download \
 
 # Copy remaining shell scripts and ttyd
 COPY --chmod=755 base/src/debug_utils.sh /asset/usr/bin/debug_utils.sh
-COPY --chmod=755 base/src/runfile.sh /asset/usr/bin/runfile.sh
+COPY --chmod=755 base/src/runfile.sh /asset/usr/bin/runfile
 COPY --chmod=755 base/src/tty_server.sh /asset/usr/bin/tty_server.sh
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
 

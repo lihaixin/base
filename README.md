@@ -37,6 +37,10 @@ To accommodate different display needs under distinct accounts, a special synchr
 - **Default/Personal Account (`lihaixin/...`)**: Automatically fetches and displays `README.md` from each directory.
 - **Project Account (`ikuaiapp/...`)**: The system automatically reads and syncs the `README_ikuaiapp.md` file from that directory to Docker Hub. This allows the display homepages for both accounts to be independently customized and controlled.
 
+## ⚠️ Image Versioning Rules
+
+**Important Requirement**: Whether it is a base image, an independent service image, or a referenced image, **an explicit image version MUST be specified**. 
+
 ## 🚀 Usage Examples
 
 Below are standard examples of how to run the images from this repository (using the `base` image as an example).

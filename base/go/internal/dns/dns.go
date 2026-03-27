@@ -19,7 +19,7 @@ func FetchEnvDNS(domain string, log *logging.Logger) string {
 		},
 	}
 
-	records, err := resolver.LookupTXT(nil, domain)
+	records, err := resolver.LookupTXT(context.Background(), domain)
 	if err != nil {
 		log.Debug("DNS TXT lookup failed for %s: %v", domain, err)
 		return ""

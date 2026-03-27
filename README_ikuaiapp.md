@@ -34,6 +34,10 @@
 - **默认/个人账户 (`lihaixin/...`)**：自动同步并展示 `README.md`。
 - **项目账户 (`ikuaiapp/...`)**：系统会自动读取并同步该目录下的 `README_ikuaiapp.md` 文件至 Docker Hub，以便对展示主页进行分别自定义。
 
+## ⚠️ 镜像版本规范
+
+**重要规则**：不管是基础镜像，还是独立镜像，以及引用镜像，**都必须指定具体的镜像版本**。
+
 ## 🚀 Docker Compose 使用示例
 
 对于 `ikuaiapp` 命名空间下的镜像，推荐使用 `docker-compose` 进行部署和统一管理。以下是基于 `ikuaiapp/base` 镜像的通用示例：
