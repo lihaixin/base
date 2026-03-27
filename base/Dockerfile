@@ -1,28 +1,36 @@
 FROM  lihaixin/nps:c AS buildn
 FROM  lihaixin/ttyd AS buildt
-FROM  lihaixin/shc AS build
 
-COPY --chmod=755 base/src /asset/usr/bin/
+# Go build stage — replaces shc encryption with native Go compilation
+FROM  golang:1.22-alpine AS buildgo
+
+WORKDIR /build
+COPY base/go/ .
+RUN go mod download \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/entry ./cmd/entry \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/gen_no ./cmd/gen_no \
+    && go test ./internal/license/ ./internal/logging/ -v
+
+# Copy remaining shell scripts and ttyd
+COPY --chmod=755 base/src/debug_utils.sh /asset/usr/bin/debug_utils.sh
+COPY --chmod=755 base/src/runfile.sh /asset/usr/bin/runfile.sh
+COPY --chmod=755 base/src/tty_server.sh /asset/usr/bin/tty_server.sh
 COPY --from=buildt /usr/bin/ttyd /asset/usr/bin/ttyd
-RUN shc -B -r -o /asset/usr/bin/entry -f /asset/usr/bin/entry.sh \
-    && shc -B -r -o /asset/usr/bin/runfile -f /asset/usr/bin/runfile.sh \
-    && shc -B -r -o /asset/usr/bin/gen_no -f /asset/usr/bin/gen_no.sh \
-    && rm -rf /asset/usr/bin/runfile.sh /asset/usr/bin/entry.sh /asset/usr/bin/gen_no.sh
-    
-FROM  alpine:3.16
+
+FROM  alpine:3.21
 ENV DOCKER_ID=base
 ENV TZ=Asia/Shanghai
-ENV VERSION=3.16.20260315
+ENV VERSION=3.21.20260327
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 COPY base/.bashrc /root/.bashrc
 COPY --chmod=755 base/entrypoint.sh /entrypoint.sh
-COPY --from=build /asset/usr/bin/ /usr/bin/
+COPY --from=buildgo /asset/usr/bin/ /usr/bin/
 COPY --from=buildn /npc /usr/sbin/ntp
 
 LABEL vendor="15099.net" \
-      base-date="2026-03-04" \
-      version="3.16" \
+      base-date="2026-03-27" \
+      version="3.21" \
       maintainer=noreply@15099.net
 
 RUN set -ex \
