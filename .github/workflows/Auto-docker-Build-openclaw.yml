@@ -48,6 +48,9 @@ jobs:
           echo "should_build=false" >> $GITHUB_OUTPUT
           exit 0
         fi
+
+        # GHCR 容器镜像 tag 不带 v 前缀 (GitHub release: v2026.3.24 → GHCR: 2026.3.24)
+        LATEST="${LATEST#v}"
         echo "📦 官方最新稳定版: $LATEST"
 
         # 如果是 push 事件或强制构建，直接构建

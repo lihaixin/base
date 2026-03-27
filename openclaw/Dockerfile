@@ -19,7 +19,7 @@
 #
 # 默认构建 (包含 python3 curl net-tools + Chromium 浏览器):
 #   docker build -t ikuaiapp/openclaw:latest -f openclaw/Dockerfile .
-#
+# 
 # 自定义 APT 包:
 #   docker build --build-arg OPENCLAW_DOCKER_APT_PACKAGES="python3 wget vim" \
 #     -t ikuaiapp/openclaw:latest -f openclaw/Dockerfile .
