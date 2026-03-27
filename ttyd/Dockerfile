@@ -15,8 +15,8 @@ RUN set -x && \
     curl -sLo /usr/local/bin/ttyd "https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.${ARCH}" && \
     chmod +x /usr/local/bin/ttyd
 
-COPY ttyd/runfile.sh /usr/bin/runfile.sh
-COPY ttyd/entrypoint.sh /entrypoint.sh
+COPY runfile.sh /usr/bin/runfile.sh
+COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /usr/bin/runfile.sh /entrypoint.sh
 
 EXPOSE 7681
