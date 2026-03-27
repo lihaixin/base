@@ -15,10 +15,7 @@ RUN set -x && \
     curl -sLo /usr/local/bin/ttyd "https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.${ARCH}" && \
     chmod +x /usr/local/bin/ttyd
 
-COPY runfile.sh /usr/bin/runfile.sh
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /usr/bin/runfile.sh /entrypoint.sh
-
+ENV TERM=xterm-256color
 EXPOSE 7681
 
-ENTRYPOINT ["/entrypoint.sh"]
+CMD ["sh", "-c", "ttyd -p 7681 -W ${TTYD_CMD:-bash}"]

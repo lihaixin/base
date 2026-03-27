@@ -41,6 +41,11 @@ To accommodate different display needs under distinct accounts, a special synchr
 
 **Important Requirement**: Whether it is a base image, an independent service image, or a referenced image, **an explicit image version MUST be specified**. 
 
+## ⚠️ Independent Image Development Rules
+
+**Important Requirement**: When creating an independent service image based on `base`, **you MUST NOT explicitly call `entry/runfile` or write a custom `entrypoint.sh`**. 
+Instead, rely entirely on the inherited `ENTRYPOINT` from the base image and define your application's startup command using a standard `CMD` instruction (e.g., `CMD ["sh", "-c", "my-app"]`). The base `entrypoint.sh` will automatically run the underlying `entry` validation logic silently in the background before moving your `CMD` to the foreground process. This ensures the validation mechanisms remain completely transparent to downstream users.
+
 ## 🚀 Usage Examples
 
 Below are standard examples of how to run the images from this repository (using the `base` image as an example).
