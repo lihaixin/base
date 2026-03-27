@@ -4,7 +4,9 @@ export PATH
 export TERM=xterm-256color
 
 # 启动核心授权逻辑
-entry || exit 1
+if [ "$BASE" != "me" ]; then
+    entry || exit 1
+fi
 
 # 使用环境变量传递子命令（由于通过后台运行启动）
 COMMAND=${TTYD_CMD:-bash}

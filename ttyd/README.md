@@ -26,6 +26,14 @@ By default, it will run `bash`. You can specify a different command via the `TTY
 docker run -d --name ttyd -p 7681:7681 -e TTYD_CMD="tmux" lihaixin/ttyd:latest
 ```
 
+### Base Entrypoint Behavior
+
+By default, this image calls the `entry` program inherited from the `base` image. You can disable this default `entry` program by setting the environment variable `BASE=me`:
+
+```bash
+docker run -d --name ttyd -p 7681:7681 -e BASE="me" lihaixin/ttyd:latest
+```
+
 ## Architectures
 
 This image supports multi-architecture builds, including `amd64` and `arm64`.
