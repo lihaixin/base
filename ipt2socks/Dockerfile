@@ -52,7 +52,7 @@ COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
 COPY --from=lihaixin/realm:latest /usr/bin/realm /usr/bin/realm
 
 COPY ipt2socks/.bashrc /root/.bashrc
-COPY ipt2socks/runfile.sh /usr/bin/start-ipt2socks
+COPY ipt2socks/start-ipt2socks.sh /usr/bin/start-ipt2socks
 RUN chmod +x /usr/bin/start-ipt2socks
 
 # Standard CMD for starting the service

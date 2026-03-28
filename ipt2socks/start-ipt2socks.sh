@@ -113,7 +113,7 @@ start_resolvconf() {
 }
 
 start_container_num() {
-DEVICEFLAG=`cat /etc/deviceflag`
+DEVICEFLAG=$(cat /etc/device_flag 2>/dev/null || echo "1")
 if [ "$DEVICEFLAG" == "0" ]; then
     # 自动检测主要网络接口
     INTERFACE=$(ip route | awk '/default via/ {print $5; exit}')
