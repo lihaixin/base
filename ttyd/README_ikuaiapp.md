@@ -19,7 +19,7 @@ services:
     ports:
       - "7681:7681"
     environment:
-      - NO=0000210012301280002 # 您的授权码
+      - NO="" # 授权码 (留空则由系统在线自动获取)
       # 可选：通过 TTYD_CMD 指定启动时运行的命令
       # - TTYD_CMD=tmux
 ```

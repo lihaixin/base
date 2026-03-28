@@ -67,7 +67,7 @@ docker-compose up -d
 
 ## 🚀 Docker Compose 使用示例
 
-推荐使用 `docker-compose` 进行部署和管理。创建一个 `docker-compose.yml` 文件并填入以下配置：
+推荐使用 `docker-compose` 进行部署 and 管理。创建一个 `docker-compose.yml` 文件并填入以下配置：
 
 ```yaml
 version: '3.8'
@@ -80,7 +80,7 @@ services:
     # network_mode: "host"
     # privileged: true
     environment:
-      - NO=0000210012301280001 # 您的授权码
+      - NO="" # 授权码 (留空则由系统在线自动获取)
       # - [应用专用变量]=[值]
 ```
 

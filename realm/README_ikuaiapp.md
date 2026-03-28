@@ -17,7 +17,7 @@ services:
     container_name: realm
     restart: always
     environment:
-      - NO=0000210012301280001 # 您的授权码
+      - NO="" # 授权码 (留空则由系统在线自动获取)
       - TYPE=realm             # 转发模式 (可选: realm, realm-client-tls, realm-server-wss 等)
       - LISTEN=0.0.0.0:10001   # 本地监听地址和端口 (支持范围: 0.0.0.0:10001-10010)
       - REMOTE=example.com:443 # 远程目标地址和端口
@@ -32,12 +32,6 @@ services:
 - `realm-client-tls` / `realm-server-tls`: TLS 客户端/服务端模式
 - `realm-client-ws` / `realm-server-ws`: WebSocket 客户端/服务端模式
 - `realm-client-wss` / `realm-server-wss`: WebSocket + TLS 客户端/服务端模式
-```
-
-在文件所在目录下执行以下命令启动服务：
-```bash
-docker-compose up -d
-```
 
 ---
 *Powered by GitHub Actions*
