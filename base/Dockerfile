@@ -10,6 +10,7 @@ RUN go mod download \
     && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/entry ./cmd/entry \
     && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/gen_no ./cmd/gen_no \
     && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/boot ./cmd/boot \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/check_id ./cmd/check_id \
     && go test ./internal/license/ ./internal/logging/ -v
 
 # Copy remaining shell scripts and ttyd

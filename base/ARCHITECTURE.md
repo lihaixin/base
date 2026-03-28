@@ -156,6 +156,41 @@ docker run -itd --name base -e DEBUG=0 lihaixin/base:latest
 | `USER_ID` | 用户ID (由 base 导出) | - |
 | `EXPIRE_DATE` | 到期日期 (由 base 导出) | - |
 
+## 如何使用设备验证 (Device Verification Guide)
+
+通过以下步骤将容器锁定到特定机器：
+
+### 1. 获取当前机器 ID
+在运行中的 `base` 容器内执行 `check_id` 命令：
+```bash
+check_id
+```
+输出示例：
+```
+======= Current Machine Identity =======
+WAN IP: 1.2.3.128 (Last Octet: 128)
+Gateway MAC Decimal: 45
+========================================
+```
+
+### 2. 填写授权码 NO
+选择其中一个数字（例如 `128` 或 `45`），将其填入 19 位授权码的第 13-15 位（固定占 3 位，不足补 0）。
+同时确保第 16 位为 `1` (启用验证)。
+
+**示例：使用 128 进行验证**
+- 用户ID: `0000`
+- 日期: `21001230`
+- **DeviceAuthID**: `128`
+- **DeviceFlag**: `1`
+- 预设标志: `1` (NPS), `0` (TTY)
+- 组合前 18 位: `000021001230128110`
+- 使用 `gen_no` 算出校验。
+
+### 3. 应用并重启
+使用生成的 `NO` 环境变量重启容器。如果验证失败，启动日志会提示 `Device authorization failed!` 并退出。
+
+---
+
 ## 独立镜像集成 (Independent Image Integration)
 
 独立镜像（如 `ttyd`, `realm`）可以利用 `base` 提供的环境变量和文件更优雅地获取授权信息，而无需自行解析授权码 `NO`。
