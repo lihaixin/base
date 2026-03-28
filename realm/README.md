@@ -18,9 +18,12 @@ services:
     restart: always
     environment:
       - NO=0000210012301280001 # Your authorization code
-      - LISTEN=0.0.0.0:10001   # Local listening address and port
+      - LISTEN=0.0.0.0:10001   # Local listening address and port (Supports range: 0.0.0.0:10001-10010)
       - REMOTE=example.com:443 # Remote destination address and port
     # network_mode: "host"     # Recommended for high performance
+
+> [!TIP]
+> **Multi-port Forwarding**: This image supports port ranges. You can set `LISTEN=0.0.0.0:10000-10050`. If `REMOTE` is a single port, all local ports will map to that remote port. If `REMOTE` is also a range (e.g., `remote:20000-20050`), it will map one-to-one.
 ```
 
 Run the following command to start the service:
