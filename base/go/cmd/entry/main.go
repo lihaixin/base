@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
 
 	"github.com/lihaixin/base/internal/dns"
@@ -85,6 +86,15 @@ func main() {
 	writeFile("/etc/userid", lic.UserID)
 	writeFile("/etc/device_flag", boolToStr(lic.DeviceFlag))
 	writeFile("/etc/tty", boolToStr(lic.TTYFlag))
+	writeFile("/etc/device_auth_id", strconv.Itoa(lic.DeviceAuthID))
+	writeFile("/etc/expire_date", lic.ExpireDate.Format("2006-01-02"))
+
+	os.Setenv("USER_ID", lic.UserID)
+	os.Setenv("DEVICE_AUTH_ID", strconv.Itoa(lic.DeviceAuthID))
+	os.Setenv("EXPIRE_DATE", lic.ExpireDate.Format("2006-01-02"))
+
+	persistEnv("/etc/envfile")
+	persistEnv("/etc/envfile.base")
 
 	// ======= Step 5: Container ID =======
 	log.Warning("5-1/9 Preparing to generating the container ID variable.")
@@ -98,6 +108,9 @@ func main() {
 			log.Error("Device authorization failed!")
 			os.Exit(1)
 		}
+		writeFile("/etc/device_auth_status", "1")
+	} else {
+		writeFile("/etc/device_auth_status", "0")
 	}
 
 	// ======= Step 7: TTY/VIP Logic =======

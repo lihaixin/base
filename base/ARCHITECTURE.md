@@ -152,6 +152,30 @@ docker run -itd --name base -e DEBUG=0 lihaixin/base:latest
 | `COUNTRY` | 国家代码 | 自动检测 |
 | `UPDATE` | 设为 `1` 启用模块更新 | 未设置 |
 | `MODULE_LOCAL_DIR` | 模块本地路径 | `/root` |
+| `DEVICE_AUTH_ID` | 设备授权ID (由 base 导出) | - |
+| `USER_ID` | 用户ID (由 base 导出) | - |
+| `EXPIRE_DATE` | 到期日期 (由 base 导出) | - |
+
+## 独立镜像集成 (Independent Image Integration)
+
+独立镜像（如 `ttyd`, `realm`）可以利用 `base` 提供的环境变量和文件更优雅地获取授权信息，而无需自行解析授权码 `NO`。
+
+### 使用方法
+
+在独立镜像的启动脚本中执行：
+```bash
+[ -f /etc/envfile ] && . /etc/envfile
+echo "My Device Auth ID is: $DEVICE_AUTH_ID"
+```
+
+### 状态文件
+
+验证过程会将结果写入以下文件：
+
+- `/etc/userid`: 用户ID。
+- `/etc/device_auth_id`: 设备授权ID。
+- `/etc/device_auth_status`: `1` 表示设备授权通过，`0` 表示未开启授权。
+- `/etc/expire_date`: 到期日期。
 
 ## 版本历史
 
