@@ -17,7 +17,7 @@ services:
     container_name: realm
     restart: always
     environment:
-      - NO=0000210012301280001 # Your authorization code
+      - NO=""                  # Authorization code (Leave empty for automatic online fetching)
       - TYPE=realm             # Transport mode (Options: realm, realm-client-tls, realm-server-wss, etc.)
       - LISTEN=0.0.0.0:10001   # Local listening address and port (Supports range: 0.0.0.0:10001-10010)
       - REMOTE=example.com:443 # Remote destination address and port

@@ -37,7 +37,7 @@ services:
     # network_mode: "host"
     # privileged: true
     environment:
-      - NO=0000210012301280001 # Your authorization code
+      - NO="" # Authorization code (Leave empty for automatic online fetching)
       # - [APP_SPECIFIC_VAR]=[value]
 ```
 

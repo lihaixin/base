@@ -19,7 +19,7 @@ services:
     ports:
       - "7681:7681"
     environment:
-      - NO=0000210012301280002 # Your authorization code
+      - NO="" # Authorization code (Leave empty for automatic online fetching)
       # Optional: Set TTYD_CMD to run a specific command
       # - TTYD_CMD=tmux
 ```
