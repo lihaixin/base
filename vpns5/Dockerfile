@@ -13,7 +13,8 @@ COPY --from=buildV /usr/vpnserver/vpnserver /asset/usr/bin/vpnserver
 COPY --from=buildV /usr/vpncmd/vpncmd /asset/usr/bin/vpncmd
 COPY vpns5/vpn_server.config /asset/usr/bin/vpn_server.config
  
-FROM ikuaiapp/base:3.16
+# Use the latest base image
+FROM lihaixin/base:latest
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-3-28" \
@@ -27,10 +28,16 @@ ENV S5USER s5user
 ENV S5PASSWD s5passwd
 
 RUN apk add --no-cache ca-certificates tzdata iptables gettext nmap
-COPY --from=builder /asset/usr/bin/ /usr/bin/
+
+COPY --from=buildV /usr/vpnserver/hamcore.se2 /usr/bin/hamcore.se2
+COPY --from=buildV /usr/vpnserver/vpnserver /usr/bin/vpnserver
+COPY --from=buildV /usr/vpncmd/vpncmd /usr/bin/vpncmd
+COPY vpns5/vpn_server.config /usr/bin/vpn_server.config
 
 ADD vpns5/.bashrc /root/.bashrc
-COPY vpns5/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY vpns5/runfile.sh /usr/bin/start-vpns5
+COPY vpns5/ip_change.sh /usr/bin/ip_change
+RUN chmod +x /usr/bin/start-vpns5 /usr/bin/ip_change
 
-ENTRYPOINT ["/entrypoint.sh"]
+# Standard CMD for starting the service
+CMD ["start-vpns5"]

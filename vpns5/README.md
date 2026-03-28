@@ -1,8 +1,36 @@
-# 08vpns5
+# vpns5 - SOCKS5 to L2TP VPN Gateway
 
-## 容器介绍
+默认爱快提供多种传统 VPN 客户端方式接入、扩充落地 IP 数量、但不提供 socks5 客户端、此容器通过 socks5 转 L2TP 协议转化、实现爱快也能用 socks5、容器里提供详细指引。
 
-默认爱快提供多种传统 VPN 客户端方式接入、扩充落地 IP 数量、但不提供 socks5 客户端、此容器通过 socks5 转 L2TP 协议转化、实现爱快也能用 socks5、容器里提供详细指引
+Official Website: https://hub.docker.com/r/ikuaiapp/vpns5
+
+## 🚀 Docker Compose Usage
+
+To deploy this service using `docker-compose`:
+
+```yaml
+version: '3.8'
+
+services:
+  vpns5:
+    image: ikuaiapp/vpns5:latest
+    container_name: vpns5
+    restart: always
+    privileged: true
+    environment:
+      - NO="" # Authorization code (Leave empty for automatic online fetching)
+      - S5IP=6.6.6.6       # SOCKS5 proxy IP
+      - S5PORT=1080       # SOCKS5 proxy port
+      - S5USER=user       # SOCKS5 proxy username
+      - S5PASSWD=password # SOCKS5 proxy password
+    # networks:
+    #   vlan:
+    #     ipv4_address: 172.19.0.10
+```
+
+---
+
+## 📖 Detailed Instructions (详细指引)
 
 ```shell
                               __          __         _                                   

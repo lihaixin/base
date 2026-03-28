@@ -126,9 +126,12 @@ flushenv
 create_proxychainsconf
 }
 
-entry || exit 1
 boot_main
-DEVICEFLAG=`cat /etc/deviceflag`
+
+DEVICEFLAG=$(cat /etc/device_flag 2>/dev/null || echo "1")
 if [ "$DEVICEFLAG" == "3" ]; then
         container_num
 fi
+
+# Keep the script and container alive
+wait
