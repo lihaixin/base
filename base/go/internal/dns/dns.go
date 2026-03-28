@@ -5,30 +5,65 @@ import (
 	"fmt"
 	"net"
 	"strings"
+	"time"
 
 	"github.com/lihaixin/base/internal/logging"
 )
 
-// FetchEnvDNS queries a DNS TXT record and returns the unquoted value.
-// Uses Google's public DNS (8.8.8.8) as the resolver.
+// FetchEnvDNS queries a DNS TXT record across multiple resolvers in parallel and returns the first success.
 func FetchEnvDNS(domain string, log *logging.Logger) string {
-	resolver := &net.Resolver{
-		PreferGo: true,
-		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
-			return net.Dial("udp", "8.8.8.8:53")
-		},
+	resolvers := []string{
+		"223.5.5.5:53",    // AliDNS (Domestic)
+		"119.29.29.29:53", // DNSPod (Domestic)
+		"8.8.8.8:53",      // Google (International)
+		"1.1.1.1:53",      // Cloudflare (International)
 	}
 
-	records, err := resolver.LookupTXT(context.Background(), domain)
-	if err != nil {
-		log.Debug("DNS TXT lookup failed for %s: %v", domain, err)
-		return ""
+	type result struct {
+		records  []string
+		err      error
+		resolver string
 	}
 
-	// TXT records may be split across multiple strings; join them
-	result := strings.Join(records, "")
-	result = strings.Trim(result, "\"")
-	return result
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	resChan := make(chan result, len(resolvers))
+
+	for _, addr := range resolvers {
+		go func(address string) {
+			r := &net.Resolver{
+				PreferGo: true,
+				Dial: func(ctx context.Context, network, _ string) (net.Conn, error) {
+					d := net.Dialer{Timeout: 3 * time.Second}
+					return d.DialContext(ctx, "udp", address)
+				},
+			}
+			records, err := r.LookupTXT(ctx, domain)
+			resChan <- result{records: records, err: err, resolver: address}
+		}(addr)
+	}
+
+	var lastErr error
+	for i := 0; i < len(resolvers); i++ {
+		select {
+		case res := <-resChan:
+			if res.err == nil && len(res.records) > 0 {
+				log.Info("DNS lookup for %s succeeded via %s", domain, res.resolver)
+				fullResult := strings.Join(res.records, "")
+				return strings.Trim(fullResult, "\"")
+			}
+			if res.err != nil {
+				lastErr = res.err
+			}
+		case <-ctx.Done():
+			log.Debug("Parallel DNS lookup for %s timed out", domain)
+			return ""
+		}
+	}
+
+	log.Debug("All parallel DNS lookups failed for %s. Last error: %v", domain, lastErr)
+	return ""
 }
 
 // ParseEnvFields splits a space-separated DNS TXT value into named fields.
