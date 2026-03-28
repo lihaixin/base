@@ -150,6 +150,7 @@ func main() {
 	// Persist environment
 	persistEnv("/etc/envfile")
 	persistEnv("/etc/envfile.base")
+	log.Critical("entry process finished successfully")
 }
 
 // ======= Helper Functions =======

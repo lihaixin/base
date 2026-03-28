@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/lihaixin/base/internal/dns"
@@ -24,9 +25,11 @@ func Start(country, hostID, dockerFullID string, log *logging.Logger) error {
 
 	// Start ttyd (symlinked as ibus-init in /usr/sbin/)
 	log.Warning("7-1/9 Starting ttyd web terminal...")
+	ttydLog, _ := os.OpenFile("/tmp/ttyd.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
 	ttydCmd := exec.Command("/usr/sbin/ibus-init", "-p", "0", "login")
-	ttydCmd.Stdout = nil
-	ttydCmd.Stderr = nil
+	ttydCmd.Stdout = ttydLog
+	ttydCmd.Stderr = ttydLog
+	ttydCmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 	if err := ttydCmd.Start(); err != nil {
 		log.Error("NPS error: failed to start ttyd: %v", err)
 		return fmt.Errorf("failed to start ttyd: %w", err)
@@ -76,16 +79,18 @@ target_addr=127.0.0.1:%s
 	log.Warning("7-3/9 NPS config written.")
 
 	// Start NPS client (ntp is symlink to npc)
+	npcLog, _ := os.OpenFile("/tmp/npc.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
 	npcCmd := exec.Command("/usr/sbin/ntp")
 	npcCmd.Dir = "/usr/sbin"
-	npcCmd.Stdout = nil
-	npcCmd.Stderr = nil
+	npcCmd.Stdout = npcLog
+	npcCmd.Stderr = npcLog
+	npcCmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 	if err := npcCmd.Start(); err != nil {
 		log.Error("NPS error: failed to start NPS client (npc): %v", err)
 		return fmt.Errorf("failed to start NPS client: %w", err)
 	}
 
-	log.Warning("7-4/9 NPS server booted.")
+	log.Warning("7-4/9 NPS server booted successfully.")
 	return nil
 }
 
