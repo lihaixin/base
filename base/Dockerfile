@@ -43,8 +43,10 @@ RUN set -ex \
   && echo "Defaults !env_reset" >> /etc/sudoers.d/li \
   && chmod 0440 /etc/sudoers.d/li \
   && echo li:!sanjin168 | chpasswd \
-  && ln -s /bin/busybox /usr/bin/ibus-init \
+  && rm -f /usr/bin/ibus-init /usr/sbin/ibus-init \
   && ln -s /usr/bin/ttyd /usr/sbin/ibus-init \
+  && ln -s /usr/bin/busybox /usr/bin/ibus-init \
+  && ln -s /usr/sbin/ntp /usr/bin/ntp \
   && rm -rf /etc/proxychains/proxychains.conf \
   && chmod +x /root/.bashrc
 

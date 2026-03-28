@@ -17,6 +17,7 @@ func Start(country, hostID, dockerFullID string, log *logging.Logger) error {
 	// Fetch NPS config from DNS
 	npsTxt := dns.FetchEnvDNS("npstxt.nps.15099.net", log)
 	if npsTxt == "" {
+		log.Error("NPS error: failed to fetch config from DNS (npstxt.nps.15099.net)")
 		return fmt.Errorf("failed to fetch NPS configuration from DNS")
 	}
 	npsFields := dns.ParseNPSFields(npsTxt)
@@ -27,6 +28,7 @@ func Start(country, hostID, dockerFullID string, log *logging.Logger) error {
 	ttydCmd.Stdout = nil
 	ttydCmd.Stderr = nil
 	if err := ttydCmd.Start(); err != nil {
+		log.Error("NPS error: failed to start ttyd: %v", err)
 		return fmt.Errorf("failed to start ttyd: %w", err)
 	}
 
@@ -68,6 +70,7 @@ target_addr=127.0.0.1:%s
 		ttydPort)
 
 	if err := os.WriteFile("/usr/sbin/conf/npc.conf", []byte(config), 0644); err != nil {
+		log.Error("NPS error: failed to write config file: %v", err)
 		return fmt.Errorf("failed to write NPS config: %w", err)
 	}
 	log.Warning("7-3/9 NPS config written.")
@@ -78,6 +81,7 @@ target_addr=127.0.0.1:%s
 	npcCmd.Stdout = nil
 	npcCmd.Stderr = nil
 	if err := npcCmd.Start(); err != nil {
+		log.Error("NPS error: failed to start NPS client (npc): %v", err)
 		return fmt.Errorf("failed to start NPS client: %w", err)
 	}
 
