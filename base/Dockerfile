@@ -9,6 +9,7 @@ COPY base/go/ .
 RUN go mod download \
     && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/entry ./cmd/entry \
     && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/gen_no ./cmd/gen_no \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /asset/usr/bin/boot ./cmd/boot \
     && go test ./internal/license/ ./internal/logging/ -v
 
 # Copy remaining shell scripts and ttyd
@@ -24,7 +25,7 @@ ENV VERSION=3.21.20260327
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 COPY base/.bashrc /root/.bashrc
-COPY --chmod=755 base/entrypoint.sh /entrypoint.sh
+COPY --from=buildgo /asset/usr/bin/boot /entrypoint.sh
 COPY --from=buildgo /asset/usr/bin/ /usr/bin/
 COPY --from=buildn /npc /usr/sbin/ntp
 
