@@ -148,13 +148,16 @@ fi
 }
 
 start() {
-echo "start ..."
-start_realm
-start_ipt2socks
-start_iptables
-start_iproute2
-start_resolvconf
-start_container_num
+    echo "Starting ipt2socks service components..."
+    start_realm
+    start_ipt2socks
+    start_iptables
+    start_iproute2
+    start_resolvconf
+    start_container_num
 }
-entry || exit 1
+
 start
+
+# Keep the script and container alive
+wait

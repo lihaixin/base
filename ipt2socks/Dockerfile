@@ -26,15 +26,9 @@ WORKDIR /opt/dns2tcp
 
 # Build the project
 RUN make clean && make
-FROM --platform=${TARGETPLATFORM} 4points/realm AS builderR
-FROM --platform=${TARGETPLATFORM}  lihaixin/shc AS builders
-ARG TARGETARCH
-ADD ipt2socks/runfile.sh /usr/bin/runfile.sh
-RUN shc -B -r -o /asset/usr/bin/runfile -f /usr/bin/runfile.sh \
-   && chmod +x /asset/usr/bin/runfile /usr/bin/runfile.sh
+# Final Stage: Use the latest base image
+FROM --platform=${TARGETPLATFORM} lihaixin/base:latest
 
-# Use a minimal Alpine image for the final stage
-FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
 ARG TARGETARCH
 LABEL vendor="15099.net" \
       release-date="2025-4-12" \
@@ -54,12 +48,12 @@ RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext fping
 # Copy the built binaries from the builder stage
 COPY --from=builder /opt/ipt2socks/ipt2socks /usr/sbin/ipt2socks
 COPY --from=builder /opt/dns2tcp/dns2tcp /usr/sbin/dns2tcp
-COPY --from=builders /asset/usr/bin/ /usr/bin/
-COPY --from=builderR /usr/bin/realm /usr/bin/realm
-COPY ipt2socks/runfile.sh /usr/bin/runfile.sh
-COPY ipt2socks/.bashrc /root/.bashrc
-COPY ipt2socks/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh /usr/bin/runfile.sh
+# Using the realm binary from the realm project we just built
+COPY --from=lihaixin/realm:latest /usr/bin/realm /usr/bin/realm
 
-# Define the entrypoint
-ENTRYPOINT ["/entrypoint.sh"]
+COPY ipt2socks/.bashrc /root/.bashrc
+COPY ipt2socks/runfile.sh /usr/bin/start-ipt2socks
+RUN chmod +x /usr/bin/start-ipt2socks
+
+# Standard CMD for starting the service
+CMD ["start-ipt2socks"]

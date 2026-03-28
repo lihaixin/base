@@ -1,33 +1,42 @@
-## 修改日志
-2025-6-22 
-1. 添加按照cpu线程数启动进程
-2. 修改 realm/ipt2socks/dns2tcp 的本地流量不会被再次代理
-3. 配置代理IP为数字时，也通过realm转发udp数据到本地，减少链接数，降低cpu占用率
-2025-6-25
-1. 调整日志输出到docker logs里，不在写入文件，减少大量容器时，磁盘读写性能
+# ipt2socks - Redirect iptables traffic to SOCKS5 proxy
 
-![image.png](https://raw.githubusercontent.com/lihaixin/dockerfile/master/stacks/ipt2socks/ipt2socks.jpg)
+[ipt2socks](https://github.com/zfl9/ipt2socks) is a utility to redirect network traffic from `iptables` or `nftables` to a SOCKS5 proxy. It's useful for building a transparent proxy server.
 
-## compose部署
+Official Website: https://github.com/zfl9/ipt2socks
 
-```
-services:                                                                     
- vwan:                                                                        
-    image: "lihaixin/ipt2socks"                                                
-    restart: unless-stopped                                                                
-    privileged: true                                                           
+## 🚀 Docker Compose Usage
+
+To deploy this service using `docker-compose` with VLAN network support:
+
+```yaml
+version: '3.8'
+
+services:
+  ipt2socks:
+    image: lihaixin/ipt2socks:latest
+    container_name: ipt2socks
+    restart: always
+    privileged: true
     environment:
-      "NO": "9999202703300022001"
-      "S5IP": "6.6.6.6"                                                          # 落地socks5代理IP 【*】
-      "S5PORT": "10800"                                                          # 落地socks5代理端口【*】
-      "S5USER": "user"                                                           # 落地socks5代理账号【*】
-      "S5PASSWD": "password"                                                     # 落地socks5代理密码【*】
-      "DNS": "8.8.8.8"                                                           # 代理DNS地址，国内代理填写223.5.5.5 海外代理填写8.8.8.8
-      
+      - NO="" # Authorization code (Leave empty for automatic online fetching)
+      - S5IP=6.6.6.6       # SOCKS5 proxy IP
+      - S5PORT=1080       # SOCKS5 proxy port
+      - S5USER=user       # SOCKS5 proxy username
+      - S5PASSWD=password # SOCKS5 proxy password
+      - DNS=8.8.8.8       # DNS address for redirection
     networks:
       vlan:
-        ipv4_address: "172.19.0.2"                                               # 修改不同的IP【*】
+        ipv4_address: 172.19.0.2
+
 networks:
   vlan:
     external: true
 ```
+
+Run the following command to start the service:
+```bash
+docker-compose up -d
+```
+
+---
+*Powered by GitHub Actions*
