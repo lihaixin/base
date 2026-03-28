@@ -2,16 +2,16 @@
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 
-# 确保 DEBUG 变量有默认值
-: ${DEBUG:=1}
+# 确保 DEBUG 变量有默认值 (5 为不显示任何信息)
+: ${DEBUG:=5}
 
 printecho() {
     local level="$1"
     local LEVEL_INFO=""
     shift
     
-    # 使用标准 [ ] 语法，ash 兼容
-    if [ "${DEBUG:-0}" -ge "$level" ]; then
+    # 修改逻辑：只有当当前级别 level >= DEBUG 时才打印 (与 Go 逻辑一致)
+    if [ "${DEBUG:-5}" -le "$level" ]; then
         local color=""
         case "$level" in
             0) color="\033[0;37m"; LEVEL_INFO="DEBUG";; # 白色

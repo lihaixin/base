@@ -22,6 +22,7 @@ FROM  alpine:3.21
 ENV DOCKER_ID=base
 ENV TZ=Asia/Shanghai
 ENV VERSION=3.21.20260327
+ENV DEBUG=5
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 COPY base/.bashrc /root/.bashrc

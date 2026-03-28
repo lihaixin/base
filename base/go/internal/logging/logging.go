@@ -14,6 +14,7 @@ const (
 	LevelWarning  = 2
 	LevelError    = 3
 	LevelCritical = 4
+	LevelNone     = 5
 )
 
 var levelNames = map[int]string{
@@ -22,6 +23,7 @@ var levelNames = map[int]string{
 	LevelWarning:  "WARNING",
 	LevelError:    "ERROR",
 	LevelCritical: "CRITICAL",
+	LevelNone:     "NONE",
 }
 
 var levelColors = map[int]string{
@@ -30,6 +32,7 @@ var levelColors = map[int]string{
 	LevelWarning:  "\033[1;33m", // yellow
 	LevelError:    "\033[1;31m", // red
 	LevelCritical: "\033[1;35m", // magenta
+	LevelNone:     "",           // no color
 }
 
 const colorReset = "\033[0m"
@@ -42,9 +45,10 @@ type Logger struct {
 // New creates a new Logger. It reads the DEBUG env var to set the level.
 // If DEBUG is not set, defaults to LevelInfo.
 func New() *Logger {
-	level := LevelInfo
-	if v := os.Getenv("DEBUG"); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n >= LevelDebug && n <= LevelCritical {
+	level := LevelNone
+	debugEnv := os.Getenv("DEBUG")
+	if debugEnv != "" {
+		if n, err := strconv.Atoi(debugEnv); err == nil && n >= LevelDebug && n <= LevelNone {
 			level = n
 		}
 	}
