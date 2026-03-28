@@ -1,25 +1,33 @@
-# ttyd Docker Image (iKuaiApp)
+# ttyd - 在浏览器上共享终端
 
-Share your terminal over the web.
+[tsl0922/ttyd](https://github.com/tsl0922/ttyd) 自动化镜像。它提供了一个功能齐全的终端，支持 CJK（中日韩）字符和 IME（输入法），允许您通过任何现代 Web 浏览器直接访问并操作终端。
 
-This Docker image is maintained for the iKuaiApp ecosystem, providing an automated build of [tsl0922/ttyd](https://github.com/tsl0922/ttyd).
+官方项目地址：https://github.com/tsl0922/ttyd
 
-## Usage
+## 🚀 Docker Compose 使用示例
 
-```bash
-docker run -d --name ttyd -p 7681:7681 ikuaiapp/ttyd:latest
+推荐使用 `docker-compose` 进行部署和管理。创建一个 `docker-compose.yml` 文件并填入以下配置：
+
+```yaml
+version: '3.8'
+
+services:
+  ttyd:
+    image: ikuaiapp/ttyd:latest
+    container_name: ttyd
+    restart: always
+    ports:
+      - "7681:7681"
+    environment:
+      - NO=0000210012301280002 # 您的授权码
+      # 可选：通过 TTYD_CMD 指定启动时运行的命令
+      # - TTYD_CMD=tmux
 ```
 
-Visit `http://localhost:7681` in your browser.
-
-## 默认执行逻辑 (Base Entrypoint Behavior)
-
-所有的独立服务镜像，默认都会调用 `base` 镜像里的 `entry` 程序。如果需要关闭该基础 `entry` 程序的默认调用，可以通过设置环境变量 `BASE=me` 来实现：
-
+在文件所在目录下执行以下命令启动服务：
 ```bash
-docker run -d --name ttyd -p 7681:7681 -e BASE="me" ikuaiapp/ttyd:latest
+docker-compose up -d
 ```
 
-## Built With
-- Base Image: `lihaixin/base`
-- GitHub Actions automated multi-architecture pipeline (`amd64`, `arm64`).
+---
+*Powered by GitHub Actions*

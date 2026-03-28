@@ -72,9 +72,6 @@ generate_config() {
     fi
 }
 
-if [ ! -f "/etc/realm/config.toml" ]; then
-    generate_config
-fi
+generate_config
 
-entry || exit 1
-realm -c /etc/realm/config.toml &
+exec realm -c /etc/realm/config.toml

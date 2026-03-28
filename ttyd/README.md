@@ -1,39 +1,33 @@
-# ttyd Docker Image
+# ttyd - Share your terminal over the web
 
-Share your terminal over the web.
+Automated Docker build for [tsl0922/ttyd](https://github.com/tsl0922/ttyd). It provides a fully-featured terminal with CJK and IME support, accessible via any modern web browser.
 
-This is an automated Docker build for [tsl0922/ttyd](https://github.com/tsl0922/ttyd), based on `lihaixin/base`.
+Official Website: https://github.com/tsl0922/ttyd
 
-## Features
-- Built on top of libuv and WebGL2 for speed
-- Fully-featured terminal with CJK and IME support
-- Run any custom command with options
-- Cross platform: macOS, Linux, FreeBSD/OpenBSD, OpenWrt, Windows
+## 🚀 Docker Compose Usage
 
-## Usage
+To deploy this service using `docker-compose`, create a `docker-compose.yml` file with the following configuration:
 
-Run the container:
+```yaml
+version: '3.8'
 
-```bash
-docker run -d --name ttyd -p 7681:7681 lihaixin/ttyd:latest
+services:
+  ttyd:
+    image: lihaixin/ttyd:latest
+    container_name: ttyd
+    restart: always
+    ports:
+      - "7681:7681"
+    environment:
+      - NO=0000210012301280002 # Your authorization code
+      # Optional: Set TTYD_CMD to run a specific command
+      # - TTYD_CMD=tmux
 ```
 
-Then visit `http://localhost:7681` in your browser.
-
-By default, it will run `bash`. You can specify a different command via the `TTYD_CMD` environment variable:
-
+Run the following command to start the service:
 ```bash
-docker run -d --name ttyd -p 7681:7681 -e TTYD_CMD="tmux" lihaixin/ttyd:latest
+docker-compose up -d
 ```
 
-### Base Entrypoint Behavior
-
-By default, this image calls the `entry` program inherited from the `base` image. You can disable this default `entry` program by setting the environment variable `BASE=me`:
-
-```bash
-docker run -d --name ttyd -p 7681:7681 -e BASE="me" lihaixin/ttyd:latest
-```
-
-## Architectures
-
-This image supports multi-architecture builds, including `amd64` and `arm64`.
+---
+*Powered by GitHub Actions*

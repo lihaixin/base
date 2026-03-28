@@ -13,8 +13,8 @@ RUN apk add --no-cache curl && \
     curl -L https://github.com/zhboner/realm/releases/download/v${VERSION}/realm-${ARCH}-unknown-linux-musl.tar.gz | tar xz -C /usr/bin && \
     chmod +x /usr/bin/realm
 
-# Use a minimal Alpine image for the final stage
-FROM --platform=${TARGETPLATFORM} lihaixin/base:3.16
+# Use the latest base image
+FROM --platform=${TARGETPLATFORM} lihaixin/base:latest
 
 ARG TARGETARCH
 LABEL vendor="15099.net" \
@@ -33,9 +33,8 @@ RUN apk add --no-cache iproute2 ca-certificates tzdata iptables gettext fping
 COPY --from=builder /usr/bin/realm /usr/bin/realm
 COPY realm/.bashrc /root/.bashrc
 COPY realm/module /root/module
-COPY realm/runfile.sh /usr/bin/runfile.sh
-COPY realm/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh /usr/bin/runfile.sh
+COPY realm/start-realm.sh /usr/bin/start-realm
+RUN chmod +x /usr/bin/start-realm
 
-# Define the entrypoint
-ENTRYPOINT ["/entrypoint.sh"]
+# Standard CMD for starting the service
+CMD ["start-realm"]
