@@ -134,4 +134,4 @@ if [ "$DEVICEFLAG" == "3" ]; then
 fi
 
 # Keep the script and container alive
-wait
+sleep infinity
