@@ -32,3 +32,28 @@ networks:
   vlan:
     external: true
 ```
+
+## 🛠️ 实用工具命令
+
+### 1. 生成 REALITY 密钥对
+```bash
+docker run --rm ikuaiapp/sing-box:latest sing-box generate reality-keypair
+```
+
+### 2. 生成随机 UUID
+```bash
+docker run --rm ikuaiapp/sing-box:latest /usr/bin/python3 -c 'import uuid; print(uuid.uuid4())'
+```
+
+### 3. 证书转换（用于粘贴到客户端）
+若需将证书文件的内容转换为单行字符串（包含 `\n`），可执行：
+```bash
+# 转换证书 (tuic.crt)
+awk 'NR > 1 {printf "\\n"} {printf "%s", $0}' /etc/sing-box/tuic.crt
+
+# 转换私钥 (tuic.key)
+awk 'NR > 1 {printf "\\n"} {printf "%s", $0}' /etc/sing-box/tuic.key
+```
+
+---
+*Powered by GitHub Actions*
