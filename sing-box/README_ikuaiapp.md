@@ -1,12 +1,12 @@
-# sing-box for iKuai
+# sing-box 通用代理服务
 
-该镜像基于 `sing-box` 官方二进制构建，集成了多种代理协议（TUIC, Hysteria2, Shadowsocks, VLESS, NaiveProxy 等），专门为 iKuai 路由器的 Docker 环境优化。
+sing-box 是一款多功能的通用代理平台，支持包括 TUIC, Hysteria2, Shadowsocks, VLESS, NaiveProxy 在内的多种协议。本镜像针对爱快 (iKuai) 路由器的 Docker 环境进行了优化封装。
 
-## 🚀 快速开始
+官方项目地址：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 
-推荐使用 `docker-compose` 进行部署。
+## 🚀 Docker Compose 使用示例
 
-### 1. 创建 docker-compose.yml
+推荐使用 `portainer` 进行部署管理。创建一个 `stacks` 填入以下配置：
 
 ```yaml
 version: '3.8'
@@ -19,34 +19,16 @@ services:
     privileged: true
     network_mode: "host"
     environment:
+      - NO="" # 授权码 (留空则由系统在线自动获取)
       - TYPE=server_game     # 运行模式：server_game, server_tuic5, client_rule 等
       - PORT=1080            # 监听端口
       - USER=admin           # 用户名
       - PASSWD=password      # 密码/UUID
-      - LOG_LEVEL=warn       # 日志等级
+      - LOG_LEVEL=warn       # 日志级别
+    networks:
+      vlan:
+        ipv4_address: 172.19.0.1             # 修改不同的 IP 地址 【*】
+networks:
+  vlan:
+    external: true
 ```
-
-### 2. 启动服务
-
-```bash
-docker-compose up -d
-```
-
-## ⚙️ 环境变量说明
-
-| 变量名 | 默认值 | 说明 |
-| :--- | :--- | :--- |
-| `TYPE` | `server_game` | 运行模式，对应 `/root/module` 下的模板文件 |
-| `PORT` | `1080` | 服务监听端口 |
-| `USER` | `user` | 认证用户名 |
-| `PASSWD` | `pass` | 认证密码或 UUID |
-| `LOG_LEVEL` | `warn` | 日志级别：debug, info, warn, error |
-| `MODE_RULE` | `rule` | 路由规则：rule, proxy, direct |
-
-## 📂 配置说明
-
-- 配置文件目录：`/etc/sing-box`
-- 模板目录：`/root/module`
-
----
-*Powered by GitHub Actions*
