@@ -6,7 +6,7 @@
 
 ## 🚀 Docker Compose 使用示例
 
-推荐使用 `docker-compose` 进行部署和管理。创建一个 `docker-compose.yml` 文件并填入以下配置：
+推荐使用 `portainer` 进行部署 管理。创建一个 `stacks` 填入以下配置：
 
 ```yaml
 version: '3.8'
@@ -19,14 +19,16 @@ services:
     network_mode: "host"
     environment:
       - NO="" # 授权码 (留空则由系统在线自动获取)
+    networks:
+      vlan:
+        ipv4_address: 172.19.0.1             # 修改不同的IP【*】
+networks:
+  vlan:
+    external: true
 ```
 
-在文件所在目录下执行以下命令启动服务：
-```bash
-docker-compose up -d
-```
 
-### 💡 iKuai 路由器自动激活配置
+## 💡 iKuai 路由器自动激活配置
 
 若要实现局域网内设备“接入即激活”，请参考以下爱快路由器配置：
 
@@ -34,5 +36,3 @@ docker-compose up -d
 2. **DHCP 域名设置**：在 DHCP 地址池配置中，将 `域名 (Option 15)` 设置为 `lan`。
 3. **服务状态**：确保开启 `DNS 代理服务` 及 `强制内网客户端代理`，以便自动解析生效。
 
----
-*Powered by GitHub Actions*

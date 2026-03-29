@@ -12,7 +12,7 @@
 
 ## 1. README.md (英文模版)
 **用途**：主要用于 Docker Hub `lihaixin/...` 镜像页面的展示。
-**要求**：使用**英文**书写，内容仅保留“项目介绍”和“Compose用法”。
+**要求**：使用**英文**书写，内容仅保留“项目介绍”和“tacks用法”。
 
 ### [README.md 模版开始]
 ```markdown
@@ -24,7 +24,7 @@ Official Website: [Link to official GitHub or website]
 
 ## 🚀 Docker Compose Usage
 
-To deploy this service using `docker-compose`, create a `docker-compose.yml` file with the following configuration:
+To deploy this service using portainer `stacks`, create a `tacks` file with the following configuration:
 
 ```yaml
 version: '3.8'
@@ -39,23 +39,21 @@ services:
     environment:
       - NO="" # Authorization code (Leave empty for automatic online fetching)
       # - [APP_SPECIFIC_VAR]=[value]
+    networks:
+      vlan:
+        ipv4_address: 172.19.0.1             # 修改不同的IP【*】
+networks:
+  vlan:
+    external: true
 ```
 
-Run the following command to start the service:
-```bash
-docker-compose up -d
-```
-
----
-*Powered by GitHub Actions*
-```
 ### [README.md 模版结束]
 
 ---
 
 ## 2. README_ikuaiapp.md (中文模版)
 **用途**：主要用于 Docker Hub `ikuaiapp/...` 镜像页面的展示。
-**要求**：使用**中文**书写，内容仅保留“项目介绍”和“Compose用法”。
+**要求**：使用**中文**书写，内容仅保留“项目介绍”和“stacks用法”。
 
 ### [README_ikuaiapp.md 模版开始]
 ```markdown
@@ -67,7 +65,7 @@ docker-compose up -d
 
 ## 🚀 Docker Compose 使用示例
 
-推荐使用 `docker-compose` 进行部署 and 管理。创建一个 `docker-compose.yml` 文件并填入以下配置：
+推荐使用 `portainer` 进行部署 管理。创建一个 `stacks` 填入以下配置：
 
 ```yaml
 version: '3.8'
@@ -82,14 +80,14 @@ services:
     environment:
       - NO="" # 授权码 (留空则由系统在线自动获取)
       # - [应用专用变量]=[值]
+    networks:
+      vlan:
+        ipv4_address: 172.19.0.1             # 修改不同的IP【*】
+networks:
+  vlan:
+    external: true
 ```
 
-在文件所在目录下执行以下命令启动服务：
-```bash
-docker-compose up -d
-```
+##  其他设置
 
----
-*Powered by GitHub Actions*
-```
 ### [README_ikuaiapp.md 模版结束]
