@@ -88,6 +88,4 @@ networks:
     external: true
 ```
 
-##  其他设置
-
 ### [README_ikuaiapp.md 模版结束]
