@@ -38,9 +38,11 @@ description: 将 OpenWrt 插件/服务迁移为适配爱快路由器的标准化
 - **端口管理**：明确服务所需端口，并注明是否需要 `network_mode: host` 以获得最佳性能。
 
 ### 4. 文档编写标准
-严格遵循仓库的 `DOCS_TEMPLATE.md` 模板：
-- **README.md**：英文版，用于 `lihaixin/...` 主账号展示。
-- **README_ikuaiapp.md**：中文版，用于 `ikuaiapp/...` 项目账号展示。
+- **结构框架**：严格遵循仓库的 `DOCS_TEMPLATE.md` 模板章节（注：已根据最新反馈移除“其他设置”章节）。
+- **配置风格**：在编写 `Docker Compose` 示例时，应优先参考 **根目录 `README.md`** 和 **最新成功的子项目 (如 KMS)** 的配置实践：
+    - 优先推荐 `network_mode: host` 和 `privileged: true` 以确保与 `base` 基础镜像验证逻辑的最佳兼容性。
+    - 根据项目特性补充爱快特有的配置指导（如 DNS/DHCP）。
+- **同步要求**：必须同时维护 `README.md` (英) 和 `README_ikuaiapp.md` (中) 以适配双账号分发。
 - **核心原则**：去背景化，不提及 `base` 镜像内部变量，突出官方项目地址。
 
 ### 5. 自动化构建与发布
