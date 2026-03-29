@@ -21,12 +21,13 @@ This skill provides a standardized workflow for migrating services originally de
     - **Final Stage**: Copy only the compiled binary to the `base` image.
 - **Service Command**: Use the `CMD` instruction to run the service in the foreground (e.g., `CMD ["vlmcsd", "-D", "-d", "-v"]`).
 
-### 3. iKuai Router Integration Strategy
-Standardize "Auto-Discovery" and "Auto-Activation" methods for iKuai users:
-- **Recommended (Combined DNS + DHCP)**:
-    - **DNS Reverse Proxy**: Map a service-specific hostname (e.g., `vlmcsd`) to the container IP.
-    - **DHCP Option 15**: Set the local domain suffix to `lan` to ensure hostname resolution works seamlessly.
-- **Manual Fallback**: Provide explicit command-line examples for Windows/Office or specific client types.
+### 3. Service Networking & Integration Strategy
+Define how the service interacts with the iKuai router environment:
+- **DNS Discovery**: If the service supports auto-discovery (like KMS), map a static hostname in `DNS 反向代理`.
+- **DHCP Coordination**: Use `DHCP Option 15 (Domain Name)` to synchronize client-side domain suffixes with the router's internal resolution.
+- **Port Mapping**: Explicitly document standard ports and whether `network_mode: host` is required for proper iKuai integration.
+- **Client Configuration**: Provide both "Zero-Config" (auto) and "Manual Fallback" instructions in the README.
+
 
 ### 4. Documentation Standards
 Follow the `DOCS_TEMPLATE.md` guidelines:
