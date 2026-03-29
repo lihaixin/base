@@ -1,0 +1,52 @@
+    {
+      "type": "tuic",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "users": [
+        {
+          "name": "user1",
+          "uuid": "81bb71d4-971f-406b-9bf1-a8bff852d4dc",
+          "password": "000S5"
+        }
+      ],
+      "congestion_control": "bbr",
+      "auth_timeout": "30s",
+      "zero_rtt_handshake": false,
+      "heartbeat": "10s",
+      "tls": {
+        "enabled": true,
+        "server_name": "game.15099.net",        // ← 使用 IP
+        "certificate": "-----BEGIN CERTIFICATE-----\nMIIEWzCCA0OgAwIBAgIUZxakXr6LkUYfwyVnAfFAvSQ1+w0wDQYJKoZIhvcNAQEL\nBQAwGTEXMBUGA1UEAwwOZ2FtZS4xNTA5OS5uZXQwHhcNMjUxMjE0MTgwMjUwWhcN\nMjYxMjE0MTgwMjUwWjAZMRcwFQYDVQQDDA5nYW1lLjE1MDk5Lm5ldDCCASIwDQYJ\nKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPGSV1NfVtuguHH5CsHFMxRjbkR9JKKE\nONNw5isJpPn4x67v8f09VAcIaYs9kLm2jMKBnMbsSQe2KoOE2k+81ltUvMe0eeNO\nAahqBoyuxjEPfv4BZmY2dL+6rIwgbnioxSdnTwDjjUD1NStzvof6z+tiqmUU7zgS\n2LbNHhPFOQYP5sp2meJrKWLK/zWhyP0qZvmDb2a7l8p7YOuLq6EULdi3w3o2R/Rc\nlOyHL0pxMwWw44575ZUaxYNaTXyuNaLWlHw4bqxdSYGYDA+gsOSotlU2jSa3l0Yy\nzlvS/BPukB9Zbbbtn4Z4nCSAAdmryzC2stcvWSiEW8xxSvqDGhMWsssCAwEAAaOC\nAZkwggGVMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgXgMIIBeQYDVR0RBIIBcDCCAWyC\nDmdhbWUuMTUwOTkubmV0ghB1czIzLTEuMTUwOTkubmV0ghB1czIzLTIuMTUwOTku\nbmV0ghB1czIzLTMuMTUwOTkubmV0ghBkZTIzLTEuMTUwOTkubmV0ghBkZTIzLTIu\nMTUwOTkubmV0ghBkZTIzLTMuMTUwOTkubmV0ghB1czQ1LTEuMTUwOTkubmV0ghB1\nczQ1LTIuMTUwOTkubmV0ghBkZTQ1LTEuMTUwOTkubmV0ghBkZTQ1LTEuMTUwOTku\nbmV0ghB1czQ3LTEuMTUwOTkubmV0ghB1czQ3LTIuMTUwOTkubmV0ghB1czQ3LTMu\nMTUwOTkubmV0ghB1czQ3LTQuMTUwOTkubmV0ghB1czQ3LTUuMTUwOTkubmV0ghB1\nczQ3LTYuMTUwOTkubmV0ghB1czQ3LTcuMTUwOTkubmV0ggxvdS4xNTA5OS5uZXSC\nDHVzLjE1MDk5Lm5ldIIMa3IuMTUwOTkubmV0MA0GCSqGSIb3DQEBCwUAA4IBAQAN\nCFf28C7TuqjsX2b3+ZNhusGhPTKB8bOyhzF88Dso9eZrZMDGLwCMCJGf3FNvZYIW\nzqDKyTqtjQUKabr8eUbMPoO3O3PmaQ4zf1dz6PjChmvZPYpg1/xtyswMlIfCplsT\nGgX8NpSss59zgnElL5pdQYNF2BG/FB0Gt9RjdrGF3Pi7bAUI6ZrArQDaVDstOiCw\nG4ELjMVROZdouvzsGBRUPecodTdesRic/YVlK4g/A4JSWUB2P/wJ/ZrJ2WZ6DeDm\nsBhdls8sBEG6BC+BoRY09p4AeMRB2QJvpKAXWlWzX2HDRcxwXGRrt9FOdwWgsXwa\nXmzciUzGuqonnGHyCz8p\n-----END CERTIFICATE-----",   // ← 自签证书（含 IP SAN）
+        "key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDxkldTX1bboLhx\n+QrBxTMUY25EfSSihDjTcOYrCaT5+Meu7/H9PVQHCGmLPZC5tozCgZzG7EkHtiqD\nhNpPvNZbVLzHtHnjTgGoagaMrsYxD37+AWZmNnS/uqyMIG54qMUnZ08A441A9TUr\nc76H+s/rYqplFO84Eti2zR4TxTkGD+bKdpniayliyv81ocj9Kmb5g29mu5fKe2Dr\ni6uhFC3Yt8N6Nkf0XJTshy9KcTMFsOOOe+WVGsWDWk18rjWi1pR8OG6sXUmBmAwP\noLDkqLZVNo0mt5dGMs5b0vwT7pAfWW227Z+GeJwkgAHZq8swtrLXL1kohFvMcUr6\ngxoTFrLLAgMBAAECggEATSQuPrFzSy9Htx2QEdCnPxuBWt2blUoj22FyHsw1op2P\nJo34+KVc7+H/0jcWwDdLO9Gn/t31dED30ofaLxxeV0v3/M3lHnEKln1FGie1onUQ\nWIyZ5on9PjyeXSD+Jgm+65ZR5DbGJLgpAnczoLi3LLOVNjI5Me7SxY06zZVtYEGU\n2ZHeyeh7BDM/G61WgNEVRpq+9c5ykBoWcMqhpnUJ7lOnqTPCLxhzJxuk1xkllXv2\nwjhquRavmHapgMS1nUJC9pzf8hgYVxsBendu7qmN7bSgcAeyKPVizWtobwkf/8Zd\nFlGvnzrz1H283jE8LSreIeCnEiubW5jJkZt2vNKUAQKBgQD8dfXXh6OBLFR9ZiV5\niOjQB43FYmQPjuKOqC4RCfULlgaIMa8wq7c7FwFbqC7kYE1qer4gdcC060TlaFOZ\ndlnJ4aAQdtu1JffFCRTN4LMHJeTk9OpeMd7bDmgW/7snqAYWikMLXbbyLDjY2TbL\nPgTrnC+BTFNOvZV+GzDbbVz4AwKBgQD09U0u1Zowq1QFJp+1cjTLG6W+K1JXUiVE\nbgTp19KaY/53mmTliUx3lrY4AQLvWQoTU1wkz3s7E09QsrZS82/fC7j5CPrMJcM0\nwb17/i4XzjYVWTzBfL/X3hNWRbLVLUQc5BHYdCyvQtPdgRFAjgJGruEznh20gU2l\nNcRxPLTTmQKBgBXvMcLeGAibD2QtwcfDa2bXoSurFsJ7SZfXaNk2IkI1cK/YkT4L\nTUom/4k1HY3eCBveOjKbyHhvkHbWD51fuQFfRwbnLMOaXuKRnWsdwLA4TKDP3qT8\ndD5YDBcjdOFHKfA/Zv/PzptP2EiO5sHVy5uk4EO9m+dVdW2VczM9Vzx9AoGAeQuy\njT8uR3iSN01jxGTgI7HQ0E1WDiJgmhUHxopI3tQkzfN0gly7daj6+Ge/jIjiSrR5\npxMEISgknIsDP7BeCskfKai/Thwm/y3xtZDgNBFJdnk3ZaGAp2ptAcfFXERXETO+\ngci+wAh061M5ND44b7dBP6GVqjnvJYGRRieqb5kCgYEAm1RPKYeOVU8H21sdKlMy\nuu0cV8ZC/l0Ttb4oWG+ddEYABrXBFwMeuwZSyyFvg4FkwwaI2EUNcI5+L+wkfugN\ntBuxnOuh92sDcsMOe3+vmqCh/qBCYYRX2s8v5agDTq5LtdZeh0NQKGOvhU42L0yI\n9krOiB7CF4DfB259RkezdlA=\n-----END PRIVATE KEY-----"
+        }
+    },
+   {
+      "type": "vless",
+      "tag": "$PORT-inbound-$TYPE-2",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "udp_fragment": false,
+      "users": [
+        {
+          "name": "000S5",
+          "uuid": "81bb71d4-971f-406b-9bf1-a8bff852d4dc",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.cloudflare.com",
+            "server_port": 443
+          },
+          "private_key": "eHFIEfiCNma0kkEStcPFqzg_Ie1Vu5gQxBhvezZVRUY",
+          "short_id": "6ba85179e30d4fc2"
+        }
+      }
+    }
+    ,

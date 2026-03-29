@@ -1,0 +1,7 @@
+    {
+      "type": "direct",
+      "tag": "$PORT-outbound-$TYPE",
+      "inet4_bind_address": "$SERVER",  // 多 IP 接口 防止 UDP 会话环回,地址为网卡上绑定的IP
+      "bind_interface": "$INTERFACE"
+    }
+    ,

@@ -1,0 +1,42 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1350,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "proxy",
+      "mtu": 1408,
+      "address": [ "$WGADDR" ],
+      "system": false,
+      "private_key": "$PASSWD",
+      "peers": [
+        {
+          "address": "$SERVER",
+          "port": $PORT,
+          "public_key": "$USER",
+          "pre_shared_key": "$PRE_KEY",
+          "allowed_ips": [ "0.0.0.0/0" ]
+        }
+      ]
+    }
+  ],
+  "outbounds": [
+   {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": false,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],

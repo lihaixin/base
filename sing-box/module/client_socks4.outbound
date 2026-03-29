@@ -1,0 +1,35 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1350,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "socks",
+      "tag": "proxy",
+      "tcp_fast_open": true,
+      "udp_fragment": true,
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "version": "5",
+      "username": "$USER",
+      "password": "$PASSWD",
+      "udp_over_tcp": true
+    },
+   {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": false,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],

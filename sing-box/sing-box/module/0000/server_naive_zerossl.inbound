@@ -1,0 +1,38 @@
+    {
+      "type": "naive",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "::",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "users": [
+        {
+          "username": "$USER",
+          "password": "$PASSWD"
+        }
+      ],
+     "quic_congestion_control": "bbr",
+     "tls": {
+        "enabled": true,
+        "server_name": "$DOMAIN",
+        "min_version": "1.3",
+        "acme": {
+          "domain": [
+            "$DOMAIN"
+          ],
+          "data_directory": "/etc/sing-box",
+          "email": "xingke2005@gmail.com", // 🌟 建议保留，作为紧急联系方式
+          "provider": "zerossl",
+          "external_account": {
+            "key_id": "KmJFNeVgLhjXtLpMilLuYg",
+            "mac_key": "xEI5vBoAJXaqJklUcZ2qTXskgOQGeuZMj9nw7TbQ5EFu1lzLR5LbEZR74lIHi6OcnlZCXLmKfyDJuUGZjj56kQ"
+          },
+          "disable_http_challenge": true,      // 🌟 必须为 true (不占 80 端口)
+          "disable_tls_alpn_challenge": true,  // 🌟 必须为 true (不占 443 端口)
+          "dns01_challenge": {
+            "provider": "cloudflare",
+            "api_token": "qkpxmDEtsphNmv-OKruuQikDAfADGCG9uQc2vIUK"
+          }
+          }
+      }
+    }
+    ,

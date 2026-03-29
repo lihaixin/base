@@ -1,0 +1,35 @@
+    {
+      "type": "naive",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "::",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "users": [
+        {
+          "username": "$USER",
+          "password": "$PASSWD"
+        }
+      ],
+     "quic_congestion_control": "bbr",
+     "tls": {
+        "enabled": true,
+        "server_name": "$DOMAIN",
+        "min_version": "1.3",
+        "acme": {
+          "domain": [
+            "$DOMAIN"
+          ],
+          "data_directory": "/etc/sing-box",
+          "email": "admin@15099.net",
+          "disable_http_challenge": true,
+          "dns01_challenge": {
+            "provider": "acmedns",
+            "username": "29fb51f4-82ce-4782-85d5-fab6c7d98764",
+            "password": "VleUxmd3qmVn--lxBXwITzQ0ZQzATCWpJoOFx_yI",
+            "subdomain": "7340c886-ecb1-4181-b043-fb85d7ec119c",
+            "server_url": "https://auth.acme-dns.io"
+           }
+          }
+      }
+    }
+    ,

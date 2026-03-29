@@ -1,0 +1,29 @@
+   {
+      "type": "vless",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "udp_fragment": false,
+      "users": [
+        {
+          "name": "000S5",
+          "uuid": "81bb71d4-971f-406b-9bf1-a8bff852d4dc",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.cloudflare.com",
+            "server_port": 443
+          },
+          "private_key": "eHFIEfiCNma0kkEStcPFqzg_Ie1Vu5gQxBhvezZVRUY",
+          "short_id": "6ba85179e30d4fc2"
+        }
+      }
+    }
+    ,

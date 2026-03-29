@@ -1,0 +1,12 @@
+     {
+      "type": "socks",
+      "tag": "$PORT-outbound-$TYPE",
+      "tcp_fast_open": true,
+      "udp_fragment": true,
+      "server": "$RSERVER",
+      "server_port": $RPORT,
+      "version": "5",
+      "username": "$RUSER",
+      "password": "$RPASSWD"
+    }
+    ,

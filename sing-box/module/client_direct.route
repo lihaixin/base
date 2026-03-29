@@ -1,0 +1,22 @@
+"route": {
+    "rules": [
+           {
+          "type": "logical",
+          "mode": "or",
+          "rules": [
+            {
+              "protocol": "dns"
+            },
+            {
+              "port": 53
+            }
+          ],
+          "action": "hijack-dns"
+          }
+    ],
+    "rule_set": [],
+    "final": "$WRULE",
+    "default_domain_resolver": "direct",
+    "auto_detect_interface": true
+  }
+}

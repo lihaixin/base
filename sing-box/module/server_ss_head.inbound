@@ -1,0 +1,12 @@
+    {
+      "type": "shadowsocks",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "udp_fragment": true,
+      "udp_timeout": "5m",
+      "method": "$USER",
+      "password": "$PASSWD"
+    }
+    ,

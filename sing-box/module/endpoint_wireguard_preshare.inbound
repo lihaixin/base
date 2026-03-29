@@ -1,0 +1,17 @@
+    {      
+      "type": "wireguard",
+      "tag": "$PORT-inbound-$TYPE",
+      "mtu": 1408,
+      "address": [ "$WGADDR" ],
+      "listen_port": $PORT,
+      "system": false,
+      "private_key": "$PASSWD",
+      "peers": [
+        {
+          "public_key": "$USER",
+          "pre_shared_key": "$PRE_KEY",
+          "allowed_ips": [ "0.0.0.0/0"]
+        }
+       ]
+    }
+    ,

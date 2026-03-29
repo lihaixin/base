@@ -1,0 +1,27 @@
+    {
+      "type": "naive",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "::",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "users": [
+        {
+          "username": "$USER",
+          "password": "$PASSWD"
+        }
+      ],
+     "quic_congestion_control": "bbr",
+     "tls": {
+        "enabled": true,
+        "server_name": "$DOMAIN",
+        "min_version": "1.3",
+        "acme": {
+          "domain": [
+            "$DOMAIN"
+          ],
+          "data_directory": "/etc/sing-box",
+          "email": "admin@15099.net"
+        }
+      }
+    }
+    ,

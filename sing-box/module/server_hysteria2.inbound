@@ -1,0 +1,26 @@
+    {
+      "type": "hysteria2",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "0.0.0.0",
+      "listen_port": $PORT, 
+      "obfs": {
+        "type": "salamander",
+        "password": "$PASSWD"
+      },
+      "users": [
+        {
+          "name": "$USER",
+          "password": "$PASSWD"
+        }
+      ],
+      "ignore_client_bandwidth": true,
+      "tls": {
+        "enabled": true,
+        "server_name": "$SERVER",          // ← 使用 IP
+        "certificate_path": "/etc/sing-box/tuic.crt",   // ← 自签证书（含 IP SAN）
+        "key_path": "/etc/sing-box/tuic.key"
+       },
+      "masquerade": "https://cloud.qq.com",     // or {}
+      "brutal_debug": false
+    }
+    ,

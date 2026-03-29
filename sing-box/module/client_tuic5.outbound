@@ -1,0 +1,63 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1280,
+      "address": [ "172.20.0.1/30" ],
+      "stack": "mixed",
+      "endpoint_independent_nat": true,   // 🌟 官方支持：提升游戏 NAT 兼容性
+      "auto_route": true,
+      "strict_route": true,
+      "auto_redirect": false
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "0.0.0.0",
+      "listen_port": 1080,
+      "users": [
+        {
+          "username": "$PASSWD",
+          "password": "$PASSWD"
+        }
+      ]
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in-2",
+      "listen": "0.0.0.0",
+      "listen_port": 8080
+    }
+  ],
+  "outbounds": [
+     {
+      "type": "tuic",
+      "tag": "proxy",
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "uuid": "$USER",
+      "password": "$PASSWD",
+      "congestion_control": "bbr",
+      // "udp_relay_mode": "native",
+      "udp_over_stream": true,
+      "zero_rtt_handshake": false,
+      "heartbeat": "10s",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "alpn": [ "h2","h3" ],
+        "server_name": "$SERVER"        // ← 必须与证书 CN 一致
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": true,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],

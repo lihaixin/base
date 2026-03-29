@@ -1,0 +1,32 @@
+{
+  "log": {
+    "level": "$LOG_LEVEL", "timestamp": true
+  },
+   "dns": {
+    "servers": [
+       {
+        "tag": "direct",
+        "type": "udp",
+        "server": "$LDNS_ADDR",
+        "server_port": 53,
+        "detour": "direct"
+      },
+      {
+        "tag": "proxy",
+        "type": "tcp",
+        "server": "$DNS_ADDR",
+        "server_port": 53,
+        "detour": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [".todesk.com",".oray.com"],
+        "server": "direct"
+      }
+    ],
+    "strategy": "ipv4_only",
+    "final": "$WRULE",
+    "cache_capacity": 512,
+    "independent_cache": false
+  },

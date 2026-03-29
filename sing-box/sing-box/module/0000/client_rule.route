@@ -1,0 +1,92 @@
+"route": {
+    "rules": [
+        {
+          "ip_is_private": true,
+          "outbound": "direct"
+        },
+        {
+          "network": "icmp",
+          "outbound": "direct"
+        },
+        {
+          "network": "udp",
+          "port_range": [
+            "1024:65535"             // 🌟 核心：绝大多数游戏 UDP 端口在此范围
+          ],
+          "outbound": "proxy"        // 直接丢给 TUIC，跳过嗅探，降低首包延迟
+        },
+        {
+          "type": "logical",
+          "mode": "or",
+          "rules": [
+            {
+              "protocol": "dns"
+            },
+            {
+              "port": 53
+            }
+          ],
+          "action": "hijack-dns"
+        },
+        {
+         "action": "sniff",
+         "sniffer": ["tls", "http", "quic"]
+        },
+        {
+          "action": "resolve"         // 尝试将嗅探出的域名进行解析
+        },
+        {
+          "rule_set": "geosite-geolocation-cn",
+          "outbound": "$CRULE"
+        },
+        {
+          "type": "logical",
+          "mode": "and",
+          "rules": [
+            {
+              "rule_set": "geoip-cn"
+            },
+            {
+              "rule_set": "geosite-geolocation-!cn",
+              "invert": true
+            }
+          ],
+          "outbound": "$CRULE"
+        },
+        {
+          "outbound": "$WRULE"
+        }
+      ],
+  "rule_set": [
+      {
+        "type": "remote",
+        "tag": "geosite-geolocation-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-cn.srs",
+        "download_detour": "proxy"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-geolocation-!cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-%21cn.srs",
+        "download_detour": "proxy"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "download_detour": "proxy"
+      }
+    ],
+   "default_domain_resolver": "direct",
+   "auto_detect_interface": true
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_rdrc": true
+    }
+  }
+}

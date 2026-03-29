@@ -1,0 +1,11 @@
+    {
+      "type": "socks",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "tcp_fast_open": true,
+      "udp_fragment": true,
+      "udp_timeout": "1m",
+      "users": [{ "username": "$USER", "password": "$PASSWD" }]
+    }
+    ,

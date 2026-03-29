@@ -1,0 +1,51 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1280,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": true
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "0.0.0.0",
+      "listen_port": 1080,
+      "users": [
+        {
+          "username": "$PASSWD",
+          "password": "$PASSWD"
+        }
+      ]
+    }
+  ],
+  "outbounds": [
+     {
+      "type": "hysteria2",
+      "tag": "proxy",
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "obfs": {
+        "type": "salamander",
+        "password": "$PASSWD"
+      },
+      "password": "$PASSWD",
+      "tls": {
+        "enabled": true,
+        "server_name": "$SERVER",        // ← 必须与证书 CN 一致
+        "insecure": true                         // ← 关键：跳过证书验证
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": false,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],

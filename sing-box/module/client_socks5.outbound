@@ -1,0 +1,37 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1280,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "socks",
+      "tag": "proxy",
+      "tcp_fast_open": true,
+      "udp_fragment": false,
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "version": "5",
+      // "connect_timeout": "5s",          // 1.13.0开始启用
+      // "tcp_keep_alive": true,           // 启用 keepalive
+      // "tcp_keep_alive_interval": "30s",  // 每 30 秒探测一次
+      "username": "$USER",
+      "password": "$PASSWD"
+    },
+   {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": false,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],

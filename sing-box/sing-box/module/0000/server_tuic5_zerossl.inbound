@@ -1,0 +1,41 @@
+    {
+      "type": "tuic",
+      "tag": "$PORT-inbound-$TYPE",
+      "listen": "$SERVER",
+      "listen_port": $PORT,
+      "users": [
+        {
+          "name": "user1",
+          "uuid": "$USER",
+          "password": "$PASSWD"
+        }
+      ],
+      "congestion_control": "bbr",
+      "auth_timeout": "30s",
+      "zero_rtt_handshake": false,
+      "heartbeat": "10s",
+      "tls": {
+        "enabled": true,
+        "alpn": ["h3","h2"],
+        "server_name": "$DOMAIN",
+        "acme": {
+          "domain": [
+            "$DOMAIN"
+          ],
+          "data_directory": "/etc/sing-box",
+          "email": "xingke2005@gmail.com", // 🌟 建议保留，作为紧急联系方式
+          "provider": "zerossl",
+          "external_account": {
+            "key_id": "KmJFNeVgLhjXtLpMilLuYg",
+            "mac_key": "xEI5vBoAJXaqJklUcZ2qTXskgOQGeuZMj9nw7TbQ5EFu1lzLR5LbEZR74lIHi6OcnlZCXLmKfyDJuUGZjj56kQ"
+          },
+          "disable_http_challenge": true,      // 🌟 必须为 true (不占 80 端口)
+          "disable_tls_alpn_challenge": true,  // 🌟 必须为 true (不占 443 端口)
+          "dns01_challenge": {
+            "provider": "cloudflare",
+            "api_token": "qkpxmDEtsphNmv-OKruuQikDAfADGCG9uQc2vIUK"
+          }
+          }
+      }
+    }
+    ,

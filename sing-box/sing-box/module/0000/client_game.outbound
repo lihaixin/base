@@ -1,0 +1,41 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1280,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": false,
+      "auto_redirect": false,
+      "stack": "system",
+      "iproute2_table_index": 2022,
+      "udp_timeout": "1m"
+    }
+  ],
+  "outbounds": [
+     {
+      "type": "tuic",
+      "tag": "proxy",
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "uuid": "81bb71d4-971f-406b-9bf1-a8bff852d4dc",
+      "password": "000S5",
+      "congestion_control": "bbr",
+      "udp_relay_mode": "native",
+      "udp_over_stream": false,
+      "zero_rtt_handshake": false,
+      "heartbeat": "10s",
+      "tls": {
+        "enabled": true,
+        "server_name": "$SERVER",       // ← 必须与证书 CN 一致
+        "certificate": "-----BEGIN CERTIFICATE-----\nMIIDVzCCAj+gAwIBAgIUajNS4F+5LRwviJun9LytA7xn35owDQYJKoZIhvcNAQEL\nBQAwGTEXMBUGA1UEAwwOZ2FtZS4xNTA5OS5uZXQwHhcNMjUxMjE0MTY0MzIwWhcN\nMjYxMjE0MTY0MzIwWjAZMRcwFQYDVQQDDA5nYW1lLjE1MDk5Lm5ldDCCASIwDQYJ\nKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5o1cF46RHElqETMlHNyf6seIQs0LOr\nFk89+nkztbC09f4rSv9ytDI8TXPnSA2ONqWbgMq/sSL9zDmFlfye2nUd3kE9ck7e\nQa6JKlBHRqB/Srrl0gcuV8N/6MItqsmGwKDet7auMbkgOB6keCoiirHSurqlHeFJ\nHaSTD7WxQbg9BetQYsqjJXC2zUbc4pH5Mwmf7uGD2ZPb7tjIytOeLdg7k0W80C8b\nj5zg3o9FV3PHLVIAhxo34arM2nv/rN4UzpDhvZvWxuUCg0AqeTCG8IHoJjjzH7kX\nmXUvJYvlmzU1pCt8oucut24i35BwLxGparSr+zz1GOTFEujh614vF8sCAwEAAaOB\nljCBkzAJBgNVHRMEAjAAMAsGA1UdDwQEAwIF4DB5BgNVHREEcjBwgg5nYW1lLjE1\nMDk5Lm5ldIIQdXMyMy0xLjE1MDk5Lm5ldIIQdXM0NS0xLjE1MDk5Lm5ldIIQZGU0\nNS0xLjE1MDk5Lm5ldIIMb3UuMTUwOTkubmV0ggx1cy4xNTA5OS5uZXSCDGtyLjE1\nMDk5Lm5ldDANBgkqhkiG9w0BAQsFAAOCAQEAXkgX8hSwBZDHqXcYMfOy0gcxkEMX\nfMvc8DSq3by/ROVBTk7sylZboIgaFJZG9jlzs4l04TKWfW1u4FCCQMn88wya6930\nR9DabjyOMuIFg9KktAy1yjenWa6ZUAxlz4Hynxfeo4Ih7kV0datUMbbXkfXB5YvZ\n0rBvLQN1d1m3eg32ag4cNeiiJLz38CSc6Vry0kLzvgpcnHKxljTKqNWFhVydHXGL\nROOn1l5uEUpU5wUwel1BZdxasG3QqYteIUnHbM2xgFYGZedCT+F/JDbsIeQL+27A\nCeCT2M4vgFgHHoOISnmqBZ4/CTEHQ13/Yn6g7+8QvvHIJ2QNUC/Dx8zIcw==\n-----END CERTIFICATE-----"
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": false,
+      "udp_fragment": false
+    }
+  ],

@@ -1,0 +1,57 @@
+{
+  "log": {
+    "level": "$LOG_LEVEL", "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "direct",
+        "type": "udp",
+        "server": "$LDNS_ADDR",
+        "server_port": 53,
+        "detour": "direct"
+      },
+      {
+        "tag": "proxy",
+        "type": "tcp",
+        "server": "$DNS_ADDR",
+        "server_port": 53,
+        "detour": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [".todesk.com",".oray.com"],
+        "server": "direct"
+      },
+      {
+        "rule_set": "geosite-geolocation-cn",
+        "server": "$CRULE"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "rule_set": "geosite-geolocation-!cn",
+            "invert": true
+          },
+          {
+            "rule_set": "geoip-cn"
+          }
+        ],
+        "server": "$CRULE"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "$WRULE"
+      }
+    ],
+    "strategy": "ipv4_only",
+    "final": "$WRULE",
+    "cache_capacity": 8192,
+    "independent_cache": true
+  },

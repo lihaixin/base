@@ -1,0 +1,46 @@
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 1350,
+      "address": [ "172.20.0.1/30" ],
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "proxy",
+      "tcp_fast_open": true,
+      "server": "$SERVER",
+      "server_port": $PORT,
+      "uuid": "$USER",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "2Wc5syTQ0hTZo-9yVf2RX_N_h2hTj2JiBhur_IlUBH0",
+          "short_id": "6ba85179e30d4fc2"
+        }
+      }
+   },
+   {
+      "type": "direct",
+      "tag": "direct",
+      "tcp_fast_open": true,
+      "udp_fragment": false
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
