@@ -35,18 +35,31 @@ alias reboot='pkill -s 1; sleep 1; pkill -s 1'
 
 # Banner
 if [ -t 1 ]; then
-    echo -e -n '\033[1;34m'
-    [ -x /usr/bin/figlet ] && figlet -k -f big -c -m-1 -w 120 "Welcome $(hostname)"
-    echo " # ------------------------------------------------------------------------------------------------ #"
-    echo " # Notice: $(cat /tmp/npsnotice 2>/dev/null || echo "None") "
-    echo " # Container ID: $(cat /etc/dockerid 2>/dev/null || hostname) "
-    echo " # View Proxy IP    Enter <proxyip> "
-    echo " # Test Proxy Speed   Enter <proxyspeed> "
-    echo " # Reboot Proxy       Enter <proxyreboot> "
-    echo " # ------------------------------------------------------------------------------------------------ #"
-    
-    if [ -f "/etc/tty" ] && [ -x /usr/bin/tty_server.sh ]; then
-        /usr/bin/tty_server.sh
-    fi
-    echo -e '\033[0m'
+    show_welcome() {
+        echo -e -n '\E[1;34m'
+        [ -x /usr/bin/figlet ] && figlet -k -f big -c -m-1 -w 120 "Welcome $(hostname)"
+        echo " # ------------------------------------------------------------------------------------------------ #"
+        echo " # $(cat /tmp/npsnotice 2>/dev/null || echo "None") 容器ID: $(cat /etc/dockerid 2>/dev/null || hostname) "
+        echo " # 查看IP    输入 <proxyip> "
+        echo " # 测试速度   输入 <proxyspeed> "
+        echo " # 重启程序   输入 <proxyreboot> "
+        echo " # 切换成中文界面   输入 <uicn> "
+        echo " # 切换成英文界面   输入 <uien> "
+        echo " # ------------------------------------------------------------------------------------------------ #"
+        
+        if [ -f "/etc/tty" ] && [ -x /usr/bin/tty_server.sh ]; then
+            /usr/bin/tty_server.sh
+        fi
+        echo -e '\E[0m'
+    }
+
+    portainer_hack() {
+        command clear
+        show_welcome
+        unalias clear 2>/dev/null
+    }
+
+    alias clear='portainer_hack'
+    show_welcome
 fi
+
